@@ -368,17 +368,21 @@ certify_box E4/E3 used, not the training-time BaB:
   NOT a contradiction. agreement True on all five, 0 soundness contradictions across 24 boxes x 5 seeds
   (no case of one verifier's lb exceeding the other's ub). This is the soundness cross-check Cui's brief
   names, and it holds for the certified-trained net exactly as it did for the CEGIS net.
-- dReal: encoded for the certified region on all five, recorded dreal_unavailable on this host. Note
-  the WSL dreal that produced the committed baseline results (dreal 4.21.6.2, WSL2 Ubuntu, Jul 15) is
-  currently broken: the wheel dynamically links libibex.so, libClp.so.1, libClpSolver.so.1 and all
-  three PPA-installed libs are now missing from the WSL system (ldd on _dreal_py.so shows "not found").
-  Not auto-reinstalling system packages under sudo for one cross-check; the encoding is ready and runs
-  on Colab or a restored dReal host. The primary independent verifier (JacobianOP) covers soundness.
-  GAP TO CLOSE BEFORE A PAPER: this means the three-independent-verifier cross-check (analytic CROWN,
-  auto_LiRPA JacobianOP, dReal SMT) is TEMPORARILY TWO-WAY on E7. "three independent verifiers agree"
-  was a load-bearing credibility point in the prior project, so restoring dReal in WSL (add the dReal
-  PPA, apt-install libibex/libClp, rerun the E7 seed-0 (4b) delta-unsat to match the committed baseline)
-  is worth doing before any of this feeds a paper. Recording the gap now; not spending effort on it here.
+- dReal: RESTORED (2026-07-21), cross-check is THREE-WAY again with 0 contradictions. The runtime was
+  never actually reinstalled and no sudo was needed: the five libs the dreal 4.21.6.2 wheel links
+  (libibex.so, libClp.so.1, libClpSolver.so.1, libCoinUtils.so.3, libnlopt.so.0) were already present
+  in ~/drealpkg/runlibs on the WSL box, they just were not on the default library path. Pointing
+  LD_LIBRARY_PATH=/home/sehajrsinghs/drealpkg/runlibs at that dir makes `import dreal` work again on the
+  dv311 venv (python 3.11, torch 2.13.0+cpu). My earlier "libs missing" diagnosis was wrong in cause:
+  the libs exist, the loader path was not set. Reran the (4b) delta-unsat check on the certified-trained
+  seed-0 network (lyap_certtrain_seed0.pt) over the gen-5 annulus: delta-unsat (certified) at rho=1.5 in
+  0.355s AND at the full headline rho=2.5 in 0.287s, delta=1e-3, WSL2 Ubuntu 24.04. This agrees with
+  analytic CROWN (certifies to 2.5) and JacobianOP (certifies to 2.25, looser), so all three independent
+  verifiers agree on the certified-trained V with zero contradictions, the load-bearing credibility point
+  restored. Written into results/e7_seed0.json dreal_crosscheck. dReal is run on seed 0 as the SMT
+  representative, matching the baseline convention (the committed dreal_seed0_*.json were seed-0 only).
+  To reproduce: LD_LIBRARY_PATH=~/drealpkg/runlibs /home/sehajrsinghs/dv311/bin/python3 on the encoding
+  from experiments/dreal_baseline.py build_symbolic.
 - Training cost: steps reduced from 1200 to 400 in configs/certified_train.yaml after the first full
   run showed the warm-started net converges by ~step 100 (frac_4b_verified=1.0, loss=0, cells stable
   at 18) and the remaining 1100 steps were identical no-ops. 400 leaves 4x margin. Wall-clock ~6 min

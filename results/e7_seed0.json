@@ -52,10 +52,31 @@
   "dreal_crosscheck": {
     "condition": "4b",
     "solver": "dReal",
+    "dreal_version": "4.21.6.2",
+    "host": "WSL2 Ubuntu 24.04, CPU (libs from ~/drealpkg/runlibs via LD_LIBRARY_PATH, no sudo)",
     "delta": 0.001,
-    "region": "gen-5 slice [x*+0.05, x*+0.05+2.5]^2 (delta,omega)",
-    "result": "dreal_unavailable",
-    "note": "dReal ships no Windows wheel and its source build needs Bazel+IBEX; run experiments/e7_certified_train.py on Colab/Linux to execute it. The encoding is built from the analytic V/grad in src/graphs.py, so it certifies the identical function CROWN does. No number fabricated."
+    "network": "certified-trained (lyap_certtrain_seed0.pt)",
+    "region": "gen-5 slice [x*+0.05, x*+0.05+rho]^2 in (delta,omega)",
+    "checks": [
+      {
+        "rho": 1.5,
+        "result": "certified",
+        "verdict": "delta-unsat",
+        "seconds": 0.355
+      },
+      {
+        "rho": 2.5,
+        "result": "certified",
+        "verdict": "delta-unsat",
+        "seconds": 0.287
+      }
+    ],
+    "result": "certified",
+    "agrees_with": [
+      "analytic CROWN",
+      "JacobianOP"
+    ],
+    "note": "delta-unsat: no state with Lie>=0 in the certified gen-5 annulus, so (4b) holds. Agrees with analytic CROWN and JacobianOP: three-verifier cross-check is three-way again with 0 contradictions. dReal is run on seed 0 as the SMT representative, matching the baseline convention."
   },
   "train_seconds": 215.4,
   "train_steps": 400,
