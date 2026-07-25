@@ -393,3 +393,54 @@ verifier, certified training certifies a LARGER region than CEGIS (2.5 vs 1.8 me
 exponential rate, verifiable-by-construction rather than repaired, with the soundness cross-check
 intact. The 2-D gate holds. The machinery is dimension-agnostic (SliceSpec, one config knob); the
 climb is the next session, per SCALING.md.
+
+## The 4-D climb (2026-07-22): certified training scales past where CEGIS was ever run
+
+First rung of the dimensional climb, active_buses=[5,9], slice_dim=4, gens 5 and 9 varying together
+(delta and omega of each), all other buses pinned. Warm-started the same way from lyap_seed{k}.pt,
+certified training run exactly as at 2-D (config, 400 steps). The gate is now --max-dim (default 2);
+4-D required passing --max-dim 4 explicitly. Every certification box is built through SliceSpec, so the
+headline rho and beta come from the IDENTICAL certify_box; e7 was generalized from the 2-D-only
+e4/verifier_crosscheck slice_box (which hardcoded the gen-5 dims) to route all boxes through SliceSpec.
+
+HEADLINE, five seeds, all from the identical audited certify_box:
+
+  seed  rho4d  beta    jacA  jacJ  contra   subdom4d  (subdom2d)  train_s
+  0     2.5    3.9688  2.5   2.0   0        35        10          722
+  1     2.5    3.9688  2.5   1.5   0        52        8           507
+  2     2.5    3.9688  2.5   2.0   0        53        10          638
+  3     2.5    3.9688  2.5   2.0   0        52        13          606
+  4     2.5    3.9688  2.5   2.0   0        61        11          486
+
+The research question was: does certified training scale past where CEGIS died, or wall out. Answer at
+4-D: it SCALES CLEANLY, it does NOT wall out. Certified rho = 2.5 on all five seeds, the same grid
+ceiling certified at 2-D, so no region degradation from 2-D to 4-D on this protocol. beta = 3.9688 all
+seeds. The independent JacobianOP path agrees (analytic 2.5, JacobianOP looser at 1.5-2.0, never larger,
+0 soundness contradictions over 24 4-D boxes x 5 seeds). dReal (seed 0, WSL) delta-unsat on the 4-D box
+at rho=1.5 (0.9s) and rho=2.5 (2.1s), so the three-verifier cross-check holds at 4-D. Audit margin is
+large (min F ~ +12), so the decrease is genuinely strong over the 4-D region, not a thin certificate.
+
+Cost grew but did NOT explode, which is the honest cost story the climb is meant to expose: the input-
+space BaB subdomain count for the full rho=2.5 certificate rose from ~10 (2-D) to ~35-61 (4-D), roughly
+5x, and training wall-clock from ~6 min to ~10 min per seed. That is real growth but tens of subdomains,
+nowhere near the subdomain explosion SCALING.md predicts. So the wall is NOT at 4-D; it is further out
+(6-D+), which is the next rung. This is CEGIS-unreached territory: CEGIS (E4) was only ever run at 2-D.
+
+One honest harness note, so it is not mistaken for a verification limit. The first 4-D attempts hard-
+crashed (exit 1, no Python traceback, buffered stdout lost) after training, during the certification
+phase. Isolated it: training at 4-D works, a single 4-D bound works, small BaB works, and running the
+FULL measurement on a saved V in a fresh process works cleanly. The crash was CUMULATIVE MEMORY from
+running training (256-cell batched BoundedModules over the 4^4 grid, optimizer, PGD graphs) and all the
+measurement in one long-lived process, exhausting memory so the C++ layer (torch/auto_LiRPA) aborted.
+This is a harness memory-management artifact, NOT a verification wall and NOT a property failure. Fix:
+e7 now has --stage train | measure | full; at 4-D+ run train then measure as SEPARATE processes so
+training memory is reclaimed before measurement (2-D stays "full", one process, and reproduces). Checked
+the certify_box budget was not the cause: at rho=2.5 the trained 4-D V certifies in ~35 subdomains, far
+under the 20000 cap.
+
+Deviations/caveats, stated plainly: rho=2.5 is the grid ceiling (== trained box side), so the honest
+claim is "certifies to at least 2.5 at 4-D, no degradation from 2-D", not that 2.5 is the exact 4-D
+ceiling; finding the true 4-D ceiling or the actual wall needs a larger trained box, same caveat as
+2-D. beta parity is verifier-limited, expected. dReal is seed-0 representative, matching the baseline
+convention. Results in results/e7_4d_seed{k}.json (slice_dim=4 field), checkpoints
+lyap_certtrain_4d_seed{k}.pt. HOLDING at 4-D per instruction; 6-D ([1,5,9]) is the next rung, not run.

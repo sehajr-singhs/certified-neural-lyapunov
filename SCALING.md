@@ -81,8 +81,13 @@ CEGIS work already saw, report the shrink, do not hide it.
 ## Suggested rung order for the climb
 
 1. 4-D, `active_buses: [5, 9]`. Two coupled generators. First real test of the
-   training-time BaB doing work along more than two dimensions.
-2. 6-D, `[1, 5, 9]`, including the reference bus.
+   training-time BaB doing work along more than two dimensions. DONE (2026-07-22):
+   certified rho=2.5 on all five seeds, same as 2-D, beta=3.97, three-verifier
+   cross-check clean (0 contradictions, dReal delta-unsat), BaB cost ~5x 2-D but only
+   tens of subdomains, no wall. Run it with `--buses 5,9 --max-dim 4` in two stages
+   (`--stage train` then `--stage measure`, separate processes; one process OOMs at
+   4-D). See NOTES.md "The 4-D climb". Certified training scales past CEGIS here.
+2. 6-D, `[1, 5, 9]`, including the reference bus. Not run yet; the next rung.
 3. Push toward 10-D and eventually the full 20-D. Somewhere in here the input-space
    `certify_box` stops being enough and you move to alpha,beta-CROWN with the pre-split
    warm start. That switch, not the training, is the expected bottleneck.

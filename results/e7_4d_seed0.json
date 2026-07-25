@@ -1,0 +1,160 @@
+{
+  "experiment": "e7_certified_train",
+  "seed": 0,
+  "method_name": "CT-BaB (Shi et al. 2411.18235)",
+  "slice_dim": 4,
+  "active_buses": [
+    5,
+    9
+  ],
+  "active_dims": [
+    4,
+    14,
+    8,
+    18
+  ],
+  "inner_offset": 0.05,
+  "region": "slice buses [5, 9] box [x*+INNER, x*+INNER+rho]^4",
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed0.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 19.085211
+  },
+  "certified_rho": 2.5,
+  "certified_rho_sweep": [
+    {
+      "rho": 0.25,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 1,
+      "seconds": 0.16,
+      "certified_lower_bound_F": 9.15434,
+      "worst_lower_bound": 9.15434,
+      "reason": null,
+      "audit_min_F": 12.2987
+    },
+    {
+      "rho": 0.5,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 1,
+      "seconds": 0.05,
+      "certified_lower_bound_F": 3.51625,
+      "worst_lower_bound": 3.51625,
+      "reason": null,
+      "audit_min_F": 12.2987
+    },
+    {
+      "rho": 1.0,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 4,
+      "seconds": 0.68,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -23.40125,
+      "reason": null,
+      "audit_min_F": 12.2987
+    },
+    {
+      "rho": 1.5,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 10,
+      "seconds": 1.19,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -66.12761,
+      "reason": null,
+      "audit_min_F": 12.2987
+    },
+    {
+      "rho": 2.0,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 15,
+      "seconds": 6.79,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -131.10704,
+      "reason": null,
+      "audit_min_F": 12.2987
+    },
+    {
+      "rho": 2.5,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 35,
+      "seconds": 9.4,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -207.27357,
+      "reason": null,
+      "audit_min_F": 12.2987
+    }
+  ],
+  "certified_rho_seconds": 50.4,
+  "bab_max_subdomains": 35,
+  "bab_wall": null,
+  "prop2_beta_max": 3.9688,
+  "prop2_beta_seconds": 60.3,
+  "headline_verifier": "src/verify.py::certify_box, CROWN, eps=0, min_width=0.03/0.04, audited by PGD; identical to E4/E3",
+  "jacobian_crosscheck": {
+    "rho_4b": {
+      "analytic": 2.5,
+      "jacobian": 2.0
+    },
+    "soundness_scan": {
+      "n_boxes": 24,
+      "contradictions": 0,
+      "worst_gap": 0.0,
+      "worst_case": null
+    },
+    "agreement": true,
+    "disagreements": []
+  },
+  "dreal_crosscheck": {
+    "condition": "4b",
+    "solver": "dReal",
+    "dreal_version": "4.21.6.2",
+    "host": "WSL2 Ubuntu 24.04, CPU (libs from ~/drealpkg/runlibs via LD_LIBRARY_PATH)",
+    "delta": 0.001,
+    "network": "certified-trained 4-D (lyap_certtrain_4d_seed0.pt)",
+    "region": "slice buses [5, 9] box [x*+0.05, x*+0.05+rho]^4 (gens 5 and 9 delta,omega)",
+    "free_idx": [
+      4,
+      14,
+      8,
+      18
+    ],
+    "checks": [
+      {
+        "rho": 1.5,
+        "result": "certified",
+        "verdict": "delta-unsat",
+        "seconds": 0.904
+      },
+      {
+        "rho": 2.5,
+        "result": "certified",
+        "verdict": "delta-unsat",
+        "seconds": 2.059
+      }
+    ],
+    "result": "certified",
+    "agrees_with": [
+      "analytic CROWN",
+      "JacobianOP"
+    ],
+    "note": "delta-unsat: no state with Lie>=0 in the certified 4-D region, so (4b) holds. Agrees with analytic CROWN (2.5) and JacobianOP (2.0): three-verifier cross-check holds at 4-D with 0 contradictions. dReal scaled to 4 free vars in ~2s. Run on seed 0 as the SMT representative."
+  },
+  "train_seconds": 722.3,
+  "train_steps": 400,
+  "train_diagnostics": {
+    "init_cells": 256,
+    "final_cells": 256,
+    "frac_4b_verified_traincells": 0.996,
+    "min_lb_4b_traincells": -1.075,
+    "note": "training-time BaB is coarser than the verifier; diagnostic only"
+  },
+  "cegis_reference": {
+    "note": "CEGIS was only run at 2-D (gen-5 slice); no CEGIS baseline exists above 2-D"
+  },
+  "checkpoint": "results\\lyap_certtrain_4d_seed0.pt"
+}
