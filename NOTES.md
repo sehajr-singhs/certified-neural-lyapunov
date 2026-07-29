@@ -444,3 +444,59 @@ ceiling; finding the true 4-D ceiling or the actual wall needs a larger trained 
 2-D. beta parity is verifier-limited, expected. dReal is seed-0 representative, matching the baseline
 convention. Results in results/e7_4d_seed{k}.json (slice_dim=4 field), checkpoints
 lyap_certtrain_4d_seed{k}.pt. HOLDING at 4-D per instruction; 6-D ([1,5,9]) is the next rung, not run.
+
+## E8 (2026-07-28): where the certified region actually sits, and the sublevel-set discrepancy
+
+Prof. Cui asked for the 2-D certified region plotted, and for the certified ranges of the
+voltage angles and frequencies at higher dimension, so she can see the region's shape and
+location and judge whether it needs shifting toward operating conditions. Added
+experiments/e8_certified_region.py, which only READS committed results (e7{_4d}_seed{k}.json,
+equilibrium_seed{k}.npy, lyap_certtrain{_4d}_seed{k}.pt). It re-certifies nothing and runs no
+verifier, so it cannot change any claim. Outputs: static/figures/certified_region_2d.png (and
+the paper/figures copy), results/certified_ranges_slice2.json, results/certified_ranges_slice4.json,
+results/certified_ranges.md.
+
+DISCREPANCY with the task brief, worth carrying to the paper discussion. The brief described the
+certified region as the sublevel set {x : V(x) <= rho} intersected with an operating box, with rho
+a sublevel radius. That is NOT what this pipeline certifies. SliceSpec.box builds an axis-aligned
+box [x* + INNER, x* + INNER + rho] on the active coordinates, pinned at x* elsewhere, and
+certify_box certifies (4b) over exactly that box. rho is a BOX SIDE LENGTH. NOTES.md already said
+so in the E7 planning entry ("rho=2.0 is a BOX SIDE of the gen-5 annulus, not a V-sublevel"), but
+the summary handed in had drifted back to the sublevel reading. Consequence, and it is a good one:
+the certified per-variable ranges are the box's per-axis bounds, which are EXACT and sound, so no
+sampled inner estimate of a sublevel set is needed anywhere. Both deliverables are labelled EXACT
+on that basis. The V level curves in the figure are dense evaluation for context and are labelled
+as such; nothing in the certificate rests on them.
+
+Certified ranges, seed-invariant equilibrium, rho = 2.5 on all five seeds at both dimensions:
+  delta_5  0.4589 to 2.9589 rad   (26.29 to 169.53 deg),  equilibrium 0.4089 rad (23.43 deg)
+  omega_5  0.0500 to 2.5500 Hz,                            equilibrium 0
+  delta_9  0.4789 to 2.9789 rad   (27.44 to 170.68 deg),  equilibrium 0.4289 rad (24.57 deg)  [4-D]
+  omega_9  0.0500 to 2.5500 Hz,                            equilibrium 0                      [4-D]
+All other coordinates pinned at x* with zero width, so the certified set is a 2-D or 4-D box
+embedded in the 20-D state, not a 20-D region.
+
+THE LOCATION FINDING, which is the answer to her actual question. The certified region does not
+contain the operating point and does not come near it. It sits entirely on the positive-offset
+side in every varying coordinate, covering frequency deviations 0.05 to 2.55 Hz while normal
+operation is at omega = 0, and angles 26 to 170 deg while delta_5* is 23.4 deg. Nearly the whole
+certified frequency range is past droop saturation (max_action_5 / linear_coff_5 = 0.453 Hz), so
+what is certified is large-excursion behaviour under a hard-saturated controller.
+
+Worse than a coverage gap, and this is the part that should not be softened. Dense evaluation of
+the certified-trained V on the operating envelope x* +/- (0.3 rad, 0.4 Hz), the disturbance scale
+e6 simulates, finds (4b) genuinely VIOLATED on 49.9% of a 1681-point grid at 2-D with max Lie
++35.98 (46.2% of 28561 points at 4-D, max Lie +56.29). Proposition 2 at the certified beta = 3.9688
+is also violated there, on 46.8% of the same grid with min F = -30.29. So the trained V is not a
+valid Lyapunov function on the operating neighbourhood at all, and the structural argument (Lie is
+exactly 0 at x* in reduced coordinates, so strict 4b cannot hold on a region containing x*) is only
+part of the story. This is dense evaluation, not verification: it certifies nothing, but the
+positive Lie values it finds are genuine violations at real states. It is consistent with the E2
+finding that V is not positive definite at x* (34% of directions in a 0.02 ball have V < V*).
+
+Why: certified training optimizes the CROWN bound over the offset box and nowhere else, so V on the
+operating neighbourhood is unconstrained by the loss and unmeasured by the headline rho. Shifting
+the region onto operating conditions is therefore a RETRAINING question, not a re-verification one.
+The target box would have to include the operating neighbourhood, under Prop 2 rather than strict
+(4b) so the equilibrium is admissible, with (4a) positive definiteness enforced at x* at the same
+time. Not run, not claimed to work.

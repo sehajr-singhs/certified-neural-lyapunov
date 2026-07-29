@@ -1,0 +1,135 @@
+{
+  "experiment": "e8_certified_region",
+  "slice_dim": 2,
+  "active_buses": [
+    5
+  ],
+  "active_dims": [
+    4,
+    14
+  ],
+  "certified_rho": 2.5,
+  "certified_rho_per_seed": {
+    "0": 2.5,
+    "1": 2.5,
+    "2": 2.5,
+    "3": 2.5,
+    "4": 2.5
+  },
+  "prop2_beta_max": 3.9688,
+  "prop2_beta_per_seed": {
+    "0": 3.9688,
+    "1": 3.9688,
+    "2": 3.9688,
+    "3": 3.9688,
+    "4": 3.9688
+  },
+  "prop2_beta_region": {
+    "rho": 1.0,
+    "note": "the exponential rate Lie <= -beta (V - V*) is certified on the SMALLER rho=1.0 box [x*+0.05, x*+1.05], a subset of the (4b) region"
+  },
+  "inner_offset": 0.05,
+  "property_certified": "(4b) Lie(x) = grad V . f(x, u_droop(x)) < 0",
+  "region_form": "axis-aligned box [x* + inner, x* + inner + rho] on active dims, pinned at x* elsewhere",
+  "bound_type": "EXACT",
+  "bound_note": "These are the per-axis bounds of the certified box itself, not a sampled estimate of a sublevel set. The certified region is the box; rho is a side length, not a V-sublevel radius. Every reported min/max is therefore a sound and tight description of the certified region's extent in that variable.",
+  "equilibrium_in_region": false,
+  "equilibrium_note": "The box is offset off the equilibrium by inner=0.05 in every active coordinate, so x* is NOT inside the certified region. The offset is deliberate: in the reduced coordinates z = [delta_i - delta_1, omega_i - omega_1] the Lie derivative is structurally 0 at x*, so (4b) with strict negativity cannot hold on any region containing x*. See NOTES.md, 'two-bus reduced-coordinate equilibrium trap'.",
+  "pinned_dims": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pinned_note": "The certified set is a 2-D box embedded in the 20-D state. The other 18 coordinates are pinned exactly at x* (zero width), so nothing is certified for states where they move.",
+  "ranges": {
+    "gen5": {
+      "delta": {
+        "unit": "rad",
+        "equilibrium": 0.4089077413082123,
+        "min": 0.45890775322914124,
+        "max": 2.9589078426361084,
+        "min_deg": 26.293476104736328,
+        "max_deg": 169.53292846679688,
+        "state_index": 4
+      },
+      "omega": {
+        "unit": "Hz",
+        "equilibrium": -2.465771942183892e-08,
+        "min": 0.04999997466802597,
+        "max": 2.549999952316284,
+        "state_index": 14
+      }
+    }
+  },
+  "operating_reference": {
+    "droop_saturation_hz": [
+      0.014423480652359667,
+      0.40292971012032336,
+      0.44713987091844404,
+      0.5019388848223001,
+      0.4528062992539865,
+      0.5984643339768985,
+      0.5016273435219931,
+      0.6365151444695502,
+      0.5647551571191347,
+      0.03414768575995334
+    ],
+    "disturbance_env": {
+      "delta_rad": 0.3,
+      "omega_hz": 0.4,
+      "source": "experiments/e6_algorithm2.py::disturbances"
+    },
+    "train_small_std": {
+      "delta_rad": 0.2,
+      "omega_hz": 0.5,
+      "source": "experiments/e0_reproduce.py DELTA_STD_SMALL/OMEGA_STD_SMALL"
+    },
+    "note": "These are the repo's own references for normal operation. The equilibrium is the operating point; the other three are excursion scales the repo trains or simulates over. No external grid standard is quoted because none is shipped here."
+  },
+  "operating_point_diagnostic": {
+    "method": "DENSE EVALUATION, not verification",
+    "method_note": "A grid of points evaluated exactly, with no bound propagation and no branch-and-bound. It certifies nothing. A positive Lie here IS a genuine violation of (4b) at a real state; the absence of one would prove nothing.",
+    "envelope": {
+      "delta_half_width_rad": 0.3,
+      "omega_half_width_hz": 0.4,
+      "centre": "x* (the operating point)",
+      "grid_points_per_axis": 41,
+      "total_points": 1681,
+      "source": "experiments/e6_algorithm2.py::disturbances(ang=0.3, freq=0.4)"
+    },
+    "cond_4b": {
+      "frac_points_lie_ge_0": 0.4991076740035693,
+      "max_lie": 35.97525405883789,
+      "note": "Lie >= 0 violates (4b). Lie is exactly 0 at x* by construction."
+    },
+    "prop2": {
+      "beta": 3.9688,
+      "frac_points_F_le_0": 0.4681737061273052,
+      "min_F": -30.288415908813477,
+      "note": "F = -(Lie + beta (V - V*)); F <= 0 violates Prop 2. Prop 2 admits equality at x*, so unlike (4b) it is not structurally blocked there."
+    }
+  },
+  "sources": [
+    "results\\e7_seed0.json",
+    "results\\e7_seed1.json",
+    "results\\e7_seed2.json",
+    "results\\e7_seed3.json",
+    "results\\e7_seed4.json"
+  ],
+  "verifier": "src/verify.py::certify_box, CROWN + input-space BaB, eps=0, PGD-audited"
+}
