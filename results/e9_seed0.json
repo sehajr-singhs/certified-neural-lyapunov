@@ -1,0 +1,424 @@
+{
+  "experiment": "e9_operating_region",
+  "seed": 0,
+  "slice_dim": 2,
+  "active_buses": [
+    5
+  ],
+  "active_dims": [
+    4,
+    14
+  ],
+  "target_region": {
+    "form": "centered box x* +/- half_widths (contains the equilibrium)",
+    "half_widths": [
+      0.3,
+      0.4
+    ],
+    "angle_unit": "rad",
+    "freq_unit": "Hz",
+    "provenance": "per-generator standard deviations of the disturbance in experiments/e6_algorithm2.py::disturbances(ang=0.3, freq=0.4), applied as ang*randn, so this is the 1-sigma disturbance box. A repo scale, not a grid operating standard."
+  },
+  "condition": {
+    "certified": "prop2: Lie <= -beta (V - V*)",
+    "beta_train": 1.0,
+    "also_certified": "4a: V - V* >= 0",
+    "why_not_4b": "strict (4b) is FALSE on any region containing x*, since Lie(x*) = 0 exactly"
+  },
+  "equilibrium_in_target_box": true,
+  "tolerance_note": "Both conditions hold with EQUALITY at x*, so the true infimum of F over any box containing x* is exactly 0 and every sound lower bound is <= 0. F >= 0 therefore cannot be certified at zero tolerance on such a box, by the structure of the problem and not by any weakness of the verifier. Track A reports F >= -eps; Track B removes a small box around x* and reports a genuine eps = 0 certificate.",
+  "track_a": {
+    "label": "TOLERANCE: certifies F >= -eps, NOT F >= 0",
+    "eps": 0.001,
+    "prop2": {
+      "max_scale": 0.0,
+      "sweep": [
+        {
+          "scale": 0.1,
+          "eps": 0.001,
+          "verdict": "unknown",
+          "certified": false,
+          "subdomains": 8,
+          "seconds": 71.53,
+          "certified_lower_bound_F": null,
+          "worst_lower_bound": -0.21026955544948578,
+          "reason": "timeout"
+        }
+      ],
+      "certified_half_widths": [
+        0.0,
+        0.0
+      ],
+      "min_eps_full_box": 0.015625,
+      "min_eps_record": {
+        "scale": 1.0,
+        "eps": 0.015625,
+        "verdict": "verified",
+        "certified": true,
+        "subdomains": 98,
+        "seconds": 13.35,
+        "certified_lower_bound_F": 0.0,
+        "worst_lower_bound": -24.93882,
+        "reason": null,
+        "audit_min_F": -0.00014
+      }
+    },
+    "cond_4a": {
+      "max_scale": 0.1,
+      "sweep": [
+        {
+          "scale": 0.1,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 9,
+          "seconds": 0.15,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": -0.00293,
+          "reason": null,
+          "audit_min_F": -0.00089
+        },
+        {
+          "scale": 0.25,
+          "eps": 0.001,
+          "verdict": "unknown",
+          "certified": false,
+          "subdomains": 30,
+          "seconds": 1.4,
+          "certified_lower_bound_F": null,
+          "worst_lower_bound": -0.03091907501220703,
+          "reason": "unresolved_leaves"
+        }
+      ],
+      "certified_half_widths": [
+        0.03,
+        0.04
+      ],
+      "min_eps_full_box": 0.015625,
+      "min_eps_record": {
+        "scale": 1.0,
+        "eps": 0.015625,
+        "verdict": "verified",
+        "certified": true,
+        "subdomains": 19,
+        "seconds": 8.29,
+        "certified_lower_bound_F": 0.0,
+        "worst_lower_bound": -0.19139,
+        "reason": null,
+        "audit_min_F": -0.00092
+      }
+    },
+    "seconds": 355.4
+  },
+  "track_b": {
+    "label": "ZERO TOLERANCE: certifies F >= 0 exactly, on the region minus a hole at x*",
+    "scale": 1.0,
+    "prop2": {
+      "min_inner_frac": 0.4,
+      "sweep": [
+        {
+          "scale": 1.0,
+          "inner_frac": 0.05,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 0,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -6.24391508102417,
+          "counterexample": null,
+          "F_at_ce": null,
+          "subdomains": 6,
+          "seconds": 50.6
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.1,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 1,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "unresolved_leaves",
+          "worst_lower_bound": -0.6591605544090271,
+          "counterexample": null,
+          "F_at_ce": null,
+          "subdomains": 40,
+          "seconds": 6.5
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.2,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 5,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -3.830190896987915,
+          "counterexample": null,
+          "F_at_ce": null,
+          "subdomains": 49,
+          "seconds": 28.8
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.4,
+          "eps": 0.0,
+          "certified": true,
+          "n_tiles": 8,
+          "certified_margin": 0.0,
+          "audit_min_F": 0.0542,
+          "subdomains": 41,
+          "seconds": 4.2,
+          "removed_half_widths": [
+            0.12,
+            0.16
+          ]
+        }
+      ]
+    },
+    "cond_4a": {
+      "min_inner_frac": 0.4,
+      "sweep": [
+        {
+          "scale": 1.0,
+          "inner_frac": 0.05,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 1,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "unresolved_leaves",
+          "worst_lower_bound": -0.02418994903564453,
+          "counterexample": null,
+          "F_at_ce": null,
+          "subdomains": 16,
+          "seconds": 2.3
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.1,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 6,
+          "n_tiles": 8,
+          "verdict": "violation",
+          "reason": null,
+          "worst_lower_bound": -0.012421607971191406,
+          "counterexample": [
+            -0.11823953688144684,
+            0.3428506851196289,
+            0.2497311532497406,
+            0.1984969675540924,
+            0.44602450728416443,
+            0.2373712956905365,
+            0.24966147541999817,
+            0.19950535893440247,
+            0.4288561940193176,
+            -0.25418955087661743,
+            1.2428838402911424e-08,
+            1.7064235180441756e-07,
+            6.512598815788806e-08,
+            2.714527269631617e-08,
+            0.019999977201223373,
+            1.1285006706884815e-07,
+            2.644364727188986e-08,
+            3.565241257774687e-08,
+            2.2258737075731005e-08,
+            -1.4642613166415686e-07
+          ],
+          "F_at_ce": -0.0008516311645507812,
+          "subdomains": 58,
+          "seconds": 20.8
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.2,
+          "eps": 0.0,
+          "certified": false,
+          "failed_tile": 6,
+          "n_tiles": 8,
+          "verdict": "violation",
+          "reason": null,
+          "worst_lower_bound": -0.012484550476074219,
+          "counterexample": [
+            -0.11823953688144684,
+            0.3428506851196289,
+            0.2497311532497406,
+            0.1984969675540924,
+            0.46890774369239807,
+            0.2373712956905365,
+            0.24966147541999817,
+            0.19950535893440247,
+            0.4288561940193176,
+            -0.25418955087661743,
+            1.2428838402911424e-08,
+            1.7064235180441756e-07,
+            6.512598815788806e-08,
+            2.714527269631617e-08,
+            0.009999974630773067,
+            1.1285006706884815e-07,
+            2.644364727188986e-08,
+            3.565241257774687e-08,
+            2.2258737075731005e-08,
+            -1.4642613166415686e-07
+          ],
+          "F_at_ce": -0.0006313323974609375,
+          "subdomains": 38,
+          "seconds": 45.5
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.4,
+          "eps": 0.0,
+          "certified": true,
+          "n_tiles": 8,
+          "certified_margin": 0.0,
+          "audit_min_F": 0.00267,
+          "subdomains": 16,
+          "seconds": 10.7,
+          "removed_half_widths": [
+            0.12,
+            0.16
+          ]
+        }
+      ]
+    },
+    "seconds": 769.2
+  },
+  "prop2_beta_max": 0.0,
+  "certified_scale_joint": 0.0,
+  "certified_scale_note": "headline scale is min(prop2, 4a): a decrease certificate on a region where V is not certified positive definite does not establish stability, so the certified region is the intersection",
+  "certified_ranges": {
+    "gen5": {
+      "delta": {
+        "unit": "rad",
+        "equilibrium": 0.4089077413082123,
+        "certified_min": 0.4089077413082123,
+        "certified_max": 0.4089077413082123,
+        "operating_min": 0.10890772938728333,
+        "operating_max": 0.7089077234268188
+      },
+      "omega": {
+        "unit": "Hz",
+        "equilibrium": -2.465771942183892e-08,
+        "certified_min": -2.465771942183892e-08,
+        "certified_max": -2.465771942183892e-08,
+        "operating_min": -0.40000003576278687,
+        "operating_max": 0.3999999761581421
+      }
+    }
+  },
+  "jacobian_crosscheck": {
+    "condition": "prop2",
+    "beta": 1.0,
+    "max_scale": {
+      "analytic": 0.0,
+      "jacobian": 0.0
+    },
+    "soundness_scan": {
+      "n_boxes": 24,
+      "contradictions": 0,
+      "worst_gap": 0.0,
+      "worst_case": null
+    },
+    "agreement": true,
+    "disagreements": []
+  },
+  "dreal_crosscheck": {
+    "condition": "prop2",
+    "solver": "dReal",
+    "delta": 0.001,
+    "beta": 1.0,
+    "region": "centered box x* +/- 1.0*half, minus the inner box at inner_frac=0.4, tiled exactly",
+    "free_idx": [
+      4,
+      14
+    ],
+    "result": "dreal_unavailable",
+    "note": "dReal has no Windows wheel; run in the WSL venv (LD_LIBRARY_PATH=~/drealpkg/runlibs). The encoding is built from the analytic V/grad in src/graphs.py, so it certifies the identical function CROWN does. No number fabricated."
+  },
+  "dense_diagnostic": {
+    "after_retrain": {
+      "method": "DENSE EVALUATION, not verification",
+      "points": 1681,
+      "grid_per_axis": 41,
+      "beta": 1.0,
+      "frac_lie_ge_0": 0.000594883997620464,
+      "max_lie": 5.725352093577385e-05,
+      "frac_prop2_violated": 0.0,
+      "min_prop2_F": 9.4674447836951e-07,
+      "frac_4a_violated": 0.00594883997620464,
+      "min_4a": -0.000823974609375
+    },
+    "before_retrain_as_trained": {
+      "method": "DENSE EVALUATION, not verification",
+      "points": 1681,
+      "grid_per_axis": 41,
+      "beta": 1.0,
+      "frac_lie_ge_0": 0.20285544318857823,
+      "max_lie": 2.4587595462799072,
+      "frac_prop2_violated": 0.20761451516954194,
+      "min_prop2_F": -2.597963571548462,
+      "frac_4a_violated": 0.13087447947650208,
+      "min_4a": -0.04666328430175781
+    },
+    "note": "dense evaluation only; certifies nothing either way"
+  },
+  "train_puncture_frac": 0.05,
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed0.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 19.085211
+  },
+  "train_seconds": 1127.3,
+  "train_steps": 250,
+  "train_diagnostics": {
+    "init_cells": 24,
+    "final_cells": 184,
+    "frac_verified_traincells": 1.0,
+    "min_lb_traincells": 0.017,
+    "history": [
+      {
+        "step": 0,
+        "cells": 24,
+        "frac_4b_verified": 0.292,
+        "min_lb_4b": -7.065,
+        "min_lb_4a": -0.101,
+        "worst_pgd_lie": 2.608,
+        "loss": 3.2645
+      },
+      {
+        "step": 100,
+        "cells": 52,
+        "frac_4b_verified": 0.462,
+        "min_lb_4b": -0.194,
+        "min_lb_4a": -0.009,
+        "worst_pgd_lie": 0.013,
+        "loss": 0.0598
+      },
+      {
+        "step": 200,
+        "cells": 129,
+        "frac_4b_verified": 0.705,
+        "min_lb_4b": -0.032,
+        "min_lb_4a": 0.012,
+        "worst_pgd_lie": 0.016,
+        "loss": 0.0138
+      },
+      {
+        "step": 249,
+        "cells": 184,
+        "frac_4b_verified": 1.0,
+        "min_lb_4b": 0.017,
+        "min_lb_4a": -0.025,
+        "worst_pgd_lie": -0.021,
+        "loss": 0.0193
+      }
+    ],
+    "note": "training-time BaB is coarser than the verifier; diagnostic only"
+  },
+  "headline_verifier": "src/verify.py::certify_box, CROWN + input-space BaB, PGD-audited; same driver as E7/E4, only the region and condition changed",
+  "checkpoint": "results\\lyap_opreg_seed0.pt"
+}

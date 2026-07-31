@@ -1,0 +1,65 @@
+# E9: certified training targeted at the OPERATING neighbourhood, not an offset box.
+# Differs from configs/certified_train.yaml in three places, each deliberate:
+#   the target box is centered on x* instead of offset from it,
+#   the certified condition is Proposition 2 instead of strict (4b),
+#   the (4a) margin is scaled by distance from x* so it is not asking for something
+#   false at the equilibrium, where V - V* is exactly 0.
+
+slice:
+  active_buses: [5]        # 1-indexed generators whose (delta, omega) vary.
+                           #   [5]    -> 2-D gen-5 slice, the run reported here
+                           #   [5, 9] -> 4-D, not run until 2-D is settled
+
+operating:
+  # Per-generator standard deviations of the disturbance experiments/e6_algorithm2.py
+  # simulates: disturbances(ang=0.3, freq=0.4) applies ang*randn and freq*randn. So
+  # the target box x* +/- (angle_std, freq_std) is the 1-sigma disturbance box. This
+  # is a scale taken from this repo, NOT an external grid operating standard, and it
+  # is reported that way everywhere.
+  angle_std_rad: 0.3
+  freq_std_hz: 0.4
+
+condition:
+  # Proposition 2, Lie <= -beta (V - V*). Strict (4b) cannot be used here: it is
+  # false at the equilibrium, where Lie is exactly 0, so no region containing x* is
+  # verifiable under it. Prop 2 holds with equality at x* and so is admissible.
+  beta_train: 1.0          # the rate trained against; the largest CERTIFIABLE beta
+                           # is measured afterwards by audited bisection, not assumed
+
+train:
+  steps: 250               # cut from 400 after watching a full seed-0 curve: the loss
+                           # plateaus by step 200 (0.0598 at 100, 0.0138 at 200, 0.0169 at
+                           # 300) and the bounds stop moving, so steps past ~200 are no-ops.
+                           # Same reasoning and same kind of cut E7 documented (1200 -> 400).
+  lr: 0.006
+  eps: 0.15                # certified-margin target, scaled per cell by the squared
+                           # normalized distance to x* so the margin vanishes at the
+                           # equilibrium, where the condition is an equality
+  margin_4a: 0.05          # positive-definiteness margin, scaled the same way
+  w_4a: 1.0                # raised from the 0.5 E7 used: the first centered smoke run
+                           # improved the Prop-2 bound (-7.68 -> -0.52 in 60 steps) while
+                           # the (4a) bound got WORSE (-0.105 -> -0.782), so the two terms
+                           # were not balanced once the region moved onto x*
+  w_pgd: 0.5
+  method: CROWN
+  puncture_frac: 0.05      # remove x* +/- 0.05*half (0.015 rad, 0.020 Hz) from the TRAINING
+                           # cells. A cell containing x* has true min F = 0, so its sound
+                           # lower bound is always <= 0 and its hinge can never reach zero,
+                           # which is permanent unsatisfiable pressure competing with the
+                           # terms that can be satisfied. Training on the same punctured
+                           # geometry Track B verifies makes every cell's target achievable.
+
+bab:
+  init_max_side: 0.2       # the operating box is much smaller than E7's 2.5-wide box
+                           # (0.6 x 0.8), so the initial grid side is smaller too
+  max_cells: 256
+  split_every: 40
+
+verify:
+  eps_tolerance: 1.0e-3    # Track A tolerance, matching the dReal delta used in this repo
+  scale_grid: [0.1, 0.25, 0.5, 0.75, 1.0]
+  inner_frac_grid: [0.02, 0.05, 0.10, 0.20, 0.40]
+  min_width: 0.02
+  time_budget_s: 45
+
+seeds: [0, 1, 2, 3, 4]

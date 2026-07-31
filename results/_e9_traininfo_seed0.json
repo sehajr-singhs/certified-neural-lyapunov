@@ -1,0 +1,68 @@
+{
+  "seed": 0,
+  "slice_dim": 2,
+  "active_buses": [
+    5
+  ],
+  "active_dims": [
+    4,
+    14
+  ],
+  "half_widths": [
+    0.3,
+    0.4
+  ],
+  "box": "centered",
+  "cond_mode": "prop2",
+  "beta_train": 1.0,
+  "puncture_frac": 0.05,
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed0.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 19.085211
+  },
+  "train_seconds": 1127.3,
+  "train_steps": 250,
+  "init_cells": 24,
+  "final_cells": 184,
+  "history": [
+    {
+      "step": 0,
+      "cells": 24,
+      "frac_4b_verified": 0.292,
+      "min_lb_4b": -7.065,
+      "min_lb_4a": -0.101,
+      "worst_pgd_lie": 2.608,
+      "loss": 3.2645
+    },
+    {
+      "step": 100,
+      "cells": 52,
+      "frac_4b_verified": 0.462,
+      "min_lb_4b": -0.194,
+      "min_lb_4a": -0.009,
+      "worst_pgd_lie": 0.013,
+      "loss": 0.0598
+    },
+    {
+      "step": 200,
+      "cells": 129,
+      "frac_4b_verified": 0.705,
+      "min_lb_4b": -0.032,
+      "min_lb_4a": 0.012,
+      "worst_pgd_lie": 0.016,
+      "loss": 0.0138
+    },
+    {
+      "step": 249,
+      "cells": 184,
+      "frac_4b_verified": 1.0,
+      "min_lb_4b": 0.017,
+      "min_lb_4a": -0.025,
+      "worst_pgd_lie": -0.021,
+      "loss": 0.0193
+    }
+  ],
+  "frac_verified_traincells": 1.0,
+  "min_lb_traincells": 0.017
+}

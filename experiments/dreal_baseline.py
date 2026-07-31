@@ -57,9 +57,13 @@ def delu_prime(a):
     return dexp(-drelu(-a))
 
 
-def build_symbolic(system, V, xstar, free_idx, lo, hi):
-    """Return (constraints, lie_expr, xvars) for the region with only free_idx
-    varying. Everything is a dReal expression of the free variables."""
+def build_symbolic(system, V, xstar, free_idx, lo, hi, with_V=False):
+    """Return (constraints, lie_expr) for the region with only free_idx varying.
+    Everything is a dReal expression of the free variables.
+
+    with_V=True additionally returns the expression for V(x) - V(x*), so the caller
+    can encode Proposition 2, Lie + beta (V - V*) >= 0, and not only strict (4b).
+    Existing callers unpack two values and are unaffected."""
     n = system["n"]
     R = system["minus_ref"]                       # (2n, 2(n-1))
     W1 = V.net.dense1.weight.detach().numpy(); b1 = V.net.dense1.bias.detach().numpy()
@@ -100,7 +104,21 @@ def build_symbolic(system, V, xstar, free_idx, lo, hi):
         cos_term = sum(float(G[i, j]) * (dcos(delta[i] - delta[j]) - (1.0 if i == j else 0.0)) for j in range(n))
         xdot.append((float(Pm[i]) - u[i] - sin_term - cos_term) / float(M[i]))
     lie = sum(grad_x[i] * xdot[i] for i in range(2 * n))
-    return cons, lie
+    if not with_V:
+        return cons, lie
+    # V(x) - V(x*). b2 is carried on both sides and cancels in the difference; it is
+    # kept explicit so each side is the actual V and not a shifted one.
+    b2 = float(V.net.dense2.bias.detach().numpy()[0])
+    Vexpr = sum(float(W2[h]) * delu(a[h]) for h in range(H)) + b2
+    zs = (xstar.numpy().ravel() @ R)
+    astar = [float(sum(zs[j] * W1[h, j] for j in range(len(zs))) + b1[h]) for h in range(H)]
+    Vstar = float(sum(float(W2[h]) * _np_elu(astar[h]) for h in range(H)) + b2)
+    return cons, lie, (Vexpr - Vstar)
+
+
+def _np_elu(a):
+    """The same relu/exp ELU identity, in numpy, for the constant V(x*)."""
+    return max(a, 0.0) - max(1.0 - np.exp(-max(-a, 0.0)), 0.0)
 
 
 def run(seed=0, rung=1, delta=1e-3, budget=600):

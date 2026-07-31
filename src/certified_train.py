@@ -91,6 +91,58 @@ def _pgd_worst_lie(cond, sp, xstar, box, k, generator, steps=60, lr=0.03):
     return x, cond.lie(x).squeeze(-1).detach()
 
 
+def _pgd_worst_F(cond, sp, xstar, box, k, generator, steps=60, lr=0.03):
+    """Empirical worst case of the condition output F itself (we want F >= 0), as
+    opposed to _pgd_worst_lie which is specific to the (4b) sign convention. Used
+    for the centered/Prop-2 run, where the quantity being driven positive is
+    F = -(Lie + beta (V - V*)) rather than -Lie. Returns (states, F values)."""
+    xstar = xstar.reshape(1, -1)
+    xL, xU = box
+    lo = torch.tensor([xL[0, d].item() for d in sp.active_dims])
+    hi = torch.tensor([xU[0, d].item() for d in sp.active_dims])
+    c = (lo + (hi - lo) * torch.rand(k, sp.slice_dim, generator=generator)).clone().requires_grad_(True)
+    opt = torch.optim.Adam([c], lr=lr)
+    for _ in range(steps):
+        x = sp.embed(xstar, c)
+        loss = cond(x).sum()          # minimize F
+        opt.zero_grad(); loss.backward(); opt.step()
+        with torch.no_grad():
+            c.clamp_(lo, hi)
+    x = sp.embed(xstar, c.detach())
+    return x, cond(x).squeeze(-1).detach()
+
+
+def _norm_dist_to_xstar(sp, xstar, half, cells=None, points=None):
+    """Normalized infinity-norm distance from x* to each cell (or point), with each
+    active coordinate scaled by its own half width, so the result is 0 at the
+    equilibrium and 1 at the box corner.
+
+    This is what makes a region CONTAINING the equilibrium trainable at all. Both
+    conditions we certify hold with EQUALITY at x*: the Lie derivative is exactly 0
+    there, and V - V* is exactly 0 there. So a hinge demanding a constant positive
+    margin over a region containing x* is asking for something false, and the
+    optimizer would push against it forever. Instead the required margin is scaled
+    by the SQUARE of this distance, which is the right order: for a smooth V with a
+    minimum at x*, both V - V* and the Prop-2 residual vanish quadratically in the
+    distance from x*. A cell containing x* is then asked only for F >= 0, which is
+    exactly what the condition actually claims there."""
+    xs = xstar.reshape(1, -1)
+    if points is not None:
+        d = torch.zeros(points.shape[0])
+        for k, dim in enumerate(sp.active_dims):
+            d = torch.maximum(d, (points[:, dim] - xs[0, dim]).abs() / half[k])
+        return d
+    out = []
+    for cL, cU in cells:
+        m = 0.0
+        for k, dim in enumerate(sp.active_dims):
+            lo_gap = cL[0, dim].item() - xs[0, dim].item()
+            hi_gap = xs[0, dim].item() - cU[0, dim].item()
+            m = max(m, max(lo_gap, hi_gap, 0.0) / half[k])
+        out.append(m)
+    return torch.tensor(out, dtype=torch.float32)
+
+
 def _split_hard(bm4b, sp, cells, margin, max_cells):
     """Training-time BaB split. cells is a list of (xL,xU). Split every cell whose
     certified lower bound of F(4b) is < margin, along the active dimension that
@@ -136,6 +188,26 @@ def _split_hard(bm4b, sp, cells, margin, max_cells):
     return keep + new
 
 
+def _tile(xL, xU, active_dims, max_side):
+    """Split one box into sub-boxes whose every active side is <= max_side."""
+    axes = []
+    for d in active_dims:
+        lo, hi = xL[0, d].item(), xU[0, d].item()
+        m = max(1, int(np.ceil((hi - lo) / max_side)))
+        edges = np.linspace(lo, hi, m + 1)
+        axes.append(list(zip(edges[:-1], edges[1:])))
+    out = [()]
+    for ax in axes:
+        out = [tuple(list(p) + [c]) for p in out for c in ax]
+    boxes = []
+    for cell in out:
+        aL, aU = xL.clone(), xU.clone()
+        for k, d in enumerate(active_dims):
+            aL[0, d] = cell[k][0]; aU[0, d] = cell[k][1]
+        boxes.append((aL, aU))
+    return boxes
+
+
 def _warmstart_V(system, warmstart, require_warmstart):
     """Build V and load the as-trained weights. This is the controlled-comparison
     guarantee Prof. Cui asked for: certified training must REFINE the identical
@@ -168,27 +240,76 @@ def _warmstart_V(system, warmstart, require_warmstart):
 def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart=True,
           inner=0.05, rho_target=2.5, init_max_side=0.7, max_cells=256,
           steps=1200, lr=6e-3, split_every=40, eps=0.15, margin_4a=0.05,
-          w_4a=0.5, w_pgd=0.5, method="CROWN", verbose=True):
+          w_4a=0.5, w_pgd=0.5, method="CROWN", verbose=True,
+          box="offset", half_widths=None, cond_mode="4b", beta_train=None,
+          puncture_frac=None):
     """Certified-train V on the projected slice. Trains V only; the controller is
     the fixed LinearDroop. V is warm-started from the as-trained checkpoint and
     REFINED, never reinitialized (see _warmstart_V). Returns (V, history).
-    Deterministic given seed."""
+    Deterministic given seed.
+
+    Two target-region modes. The defaults reproduce E7 exactly and are unchanged:
+
+      box="offset"   (default) the E7/E4 region [x* + inner, x* + inner + rho_target]
+                     on every active coordinate, isotropic, NOT containing x*.
+      box="centered" the operating region x* +/- half_widths, per-coordinate, which
+                     DOES contain x*. Requires half_widths (length slice_dim).
+
+    Two conditions:
+
+      cond_mode="4b"    (default) strict decrease, F = -Lie. Cannot hold on any
+                        region containing x*, since Lie(x*) = 0 exactly.
+      cond_mode="prop2" F = -(Lie + beta_train (V - V*)), Proposition 2, which
+                        holds with equality at x* and so is admissible there.
+
+    With box="centered" the per-cell hinge margins are scaled by the squared
+    normalized distance to x* (see _norm_dist_to_xstar) so the objective never asks
+    for a positive margin where the condition is an equality. With box="offset" the
+    margins are the constants E7 used, so that path is bit-for-bit the old one.
+
+    puncture_frac (centered only) removes the small box x* +/- puncture_frac*half
+    from the TRAINING cells. This is not cosmetic. A cell that contains x* has true
+    min F = 0, so its sound lower bound is always <= 0 and the hinge relu(-lb) on it
+    can never reach zero however good V becomes: it is permanent unsatisfiable
+    pressure on the objective, competing with the terms that can be satisfied.
+    Removing the same hole the zero-tolerance verification removes makes every
+    training cell's target achievable, and trains on the geometry that is actually
+    certified. Leave it None to train on the full centered box including x*."""
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed + 100)
     n = system["n"]
     xstar = torch.as_tensor(xstar, dtype=torch.float32).reshape(1, -1)
     sp = SliceSpec(system, active_buses)
+    assert box in ("offset", "centered")
+    assert cond_mode in ("4b", "prop2")
+    if cond_mode == "prop2" and beta_train is None:
+        raise ValueError("cond_mode='prop2' needs beta_train")
+    if box == "centered":
+        if half_widths is None:
+            raise ValueError("box='centered' needs half_widths, one per active coordinate")
+        half = [float(h) for h in half_widths]
+        assert len(half) == sp.slice_dim, f"expected {sp.slice_dim} half widths, got {len(half)}"
+        lo_off, hi_off = [-h for h in half], list(half)
+    else:
+        half = None
+        lo_off, hi_off = inner, inner + rho_target
 
     V, ws_info = _warmstart_V(system, warmstart, require_warmstart)
     ctrl = LinearDroop(system)
-    cond4b = LyapunovCondition(system, V, ctrl, mode="4b", x_star=xstar)
+    cond_main = LyapunovCondition(system, V, ctrl, mode=cond_mode, x_star=xstar,
+                                  beta=beta_train)
     cond4a = LyapunovCondition(system, V, ctrl, mode="4a", x_star=xstar)
 
     ex = xstar.clone()
-    bm4b = BoundedModule(cond4b, ex, verbose=False)
+    bm_main = BoundedModule(cond_main, ex, verbose=False)
     bm4a = BoundedModule(cond4a, ex, verbose=False)
 
-    cells = sp.grid(xstar, inner, inner + rho_target, init_max_side)
+    if half is not None and puncture_frac:
+        cells = []
+        for bL, bU in sp.punctured(xstar, half, puncture_frac):
+            cells += _tile(bL, bU, sp.active_dims, init_max_side)
+    else:
+        cells = sp.grid(xstar, lo_off, hi_off, init_max_side)
     init_cells = len(cells)
     opt = torch.optim.Adam(V.parameters(), lr=lr)
     for p in V.parameters():
@@ -196,37 +317,53 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
 
     t0 = time.time()
     history = []
-    box_full = sp.box(xstar, inner, inner + rho_target)
+    box_full = sp.box(xstar, lo_off, hi_off)
     for step in range(steps):
         xL = torch.cat([c[0] for c in cells], 0)
         xU = torch.cat([c[1] for c in cells], 0)
-        lb4b = _batched_lb(bm4b, xL, xU, method)
+        lb_main = _batched_lb(bm_main, xL, xU, method)
         lb4a = _batched_lb(bm4a, xL, xU, method)
-        loss_4b = torch.relu(-lb4b + eps).mean()
-        loss_4a = torch.relu(margin_4a - lb4a).mean()      # V - V* >= margin_4a, anti-collapse
-        # PGD hinge: drive the empirical worst-case Lie negative fast
-        xatk, lie_atk = _pgd_worst_lie(cond4b, sp, xstar, box_full, 256, gen)
-        loss_pgd = torch.relu(cond4b.lie(xatk).squeeze(-1) + eps).mean()
-        loss = loss_4b + w_4a * loss_4a + w_pgd * loss_pgd
+        if half is None:
+            m_main = eps                                   # E7 path, constant margins
+            m_4a = margin_4a
+        else:
+            d2 = _norm_dist_to_xstar(sp, xstar, half, cells=cells) ** 2
+            m_main = eps * d2                              # vanishes at the equilibrium
+            m_4a = margin_4a * d2
+        loss_main = torch.relu(-lb_main + m_main).mean()
+        loss_4a = torch.relu(m_4a - lb4a).mean()            # V - V* >= margin, anti-collapse
+        # PGD hinge: drive the empirical worst case positive fast
+        if half is None:
+            xatk, lie_atk = _pgd_worst_lie(cond_main, sp, xstar, box_full, 256, gen)
+            loss_pgd = torch.relu(cond_main.lie(xatk).squeeze(-1) + eps).mean()
+            worst_pgd = float(lie_atk.max())
+        else:
+            xatk, F_atk = _pgd_worst_F(cond_main, sp, xstar, box_full, 256, gen)
+            dpt2 = _norm_dist_to_xstar(sp, xstar, half, points=xatk) ** 2
+            loss_pgd = torch.relu(-cond_main(xatk).squeeze(-1) + eps * dpt2).mean()
+            worst_pgd = float(-F_atk.min())                 # report as a violation size
+        loss = loss_main + w_4a * loss_4a + w_pgd * loss_pgd
         opt.zero_grad(); loss.backward(); opt.step()
 
         if (step + 1) % split_every == 0:
-            cells = _split_hard(bm4b, sp, cells, margin=0.0, max_cells=max_cells)
+            cells = _split_hard(bm_main, sp, cells, margin=0.0, max_cells=max_cells)
 
         if verbose and (step % 100 == 0 or step == steps - 1):
             with torch.no_grad():
-                frac = float((lb4b >= 0).float().mean())
+                frac = float((lb_main >= 0).float().mean())
                 rec = dict(step=step, cells=len(cells), frac_4b_verified=round(frac, 3),
-                           min_lb_4b=round(float(lb4b.min()), 3),
+                           min_lb_4b=round(float(lb_main.min()), 3),
                            min_lb_4a=round(float(lb4a.min()), 3),
-                           worst_pgd_lie=round(float(lie_atk.max()), 3),
+                           worst_pgd_lie=round(worst_pgd, 3),
                            loss=round(float(loss), 4))
             history.append(rec)
-            print(rec)
+            print(rec, flush=True)
 
     seconds = round(time.time() - t0, 1)
     return V, dict(seed=seed, slice_dim=sp.slice_dim, active_buses=sp.active_buses,
                    active_dims=sp.active_dims, inner=inner, rho_target=rho_target,
+                   box=box, half_widths=half, cond_mode=cond_mode, beta_train=beta_train,
+                   puncture_frac=puncture_frac,
                    init_cells=init_cells, final_cells=len(cells), steps=steps,
                    train_seconds=seconds, method=method,
                    warmstart=ws_info, history=history)

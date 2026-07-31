@@ -120,6 +120,47 @@ class SliceSpec:
             boxes.append((xL, xU))
         return boxes
 
+    def punctured(self, xstar, half, inner_frac):
+        """Tile the CENTERED box x* +/- half, minus the small centered box
+        x* +/- inner_frac*half, as an exact union of axis-aligned boxes.
+
+        Why this exists. Both certified conditions hold with EQUALITY at the
+        equilibrium: the Lie derivative is exactly 0 there and V - V* is exactly 0
+        there. So over any box containing x* the true infimum of F is 0, and every
+        SOUND lower bound is therefore <= 0, which means F >= 0 can never be
+        certified at zero tolerance on such a box. That is a property of the
+        problem, not a weakness of the verifier. Removing an arbitrarily small box
+        around x* restores a strictly positive infimum, so the punctured region CAN
+        be certified at eps = 0, and the size of the removed box is then an honest
+        measure of how close to the operating point the zero-tolerance certificate
+        reaches.
+
+        Each active axis is cut into [-h, -r], [-r, r], [r, h] with r =
+        inner_frac*h; the cartesian product is 3^slice_dim cells and we drop the
+        single all-middle cell, which is exactly the removed inner box. The union of
+        what remains is exactly the outer box minus that inner box, with no gaps and
+        no double counting beyond shared faces."""
+        if not (0.0 < inner_frac < 1.0):
+            raise ValueError(f"inner_frac must be in (0,1), got {inner_frac}")
+        xstar = xstar.reshape(1, -1)
+        half = self._as_vec(half)
+        axes = []
+        for k in range(self.slice_dim):
+            c = xstar[0, self.active_dims[k]].item()
+            h = half[k]; r = inner_frac * h
+            axes.append([(c - h, c - r), (c - r, c + r), (c + r, c + h)])
+        boxes = []
+        for cell in _product(axes):
+            if all(abs(cell[k][0] - (xstar[0, self.active_dims[k]].item() - inner_frac * half[k])) < 1e-12
+                   and abs(cell[k][1] - (xstar[0, self.active_dims[k]].item() + inner_frac * half[k])) < 1e-12
+                   for k in range(self.slice_dim)):
+                continue                       # the removed inner box itself
+            xL = xstar.clone(); xU = xstar.clone()
+            for k, d in enumerate(self.active_dims):
+                xL[0, d] = cell[k][0]; xU[0, d] = cell[k][1]
+            boxes.append((xL, xU))
+        return boxes
+
     def as_dict(self):
         return dict(active_buses=self.active_buses, active_dims=self.active_dims,
                     slice_dim=self.slice_dim, n=self.n)
