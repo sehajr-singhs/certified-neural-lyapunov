@@ -500,3 +500,148 @@ the region onto operating conditions is therefore a RETRAINING question, not a r
 The target box would have to include the operating neighbourhood, under Prop 2 rather than strict
 (4b) so the equilibrium is admissible, with (4a) positive definiteness enforced at x* at the same
 time. Not run, not claimed to work.
+
+
+## E9 (2026-07-30): retraining onto the operating neighbourhood, and what actually blocks it
+
+E8 showed the E7 certified region sits in the wrong place. E9 is the attempt to move it: target
+box CENTERED on x*, Proposition 2 instead of strict (4b), and (4a) enforced and verified on the
+same region. Five seeds, 2-D gen-5 slice, warm-started from the same lyap_seed{k}.pt that E4 and
+E7 start from. Results in results/e9_seed{k}.json, deep re-verification in
+results/e9_deep_seed{0,2}.json, SMT leg in results/e9_dreal_seed0.json, figure
+static/figures/operating_region_e9.png.
+
+BOTTOM LINE, mixed, and it must not be rounded up. The region DID move onto the operating
+neighbourhood: it is now an annulus centered on the operating point instead of a box sitting far
+away in one quadrant. But it still does NOT contain the operating point, on any seed, at zero
+tolerance. And the reason is not only the structural equality at x*: there are GENUINE violations
+of both conditions in the innermost neighbourhood, of magnitude 2e-4 to 2e-3.
+
+### The three changes, plus the one that was load-bearing and unplanned
+
+1. Target box x* +/- (0.3 rad, 0.4 Hz). Those two numbers are the per-generator STANDARD
+   DEVIATIONS of e6_algorithm2.py::disturbances (ang=0.3, freq=0.4 applied as ang*randn), so the
+   target is the 1-sigma disturbance box. A repo scale, not a grid standard. E8 called these an
+   "envelope" without saying they were sigmas; corrected here.
+2. Proposition 2 instead of strict (4b). Measured, not assumed: F(x*) = -3.5e-07, i.e. exactly 0
+   in float32, so strict (4b) is false on any region containing x*. The training loss and the
+   verifier both use the Prop-2 graph. There is no place where one uses (4b) and the other Prop 2.
+3. (4a) positive definiteness in the objective and verified over the same region.
+
+The unplanned one. A training cell CONTAINING x* has true min F = 0, so its sound lower bound is
+always <= 0 and its hinge relu(-lb) can never reach zero. That is permanent unsatisfiable pressure
+competing with the terms that CAN be satisfied. Measured, not theorised: the first centered run
+drove Prop 2 from -7.68 to -0.52 in 60 steps while (4a) DEGRADED from -0.105 to -0.782. Fix, both
+recorded in configs/operating_region.yaml: train on the same punctured geometry the zero-tolerance
+verification uses (puncture_frac=0.05), and raise w_4a from 0.5 to 1.0. After that (4a) improves
+during training instead of degrading.
+
+### The tolerance structure, which governs how every number below reads
+
+Both certified conditions hold with EQUALITY at x*: Lie(x*) = 0 and V(x*) - V* = 0. So the true
+infimum of F over any box containing x* is exactly 0, and every SOUND lower bound is <= 0. F >= 0
+can NEVER be certified at zero tolerance on a region containing the equilibrium. That is the
+structure of the problem, not a weakness of CROWN, and no amount of branch-and-bound removes it.
+Hence two tracks, never conflated:
+
+  Track A: F >= -eps over the full centered box. Bounds the violation. NOT a decrease certificate;
+           with eps > 0 it permits Lie <= eps near x*.
+  Track B: F >= 0 exactly, on the box minus a hole at x*. A real certificate. The hole size says
+           how close to the operating point it reaches. SliceSpec.punctured tiles the region
+           exactly (8 boxes at 2-D, 80 at 4-D; union area verified exact).
+
+### Five seeds, E7 protocol (CROWN, min_width 0.02, 15 s budget)
+
+  seed  A:prop2  A:4a   min-eps(prop2)  B:prop2 hole  B:4a hole  beta_max  jac  contra
+  0     0.0      0.1    0.0156          0.4           0.4        0.0       ok   0
+  1     0.0      1.0    0.2969          none          0.4        0.0       ok   0
+  2     0.0      1.0    0.0156          0.2           0.2        0.0       ok   0
+  3     0.0      0.0    0.0156          0.2           0.4        0.0       ok   0
+  4     0.0      0.0    0.0156          0.2           0.2        0.0       ok   0
+
+Spread is large ((4a) Track A ranges 0.0 to the full box; min-eps for prop2 ranges 19x), so this
+is reported as a spread and never as a mean.
+
+### The deep re-verification, which REVERSED the Track A headline on seed 0
+
+The Track A zeros above are an artifact of the E7 protocol's budget and looser bound, NOT a
+property of the trained V. Re-verified with CROWN-Optimized, min_width 0.005, 600 s. Both settings
+are sound; CROWN-Optimized is simply tighter, and NOTES already records IBP -132.0 / CROWN -32.5 /
+CROWN-Opt +2.0 on the E7 annulus, where only CROWN-Opt cleared zero.
+
+                             seed 0                seed 2
+                          headline / deep       headline / deep
+  Track A prop2 max scale    0.0  / 1.0            0.0  / 0.0
+  Track A 4a    max scale    0.1  / 1.0            1.0  / 1.0
+  Track B prop2 min hole     0.4  / 0.1            0.2  / 0.1
+  Track B 4a    min hole     0.4  / 0.4            0.2  / 0.1
+
+I reported the Track A zeros as "the retrain failed" BEFORE running this probe. That reading was
+wrong and is corrected here. The five-seed table is at the weaker protocol and understates the
+trained V; only seeds 0 and 2 have been re-measured deep.
+
+### Where it fails, and which kind of failure. This is the point of E9.
+
+Seeds 0 and 2 fail differently, and neither generalises to the other. Both are genuine.
+
+- Seed 0. Prop 2 has NO genuine violation anywhere: dense evaluation over the operating box finds
+  0.000, and every Prop-2 verifier failure is verdict "unknown", never "violation". At zero
+  tolerance Prop 2 certifies the operating box minus only +/- (0.03 rad, 0.04 Hz), audit margin
+  +0.0027, strictly positive. What blocks seed 0 is (4a): the verifier returns verdict "violation"
+  with explicit counterexamples at holes 0.05, 0.1 AND 0.2, F = -5.97e-4, -9.17e-4, -6.44e-4, so V
+  dips below V* at states as far out as +/- (0.06 rad, 0.08 Hz). It certifies only once
+  +/- (0.12 rad, 0.16 Hz) is removed. The JOINT zero-tolerance region is set entirely by (4a).
+- Seed 2. The opposite. (4a) certifies the full box at eps=1e-3 and needs only a 0.1 hole at zero
+  tolerance, but PROP 2 has a GENUINE violation inside the operating box: Track A at scale 0.1
+  returns verdict "violation" with F = -1.663e-3, past the 1e-3 tolerance. Its dense diagnostic had
+  already flagged this (frac_prop2_violated = 0.001, the only seed above zero). The violation lives
+  INSIDE +/- (0.03, 0.04), which is why Track B still certifies at hole 0.1: removing that region
+  removes the violation. Joint zero-tolerance region is the box minus +/- (0.03 rad, 0.04 Hz).
+
+So "Prop 2 is solved on the operating neighbourhood" is TRUE for seed 0 and FALSE for seed 2. It
+must not be stated unqualified. Running the second deep seed is what caught this.
+
+The full-box Track A results at eps = 1e-3 are NOT stability certificates. On seed 0 the (4a) audit
+at scale 1.0 finds V - V* = -9.19e-4: the tolerance ACCOMMODATES the genuine violation rather than
+excluding it. Quoting "the full operating box certifies" without that qualifier would be false.
+
+### Mechanism, consistent across all five seeds
+
+At the last training step Prop 2 ends POSITIVE on the whole punctured grid on every seed (+0.017,
++0.073, +0.005, ...) while (4a) ends NEGATIVE on every seed (-0.025, -0.085, -0.027, ...). Seed 0
+had (4a) at +0.012 at step 200 and -0.025 by step 249, so the two objectives are in ACTIVE TENSION,
+not slow convergence. Making V decrease fast enough on a region containing the equilibrium while
+keeping it positive definite there are fighting each other for this architecture and this loss.
+That is the honest headline finding of E9.
+
+### Cross-check, maintained at the E7 standard
+
+JacobianOP agrees on all five seeds, 0 soundness contradictions over 24 boxes per seed. dReal (WSL,
+delta=1e-3) on seed 0's Track B region: delta-unsat on all 8 tiles in 2.22 s, agreeing with CROWN.
+Three-verifier cross-check intact on the region that certifies. experiments/e9_dreal_wsl.py is the
+WSL half, needed because the Windows host has no dReal wheel and the WSL venv has no auto_LiRPA.
+The puncture is REQUIRED for the SMT query to mean anything: over a region containing x* the
+negation Lie + beta(V - V*) >= 0 is SATISFIED at x* itself, so dReal would return delta-sat with
+the equilibrium as its model, which is the structural equality and not a counterexample.
+
+### What this says about shifting the region, for the paper discussion
+
+Prof. Cui asked whether additional measures are needed to shift the certified region toward
+operating conditions. E9 answers: shifting it there is possible and the region is now centered on
+the operating point, but the operating point itself remains uncertified, and the obstruction is no
+longer only geometric. It is that neither condition is actually true in the innermost neighbourhood
+for this V, with genuine violations of 2e-4 to 2e-3 depending on seed and condition. Candidate
+measures, NONE run: a V that is positive definite by construction (e.g. V = |g(z)|^2 + c|z|^2, so
+V - V* >= 0 is structural rather than learned), which would remove the (4a) failure mode entirely;
+and a Prop-2 loss with an explicit quadratic lower envelope near x* rather than a per-cell hinge.
+
+### Honest gaps, not papered over
+
+- Deep re-verification run on seeds 0 and 2 only. The five-seed table is at the weaker protocol.
+- beta_max is 0.0 at the E7 protocol on all five seeds and has NOT been re-measured deep. The true
+  largest certifiable rate is UNKNOWN, not zero: seed 0 certifies the full box at beta_train = 1.0
+  under the deep Track A, so it is at least 1.0 there. The bisection number is stale, not a result.
+- dReal run on seed 0 only, matching the repo's seed-0-representative convention.
+- The per-call budget was cut 45 s -> 15 s for the five-seed sweep, which is what produced the
+  misleading Track A zeros. Any future sweep should use the deep settings from the start.
+- 4-D has NOT been run. Holding at 2-D per instruction.

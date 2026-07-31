@@ -1,0 +1,174 @@
+{
+  "experiment": "e9_deep_probe",
+  "seed": 2,
+  "beta": 1.0,
+  "half_widths": [
+    0.3,
+    0.4
+  ],
+  "deep_settings": {
+    "method": "CROWN-Optimized",
+    "min_width": 0.005,
+    "budget": 600
+  },
+  "baseline_settings": {
+    "method": "CROWN",
+    "min_width": 0.02,
+    "budget": 15,
+    "note": "the E7-protocol settings the E9 headline used"
+  },
+  "purpose": "separate verifier incompleteness from budget/tightness limits; soundness is unchanged, only effort increases",
+  "track_a_prop2_deep": [
+    {
+      "scale": 0.1,
+      "eps": 0.001,
+      "verdict": "violation",
+      "certified": false,
+      "subdomains": 29,
+      "seconds": 167.2,
+      "certified_lower_bound_F": null,
+      "worst_lower_bound": -0.0756789818406105,
+      "reason": null,
+      "F_at_ce": -0.001663130009546876
+    }
+  ],
+  "track_a_prop2_deep_max_scale": 0.0,
+  "track_a_4a_deep": [
+    {
+      "scale": 0.1,
+      "eps": 0.001,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 1,
+      "seconds": 0.8,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -0.00152,
+      "reason": null,
+      "F_at_ce": null,
+      "audit_min_F": -0.000283
+    },
+    {
+      "scale": 0.25,
+      "eps": 0.001,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 9,
+      "seconds": 6.2,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -0.00621,
+      "reason": null,
+      "F_at_ce": null,
+      "audit_min_F": -0.000283
+    },
+    {
+      "scale": 0.5,
+      "eps": 0.001,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 17,
+      "seconds": 11.7,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -0.01622,
+      "reason": null,
+      "F_at_ce": null,
+      "audit_min_F": -0.000283
+    },
+    {
+      "scale": 0.75,
+      "eps": 0.001,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 21,
+      "seconds": 14.8,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -0.05429,
+      "reason": null,
+      "F_at_ce": null,
+      "audit_min_F": -0.000283
+    },
+    {
+      "scale": 1.0,
+      "eps": 0.001,
+      "verdict": "verified",
+      "certified": true,
+      "subdomains": 25,
+      "seconds": 18.0,
+      "certified_lower_bound_F": 0.0,
+      "worst_lower_bound": -0.12973,
+      "reason": null,
+      "F_at_ce": null,
+      "audit_min_F": -0.000283
+    }
+  ],
+  "track_a_4a_deep_max_scale": 1.0,
+  "track_b_prop2_deep": [
+    {
+      "scale": 1.0,
+      "inner_frac": 0.05,
+      "certified": false,
+      "failed_tile": 1,
+      "n_tiles": 8,
+      "verdict": "violation",
+      "reason": null,
+      "worst_lower_bound": -0.14760220050811768,
+      "F_at_ce": -0.0004001818597316742,
+      "subdomains": 14,
+      "seconds": 82.6
+    },
+    {
+      "scale": 1.0,
+      "inner_frac": 0.1,
+      "certified": true,
+      "n_tiles": 8,
+      "certified_margin": 0.0,
+      "audit_min_F": 0.001564,
+      "subdomains": 33,
+      "seconds": 726.3,
+      "removed_half_widths": [
+        0.03,
+        0.04
+      ]
+    }
+  ],
+  "track_b_prop2_deep_min_hole": 0.1,
+  "track_b_4a_deep": [
+    {
+      "scale": 1.0,
+      "inner_frac": 0.05,
+      "certified": false,
+      "failed_tile": 1,
+      "n_tiles": 8,
+      "verdict": "violation",
+      "reason": null,
+      "worst_lower_bound": -0.0006160736083984375,
+      "F_at_ce": -0.00024890899658203125,
+      "subdomains": 17,
+      "seconds": 14.6
+    },
+    {
+      "scale": 1.0,
+      "inner_frac": 0.1,
+      "certified": true,
+      "n_tiles": 8,
+      "certified_margin": 0.0,
+      "audit_min_F": 2.1e-05,
+      "subdomains": 32,
+      "seconds": 78.1,
+      "removed_half_widths": [
+        0.03,
+        0.04
+      ]
+    }
+  ],
+  "track_b_4a_deep_min_hole": 0.1,
+  "comparison_to_headline": {
+    "headline_track_a_prop2_max_scale": 0.0,
+    "deep_track_a_prop2_max_scale": 0.0,
+    "headline_track_a_4a_max_scale": 1.0,
+    "deep_track_a_4a_max_scale": 1.0,
+    "headline_track_b_prop2_min_hole": 0.2,
+    "deep_track_b_prop2_min_hole": 0.1,
+    "headline_track_b_4a_min_hole": 0.2,
+    "deep_track_b_4a_min_hole": 0.1
+  }
+}
