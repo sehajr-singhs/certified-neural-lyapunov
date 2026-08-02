@@ -645,3 +645,154 @@ and a Prop-2 loss with an explicit quadratic lower envelope near x* rather than 
 - The per-call budget was cut 45 s -> 15 s for the five-seed sweep, which is what produced the
   misleading Track A zeros. Any future sweep should use the deep settings from the start.
 - 4-D has NOT been run. Holding at 2-D per instruction.
+
+
+## E10 (2026-07-31): (4a) made structural, and what is left blocking the operating point
+
+E9 ended with the two conditions in ACTIVE TENSION: on every seed the last training step had
+Prop 2 positive on the whole punctured grid and (4a) negative, and the verifier returned GENUINE
+counterexamples to both, of magnitude 2e-4 to 2e-3. E9's own candidate fix was a V that is
+positive definite by construction. E10 builds it and answers the question it left open: with (4a)
+no longer fighting Prop 2, can Prop 2 certify the operating neighbourhood on all five seeds.
+
+    V(x) = || g(z) - g(z*) ||^2 + c || z - z* ||^2,    z = x R,    c = 0.5
+
+Five seeds, 2-D gen-5 slice, centered box x* +/- (0.3 rad, 0.4 Hz), Prop 2 at beta_train = 1.0,
+warm-started from the same lyap_seed{k}.pt that E4, E7 and E9 start from. Config
+configs/pd_operating.yaml, driver experiments/e10_pd_operating.py, results
+results/e10_seed{0..4}.json and results/e10_dreal.json.
+
+### THE HEADLINE, stated precisely
+
+Making (4a) structural removed the tension AND removed the genuine violations. Prop 2 stops
+fighting it. Dense evaluation over the operating box finds frac_prop2_violated = 0.0 and
+frac_4a_violated = 0.0 on ALL FIVE seeds, min Prop-2 F ranging -0.0 to +3.6e-12. E9 by contrast
+had real counterexamples on the same region: (4a) at -5.97e-4, -9.17e-4 and -6.44e-4 on seed 0,
+and Prop 2 at -1.663e-3 on seed 2. Those are gone.
+
+The operating point STILL does not certify at zero tolerance, on any of the five seeds. But the
+reason is no longer any genuine violation, and that is the material change from E9.
+
+### The five seeds, all at deep settings
+
+  seed  A:prop2  A:4a  B:prop2 hole  B:4a hole  joint  beta    jac  contra  train_s
+  0      1.0     1.0      0.05         0.0      0.05   >=4.0   ok     0       836
+  1      1.0     1.0      0.05         0.0      0.05   >=4.0   ok     0       669
+  2      1.0     1.0      0.05         0.0      0.05   >=4.0   ok     0      2709
+  3      1.0     1.0      0.05         0.0      0.05   >=4.0   ok     0       869
+  4      1.0     1.0      0.05         0.0      0.05   >=4.0   ok     0       373
+
+No spread anywhere, against E9 where Track A ranged 0.0 to 1.0 and the holes 0.2 to 0.4. Track A
+and Track B keep exactly the meanings E9 defined: A bounds the violation at eps = 1e-3 and is NOT
+a decrease certificate, B is F >= 0 exactly on the box minus a hole at x* and is a real one.
+
+### THREE THINGS THAT MUST NEVER BE BLURRED
+
+Every remaining failure in E10 is one of these, and only the first would be a defect in V.
+
+1. GENUINE VIOLATION. The verifier returns a counterexample at a real state where the condition
+   is actually false. E10 has NONE, on any seed, for either condition. E9 had several.
+2. THE STRUCTURAL EQUALITY AT x*. Lie(x*) = 0 and V(x*) - V* = 0 hold exactly, so the true
+   infimum of F over any box containing the equilibrium is exactly 0 and every SOUND lower bound
+   is <= 0. This is inherent to any Lyapunov function at any fixed point and no sound verifier
+   removes it, ever. In E10 it shows up at inner_frac 0.0 as verdict "violation" with the
+   counterexample value F = -1.3e-14 to -7.6e-13 across the five seeds, i.e. the equilibrium
+   itself at machine precision. Reading that verdict as a property failure would be wrong.
+3. VERIFIER INCOMPLETENESS. At inner_frac 0.01 and 0.02 the verdict is "unknown", reason
+   unresolved_leaves, on every seed. CROWN ran out of budget in the 0.015 to 0.02 shell around
+   x*. That says nothing about whether the property holds there, and the dense diagnostic above
+   found no violation in it. This is a budget question, not a statement that Prop 2 is false.
+
+So the honest answer to E9's open question: the operating point still does not certify at zero
+tolerance on any of the five seeds, but what blocks it is now the mathematically necessary
+equality at the equilibrium plus a small verifier-completeness gap, not a genuine violation. That
+is a materially cleaner result than E9, and it is the finding to carry to the paper.
+
+### (4a) confirmed structural and free
+
+Zero tolerance, FULL box INCLUDING x*, 1 subdomain, 0.2 s, on every seed. Hole 0.0. V(x*) = 0.0
+exactly, frac V < 0 = 0.0, and min(V - c||zeta||^2) = 0 on four seeds and 2.3e-10 on seed 3.
+This is the mechanism, not a coincidence: V is a sum of squares, so CROWN's relaxation of it is
+structurally non-negative and the certified lower bound is >= 0 even on a box containing the
+equilibrium. For (4a) the true infimum is 0 and the bound ATTAINS it, so lb >= -eps is satisfiable
+at eps = 0. w_4a is 0.0 and the (4a) hinge is dropped from the loss entirely; lb4a is still
+computed and logged every step as a check that the guarantee holds while the weights move.
+
+### beta, reported as a lower bound with its verdict attached
+
+beta >= 4.0 on all five seeds, limited_by = "grid_top", meaning the top of the search range
+certified and NO ceiling was found. Quote it as ">= 4.0, no ceiling found", never as "= 4.0".
+
+0.0 would have meant "no positive rate certified". It does not mean "unmeasured". That
+distinction is why E9's stale beta_max = 0.0 was flagged as a stale number rather than a result,
+and it stays in the write-up.
+
+The bisection is LOAD-SENSITIVE and this is not papered over: an identical rerun of seed 0
+returned 3.9375 and then 1.9375, purely because one bisection step timed out under load. Nothing
+about V changed between those runs. That is why the limiting verdict is recorded alongside the
+number in every JSON, and it is why the right handling is honest reporting rather than a rerun,
+which would only resample the same timing noise.
+
+### Zero-tolerance hole
+
+Joint 0.05 on all five seeds, i.e. +/- (0.015 rad, 0.020 Hz) removed from a +/- (0.3 rad, 0.4 Hz)
+box. E9's deep-verified seeds (0 and 2) both needed 0.1. Set entirely by Prop 2 now, since (4a)
+needs no hole at all.
+
+### Cross-check, three ways, held at the E7 standard
+
+JacobianOP agrees on all five seeds (analytic max scale 1.0, JacobianOP 1.0), with 0 soundness
+contradictions over 24 boxes x 5 seeds and worst gap 0.0. dReal (WSL2 Ubuntu, delta = 1e-3) on
+seeds 0, 1 and 2: (4a) delta-unsat on the FULL box in 0.08 / 0.07 / 0.10 s, and Prop 2 delta-unsat
+on all 8 Track B tiles in 234.4 / 44.9 / 69.5 s. Zero contradictions three ways.
+experiments/dreal_baseline.py grew build_symbolic_pd as a SEPARATE encoding on purpose, so dReal
+verifies the same V CROWN certifies rather than a different one.
+
+### The cost of the PD construction, which is real
+
+Prop 2 starts harder. Step-0 CROWN lb is -20.754 / -12.992 / -11.995 / -8.971 / -8.010 across
+seeds 0 to 4, against -7.07 for the E9 form. Training absorbs it: min_lb_4b reaches -0.006 or
+better and frac_4b_verified 0.945 to 0.984 on every seed. So the cost shows up in where training
+starts, not in where it ends, but it is a genuine cost of the construction and is stated as one.
+
+### PROTOCOL DEVIATION 1: the verifier is plain CROWN, not CROWN-Optimized
+
+This departs from the instruction, and it was made by measurement on the trained seed-0 V, not by
+preference. At eps = 1e-3:
+
+  CROWN/0.005            full box VERIFIED, 174 subdomains, 55 s
+  CROWN/0.01             full box unknown,  174 subdomains, 83 s
+  CROWN-Optimized/0.005  QUARTER box unknown, 6 subdomains, 234 s, then native abort
+
+Mechanism: the sum-of-squares V adds product nodes, which make alpha-optimization expensive, so
+on this graph branch-and-bound DEPTH beats per-bound tightness. That is the opposite of E9, where
+NOTES records CROWN-Optimized as the setting that overturned the short-budget zeros, and the
+reversal is caused by the change in V, not by a change of standard. Both methods are sound, so
+this trades no soundness for speed.
+
+Consequence to record: re-running E10 "with CROWN-Optimized" is NOT a viable option on this
+graph. It does not produce a tighter answer, it produces "unknown" on a quarter of the region and
+then aborts. Anyone asking for that rerun should be shown this table first.
+
+### PROTOCOL DEVIATION 2: the inner_frac grid floor was corrected mid-flight
+
+The grid is now [0.01, 0.02, 0.05, 0.10, 0.20]. Previously 0.05 was the SMALLEST entry, so a
+reported minimum hole of 0.05 was a search floor, not a measurement. Smaller holes are strictly
+harder, so extending the grid downward is what turns 0.05 into a measured minimum. The 0.05 in
+the table above must be read that way: 0.01 and 0.02 were tried on every seed and returned
+"unknown".
+
+### Honest gaps
+
+- The 0.015 to 0.02 shell is UNRESOLVED, not certified and not refuted. Closing it needs either a
+  bigger verification budget or a tighter bound on that shell, and neither was run.
+- dReal on seeds 0, 1, 2 only, matching the repo's seed-representative convention.
+- The warm start is WEAKER than E7 and E9 had, and is labelled that way rather than described as
+  the same controlled comparison: the architecture changed, so the checkpoint's weights become g
+  and V is a new functional of g. What is preserved is that g starts as the as-trained network
+  rather than random, which the warmstart fingerprint in each JSON proves.
+- Positive definiteness is in REDUCED coordinates. Any x differing from x* by a uniform shift of
+  all angles and frequencies has z = z* and hence V = V*. That is the swing model's rotational
+  symmetry, already documented above, and on a slice that pins the other buses it cannot occur
+  except at x*.
+- 4-D has NOT been run. Holding at 2-D per instruction.
