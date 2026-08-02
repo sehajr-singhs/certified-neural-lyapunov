@@ -48,7 +48,14 @@ class LyapunovCondition(nn.Module):
         self.beta = beta
 
     def grad_x_V(self, x):
-        """Analytic grad_x V(x), exact for the one-hidden-layer ELU net."""
+        """Analytic grad_x V(x), exact for the one-hidden-layer ELU net.
+
+        A V module may carry its own exact gradient (LyapunovPDOnState does, because its
+        V is a sum of squares and the chain rule differs). Defer to it when present, so
+        one condition graph serves both V forms and the verifier bounds whichever V it
+        was handed. Every branch stays analytic and boundable; nothing here calls autograd."""
+        if hasattr(self.V, "grad_x"):
+            return self.V.grad_x(x)
         net = self.V.net
         W1 = net.dense1.weight            # (H, 18)
         b1 = net.dense1.bias              # (H,)

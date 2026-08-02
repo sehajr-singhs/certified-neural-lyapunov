@@ -121,6 +121,70 @@ def _np_elu(a):
     return max(a, 0.0) - max(1.0 - np.exp(-max(-a, 0.0)), 0.0)
 
 
+def build_symbolic_pd(system, V, xstar, free_idx, lo, hi):
+    """Symbolic (constraints, lie, V) for the POSITIVE-DEFINITE-BY-CONSTRUCTION V:
+
+        V(x) = || g(z) - g(z*) ||^2 + c || z - z* ||^2,   z = x R
+
+    with the analytic gradient
+        dV/dz = 2 h (dg/dz) + 2 c (z - z*),   h = g(z) - g(z*)
+        grad_x V = (dV/dz) R^T
+
+    This is a DIFFERENT function from build_symbolic's, so it gets its own encoding
+    rather than a flag: silently reusing the plain-net encoding would hand dReal a V
+    that is not the one CROWN certified, which is the one way an SMT cross-check can
+    look like agreement while checking the wrong thing. Everything is built from the
+    same weights and the same ELU identity used in torch, so the encoded V is the
+    trained one bit for bit."""
+    n = system["n"]
+    R = system["minus_ref"]
+    W1 = V.net.dense1.weight.detach().numpy(); b1 = V.net.dense1.bias.detach().numpy()
+    W2 = V.net.dense2.weight.detach().numpy()[0]
+    b2 = float(V.net.dense2.bias.detach().numpy()[0])
+    c = float(V.c)
+    om = float(system["omega_scale"])
+    M = system["M"]; Pm = system["Pm"]; F = system["F"]; G = system["G"]
+    coff = system["linear_coff"]; maxa = system["max_action"]
+
+    xs = xstar.numpy().ravel()
+    x = [float(xs[i]) for i in range(2 * n)]
+    cons = []
+    for k, i in enumerate(free_idx):
+        v = Variable(f"x{i}")
+        x[i] = v
+        cons += [v >= float(lo[k]), v <= float(hi[k])]
+
+    nz = R.shape[1]
+    z = [sum(x[i] * float(R[i, j]) for i in range(2 * n)) for j in range(nz)]
+    zs = (xs @ R)                                   # z*, constant
+    H = W1.shape[0]
+    a = [sum(z[j] * float(W1[h, j]) for j in range(nz)) + float(b1[h]) for h in range(H)]
+    astar = [float(sum(zs[j] * W1[h, j] for j in range(nz)) + b1[h]) for h in range(H)]
+    gz = sum(float(W2[h]) * delu(a[h]) for h in range(H)) + b2
+    gstar = float(sum(float(W2[h]) * _np_elu(astar[h]) for h in range(H)) + b2)
+    hexpr = gz - gstar                              # scalar output head
+    d = [z[j] - float(zs[j]) for j in range(nz)]
+    Vexpr = hexpr * hexpr + c * sum(d[j] * d[j] for j in range(nz))
+
+    # grad_z V = 2 h (dg/dz) + 2 c d
+    gprime = [float(W2[h]) * delu_prime(a[h]) for h in range(H)]
+    dg_dz = [sum(gprime[h] * float(W1[h, j]) for h in range(H)) for j in range(nz)]
+    grad_z = [2.0 * hexpr * dg_dz[j] + 2.0 * c * d[j] for j in range(nz)]
+    grad_x = [sum(grad_z[j] * float(R[i, j]) for j in range(nz)) for i in range(2 * n)]
+
+    delta = [x[i] for i in range(n)]; omega = [x[n + i] for i in range(n)]
+    u = [float(maxa[i]) - drelu(float(maxa[i]) - float(coff[i]) * omega[i])
+         + drelu(-float(maxa[i]) - float(coff[i]) * omega[i]) for i in range(n)]
+    xdot = [om * omega[i] for i in range(n)]
+    for i in range(n):
+        sin_term = sum(float(F[i, j]) * dsin(delta[i] - delta[j]) for j in range(n))
+        cos_term = sum(float(G[i, j]) * (dcos(delta[i] - delta[j]) - (1.0 if i == j else 0.0))
+                       for j in range(n))
+        xdot.append((float(Pm[i]) - u[i] - sin_term - cos_term) / float(M[i]))
+    lie = sum(grad_x[i] * xdot[i] for i in range(2 * n))
+    return cons, lie, Vexpr
+
+
 def run(seed=0, rung=1, delta=1e-3, budget=600):
     out = dict(seed=seed, rung=rung, condition="4b", solver="dReal", delta=delta,
                time_budget_s=budget)

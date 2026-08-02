@@ -208,6 +208,34 @@ def _tile(xL, xU, active_dims, max_side):
     return boxes
 
 
+def _warmstart_V_pd(system, warmstart, require_warmstart, x_star, pd_c):
+    """Build the positive-definite-by-construction V and warm-start its feature map g
+    from the same lyap_seed{k}.pt every other experiment starts from.
+
+    The architecture CHANGED, so this is a weaker warm start than E7/E9 had and it is
+    labelled as such rather than described as the same controlled comparison: the
+    checkpoint's weights become g, and V is then a new functional of g. What is
+    preserved is that g starts as exactly the as-trained network rather than random,
+    which the fingerprint below proves. load_feature_weights raises if it matches no
+    parameters, so a silent random start is not possible."""
+    from lyapunov import LyapunovPDOnState
+    V = LyapunovPDOnState(system, x_star, c=pd_c)
+    if warmstart is None or not os.path.exists(warmstart):
+        if require_warmstart:
+            raise FileNotFoundError(
+                f"certified training requires a warm-start checkpoint, got {warmstart!r}.")
+        return V, dict(warmstart=warmstart, warmstart_loaded=False, init_param_l2=None,
+                       v_kind="pd", pd_c=pd_c, note="FRESH RANDOM g (require_warmstart=False)")
+    keys = V.load_feature_weights(torch.load(warmstart), strict=True)
+    with torch.no_grad():
+        fp = float(torch.cat([p.reshape(-1) for p in V.parameters()]).norm())
+    return V, dict(warmstart=os.path.abspath(warmstart), warmstart_loaded=True,
+                   init_param_l2=round(fp, 6), v_kind="pd", pd_c=pd_c,
+                   loaded_keys=keys,
+                   note=("feature map g warm-started from the as-trained checkpoint; V is a "
+                         "new functional of g, so this is a weaker warm start than E7/E9"))
+
+
 def _warmstart_V(system, warmstart, require_warmstart):
     """Build V and load the as-trained weights. This is the controlled-comparison
     guarantee Prof. Cui asked for: certified training must REFINE the identical
@@ -242,7 +270,7 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
           steps=1200, lr=6e-3, split_every=40, eps=0.15, margin_4a=0.05,
           w_4a=0.5, w_pgd=0.5, method="CROWN", verbose=True,
           box="offset", half_widths=None, cond_mode="4b", beta_train=None,
-          puncture_frac=None):
+          puncture_frac=None, v_kind="legacy", pd_c=0.5):
     """Certified-train V on the projected slice. Trains V only; the controller is
     the fixed LinearDroop. V is warm-started from the as-trained checkpoint and
     REFINED, never reinitialized (see _warmstart_V). Returns (V, history).
@@ -294,7 +322,11 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
         half = None
         lo_off, hi_off = inner, inner + rho_target
 
-    V, ws_info = _warmstart_V(system, warmstart, require_warmstart)
+    assert v_kind in ("legacy", "pd")
+    if v_kind == "pd":
+        V, ws_info = _warmstart_V_pd(system, warmstart, require_warmstart, xstar, pd_c)
+    else:
+        V, ws_info = _warmstart_V(system, warmstart, require_warmstart)
     ctrl = LinearDroop(system)
     cond_main = LyapunovCondition(system, V, ctrl, mode=cond_mode, x_star=xstar,
                                   beta=beta_train)
@@ -322,6 +354,11 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
         xL = torch.cat([c[0] for c in cells], 0)
         xU = torch.cat([c[1] for c in cells], 0)
         lb_main = _batched_lb(bm_main, xL, xU, method)
+        # With v_kind="pd", V - V* >= c||z-z*||^2 > 0 holds BY CONSTRUCTION, so the (4a)
+        # hinge has nothing to enforce and is dropped entirely. That is the point of the
+        # change: E9 showed the (4a) and Prop-2 objectives in active tension, and removing
+        # (4a) from the objective is what removes the tension. lb4a is still COMPUTED and
+        # logged, as a check that the structural guarantee actually holds during training.
         lb4a = _batched_lb(bm4a, xL, xU, method)
         if half is None:
             m_main = eps                                   # E7 path, constant margins
@@ -331,7 +368,10 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
             m_main = eps * d2                              # vanishes at the equilibrium
             m_4a = margin_4a * d2
         loss_main = torch.relu(-lb_main + m_main).mean()
-        loss_4a = torch.relu(m_4a - lb4a).mean()            # V - V* >= margin, anti-collapse
+        if v_kind == "pd":
+            loss_4a = torch.zeros((), dtype=lb_main.dtype)   # structural, nothing to learn
+        else:
+            loss_4a = torch.relu(m_4a - lb4a).mean()         # V - V* >= margin, anti-collapse
         # PGD hinge: drive the empirical worst case positive fast
         if half is None:
             xatk, lie_atk = _pgd_worst_lie(cond_main, sp, xstar, box_full, 256, gen)
@@ -363,7 +403,7 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
     return V, dict(seed=seed, slice_dim=sp.slice_dim, active_buses=sp.active_buses,
                    active_dims=sp.active_dims, inner=inner, rho_target=rho_target,
                    box=box, half_widths=half, cond_mode=cond_mode, beta_train=beta_train,
-                   puncture_frac=puncture_frac,
+                   puncture_frac=puncture_frac, v_kind=v_kind, pd_c=(pd_c if v_kind == "pd" else None),
                    init_cells=init_cells, final_cells=len(cells), steps=steps,
                    train_seconds=seconds, method=method,
                    warmstart=ws_info, history=history)
