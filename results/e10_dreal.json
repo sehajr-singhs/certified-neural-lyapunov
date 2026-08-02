@@ -1,0 +1,206 @@
+{
+  "0": {
+    "seed": 0,
+    "delta": 0.001,
+    "beta": 1.0,
+    "pd_c": 0.5,
+    "half_widths": [
+      0.3,
+      0.4
+    ],
+    "checkpoint": "results/lyap_pd_seed0.pt",
+    "host": "WSL2 Ubuntu, dv311 venv",
+    "cond_4a_full_box": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 1,
+      "tiles_unsat": 1,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 0.08
+    },
+    "prop2_inner_frac": 0.05,
+    "prop2_region_note": "mirrors the CROWN Track B region for this seed",
+    "prop2": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 8,
+      "tiles_unsat": 8,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 1,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 2,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 3,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 4,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 5,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 6,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 7,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 234.43
+    }
+  },
+  "1": {
+    "seed": 1,
+    "delta": 0.001,
+    "beta": 1.0,
+    "pd_c": 0.5,
+    "half_widths": [
+      0.3,
+      0.4
+    ],
+    "checkpoint": "results/lyap_pd_seed1.pt",
+    "host": "WSL2 Ubuntu, dv311 venv",
+    "cond_4a_full_box": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 1,
+      "tiles_unsat": 1,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 0.07
+    },
+    "prop2_inner_frac": 0.05,
+    "prop2_region_note": "mirrors the CROWN Track B region for this seed",
+    "prop2": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 8,
+      "tiles_unsat": 8,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 1,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 2,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 3,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 4,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 5,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 6,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 7,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 44.87
+    }
+  },
+  "2": {
+    "seed": 2,
+    "delta": 0.001,
+    "beta": 1.0,
+    "pd_c": 0.5,
+    "half_widths": [
+      0.3,
+      0.4
+    ],
+    "checkpoint": "results/lyap_pd_seed2.pt",
+    "host": "WSL2 Ubuntu, dv311 venv",
+    "cond_4a_full_box": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 1,
+      "tiles_unsat": 1,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 0.1
+    },
+    "prop2_inner_frac": 0.05,
+    "prop2_region_note": "mirrors the CROWN Track B region for this seed",
+    "prop2": {
+      "result": "certified",
+      "note": "delta-unsat on every tile",
+      "n_tiles": 8,
+      "tiles_unsat": 8,
+      "per_tile": [
+        {
+          "tile": 0,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 1,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 2,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 3,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 4,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 5,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 6,
+          "result": "delta-unsat"
+        },
+        {
+          "tile": 7,
+          "result": "delta-unsat"
+        }
+      ],
+      "seconds": 69.49
+    }
+  }
+}

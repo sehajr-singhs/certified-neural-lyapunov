@@ -1,0 +1,70 @@
+{
+  "seed": 4,
+  "active_buses": [
+    5
+  ],
+  "half_widths": [
+    0.3,
+    0.4
+  ],
+  "v_kind": "pd",
+  "pd_c": 0.5,
+  "beta_train": 1.0,
+  "puncture_frac": 0.05,
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed4.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 19.387779,
+    "v_kind": "pd",
+    "pd_c": 0.5,
+    "loaded_keys": [
+      "dense1.bias",
+      "dense1.weight",
+      "dense2.bias",
+      "dense2.weight"
+    ],
+    "note": "feature map g warm-started from the as-trained checkpoint; V is a new functional of g, so this is a weaker warm start than E7/E9"
+  },
+  "train_seconds": 372.9,
+  "train_steps": 250,
+  "init_cells": 24,
+  "final_cells": 126,
+  "history": [
+    {
+      "step": 0,
+      "cells": 24,
+      "frac_4b_verified": 0.0,
+      "min_lb_4b": -8.01,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.449,
+      "loss": 2.263
+    },
+    {
+      "step": 100,
+      "cells": 63,
+      "frac_4b_verified": 0.635,
+      "min_lb_4b": -0.11,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": -0.0,
+      "loss": 0.0159
+    },
+    {
+      "step": 200,
+      "cells": 115,
+      "frac_4b_verified": 0.904,
+      "min_lb_4b": -0.006,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": -0.0,
+      "loss": 0.0015
+    },
+    {
+      "step": 249,
+      "cells": 126,
+      "frac_4b_verified": 0.984,
+      "min_lb_4b": -0.002,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": -0.0,
+      "loss": 0.0013
+    }
+  ]
+}

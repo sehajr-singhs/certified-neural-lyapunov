@@ -1,0 +1,361 @@
+{
+  "experiment": "e10_pd_operating",
+  "seed": 2,
+  "slice_dim": 2,
+  "active_buses": [
+    5
+  ],
+  "V_form": "V = ||g(z) - g(z*)||^2 + c ||z - z*||^2, positive definite by construction",
+  "pd_c": 0.5,
+  "pd_structural_check": {
+    "V_at_xstar": 0.0,
+    "min_V_over_box": 5.12137557961978e-06,
+    "min_V_minus_quadratic": 0.0,
+    "frac_V_negative": 0.0,
+    "guaranteed_margin_at_e9_violation": 0.0008845,
+    "note": "V(x*) must be exactly 0 and V - c||zeta||^2 must be >= 0 everywhere; this is the structural (4a) guarantee, checked numerically"
+  },
+  "target_region": {
+    "form": "centered box x* +/- half_widths (contains the equilibrium)",
+    "half_widths": [
+      0.3,
+      0.4
+    ],
+    "angle_unit": "rad",
+    "freq_unit": "Hz"
+  },
+  "condition": {
+    "certified": "prop2: Lie <= -beta (V - V*)",
+    "beta_train": 1.0,
+    "cond_4a": "structural, not trained: V - V* >= c||z - z*||^2"
+  },
+  "verifier_settings": {
+    "method": "CROWN",
+    "min_width": 0.005,
+    "budget": 300.0,
+    "eps_tolerance": 0.001,
+    "note": "used for EVERY number here, not only as a later re-check",
+    "selection_evidence": "chosen by measurement on the trained seed-0 V: CROWN/0.005 verified the full box in 174 subdomains / 55 s, CROWN/0.01 returned unknown, and CROWN-Optimized/0.005 returned unknown on a quarter-size box after 234 s and then aborted natively. Both methods are sound; depth beats tightness on this graph."
+  },
+  "track_a": {
+    "label": "TOLERANCE: certifies F >= -eps, NOT F >= 0",
+    "eps": 0.001,
+    "prop2": {
+      "max_scale": 1.0,
+      "sweep": [
+        {
+          "scale": 0.25,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 66,
+          "seconds": 77.8,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": -0.68017,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.5,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 96,
+          "seconds": 79.0,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": -4.16566,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.75,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 116,
+          "seconds": 53.7,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": -14.63521,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 1.0,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 131,
+          "seconds": 35.3,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": -39.45429,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": -0.0
+        }
+      ]
+    },
+    "cond_4a": {
+      "max_scale": 1.0,
+      "sweep": [
+        {
+          "scale": 0.25,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.3,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.5,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.1,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.75,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.1,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 1.0,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.1,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        }
+      ]
+    },
+    "seconds": 343.2
+  },
+  "track_b": {
+    "label": "ZERO TOLERANCE: certifies F >= 0 exactly; inner_frac 0.0 means the FULL box including the equilibrium",
+    "prop2": {
+      "min_inner_frac": 0.05,
+      "sweep": [
+        {
+          "inner_frac": 0.0,
+          "note": "FULL box, no hole, eps=0",
+          "scale": 1.0,
+          "eps": 0.0,
+          "verdict": "violation",
+          "certified": false,
+          "subdomains": 152,
+          "seconds": 85.6,
+          "certified_lower_bound_F": null,
+          "worst_lower_bound": -39.45429229736328,
+          "reason": null,
+          "F_at_ce": -1.3359641660353003e-14
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.01,
+          "certified": false,
+          "failed_tile": 1,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "unresolved_leaves",
+          "worst_lower_bound": -0.4886966049671173,
+          "F_at_ce": null,
+          "subdomains": 48,
+          "seconds": 143.5
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.02,
+          "certified": false,
+          "failed_tile": 1,
+          "n_tiles": 8,
+          "verdict": "unknown",
+          "reason": "unresolved_leaves",
+          "worst_lower_bound": -0.4891684651374817,
+          "F_at_ce": null,
+          "subdomains": 44,
+          "seconds": 82.7
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.05,
+          "certified": true,
+          "n_tiles": 8,
+          "certified_margin": 0.0,
+          "audit_min_F": 0.0015243,
+          "subdomains": 117,
+          "seconds": 134.4,
+          "removed_half_widths": [
+            0.015,
+            0.02
+          ]
+        }
+      ]
+    },
+    "cond_4a": {
+      "min_inner_frac": 0.0,
+      "sweep": [
+        {
+          "inner_frac": 0.0,
+          "note": "FULL box, no hole, eps=0",
+          "scale": 1.0,
+          "eps": 0.0,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.5,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        }
+      ]
+    },
+    "joint_inner_frac": 0.05,
+    "seconds": 712.7
+  },
+  "certified_contains_operating_point": false,
+  "prop2_beta_max": 4.0,
+  "prop2_beta_bisection": [
+    {
+      "beta": 4.0,
+      "certified": true,
+      "verdict": "verified",
+      "seconds": 192.1
+    }
+  ],
+  "prop2_beta_limited_by": "grid_top",
+  "prop2_beta_is_lower_bound": true,
+  "prop2_beta_note": "Measured by audited bisection on the full operating box at eps=0.001. This is a LOWER BOUND on the certifiable rate. limited_by='violation' means the rate is genuinely bounded there; 'unknown' means the verifier ran out of budget and the true rate may be higher, so quote it as '>= x, verifier-limited'; 'grid_top' means the top of the search range certified and no ceiling was found. An identical rerun of seed 0 gave 3.9375 and then 1.9375 purely because one bisection step timed out under load, which is why the limiting verdict is recorded alongside the number.",
+  "certified_ranges": {
+    "gen5": {
+      "delta": {
+        "unit": "rad",
+        "equilibrium": 0.4089077413082123,
+        "operating_min": 0.10890772938728333,
+        "operating_max": 0.7089077234268188,
+        "excluded_hole_half_width": 0.015
+      },
+      "omega": {
+        "unit": "Hz",
+        "equilibrium": -2.465771942183892e-08,
+        "operating_min": -0.40000003576278687,
+        "operating_max": 0.3999999761581421,
+        "excluded_hole_half_width": 0.020000000000000004
+      }
+    }
+  },
+  "jacobian_crosscheck": {
+    "condition": "prop2",
+    "beta": 1.0,
+    "max_scale": {
+      "analytic": 1.0,
+      "jacobian": 1.0
+    },
+    "soundness_scan": {
+      "n_boxes": 24,
+      "contradictions": 0,
+      "worst_gap": 0.0,
+      "worst_case": null
+    },
+    "agreement": true,
+    "disagreements": []
+  },
+  "dense_diagnostic": {
+    "method": "DENSE EVALUATION, not verification",
+    "points": 1681,
+    "beta": 1.0,
+    "frac_lie_ge_0": 0.0,
+    "max_lie": -3.8353972775517775e-12,
+    "frac_prop2_violated": 0.0,
+    "min_prop2_F": 3.6080236021085454e-12,
+    "frac_4a_violated": 0.0,
+    "min_4a": 2.2737367544323206e-13
+  },
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed2.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 19.464231,
+    "v_kind": "pd",
+    "pd_c": 0.5,
+    "loaded_keys": [
+      "dense1.bias",
+      "dense1.weight",
+      "dense2.bias",
+      "dense2.weight"
+    ],
+    "note": "feature map g warm-started from the as-trained checkpoint; V is a new functional of g, so this is a weaker warm start than E7/E9"
+  },
+  "train_seconds": 2709.0,
+  "train_steps": 250,
+  "train_diagnostics": {
+    "init_cells": 24,
+    "final_cells": 124,
+    "history": [
+      {
+        "step": 0,
+        "cells": 24,
+        "frac_4b_verified": 0.0,
+        "min_lb_4b": -11.995,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.843,
+        "loss": 3.4615
+      },
+      {
+        "step": 100,
+        "cells": 66,
+        "frac_4b_verified": 0.742,
+        "min_lb_4b": -0.147,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": -0.0,
+        "loss": 0.0159
+      },
+      {
+        "step": 200,
+        "cells": 117,
+        "frac_4b_verified": 0.915,
+        "min_lb_4b": -0.009,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": -0.0,
+        "loss": 0.0007
+      },
+      {
+        "step": 249,
+        "cells": 124,
+        "frac_4b_verified": 0.984,
+        "min_lb_4b": -0.002,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": -0.0,
+        "loss": 0.0004
+      }
+    ],
+    "note": "training-time BaB is coarser than the verifier; diagnostic only"
+  },
+  "checkpoint": "results\\lyap_pd_seed2.pt"
+}

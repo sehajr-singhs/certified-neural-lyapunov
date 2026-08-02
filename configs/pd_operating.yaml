@@ -1,0 +1,80 @@
+# E10: positive-definite-by-construction V on the operating neighbourhood.
+# Differs from configs/operating_region.yaml in one structural place: V is now
+#   V(x) = ||g(z) - g(z*)||^2 + c ||z - z*||^2
+# so condition (4a) holds by construction instead of being learned. E9 showed (4a) was
+# the binding constraint on a region containing the operating point, with GENUINE
+# counterexamples, and that (4a) and Prop 2 were in active tension during training on
+# every seed. This removes that tension structurally rather than by tuning.
+
+slice:
+  active_buses: [5]        # 2-D gen-5 slice. Holding at 2-D.
+
+operating:
+  # Per-generator standard deviations of the disturbance in e6_algorithm2.py
+  # (ang=0.3, freq=0.4 applied as ang*randn), so the target is the 1-sigma disturbance
+  # box. A repo scale, not an external grid standard.
+  angle_std_rad: 0.3
+  freq_std_hz: 0.4
+
+condition:
+  beta_train: 1.0          # rate trained against; the largest CERTIFIABLE rate is
+                           # measured afterwards by audited bisection and reported as a
+                           # number, never left as a stale placeholder
+  pd_c: 0.5                # Chosen by measurement, not taste. Two facts, both probed
+                           # before training code existed:
+                           #  - c barely affects the Prop-2 bound (CROWN lb moves
+                           #    -324 -> -340 across c in [0.05, 1.0]) because the
+                           #    inherited feature map contributes the dominant term, so
+                           #    c is nearly free with respect to the decrease condition
+                           #  - c sets the GUARANTEED margin V >= c||z - z*||^2. At the
+                           #    location of E9's worst observed (4a) violation
+                           #    (0.037 rad, 0.020 Hz, where ||zeta||^2 = 1.77e-3),
+                           #    c = 0.5 guarantees 8.8e-4, which covers the 9.2e-4
+                           #    violation it replaces.
+                           # (4a) certifies at eps=0 on the FULL operating box in 1
+                           # subdomain for every c tried, including the equilibrium.
+
+train:
+  steps: 250               # same budget E9 settled on after watching a full seed-0 curve
+  lr: 0.006
+  eps: 0.15                # certified-margin target for Prop 2, scaled per cell by the
+                           # squared normalized distance to x* so it vanishes at the
+                           # equilibrium, where the condition is an equality
+  margin_4a: 0.0           # unused: with v_kind=pd the (4a) hinge is dropped entirely
+  w_4a: 0.0                # (4a) is structural, so it contributes NOTHING to the loss.
+                           # This is the whole point of E10: E9 had w_4a=1.0 fighting the
+                           # Prop-2 term, and the two ended every seed with Prop 2
+                           # positive and (4a) negative.
+  w_pgd: 0.5
+  method: CROWN            # differentiable training bound
+  puncture_frac: 0.05      # still remove the hole from the TRAINING cells: the PROP-2
+                           # residual is still exactly 0 at x*, so a cell containing x*
+                           # still has an unsatisfiable hinge. Only (4a) became structural.
+
+bab:
+  init_max_side: 0.2
+  max_cells: 256
+  split_every: 40
+
+# Verification runs at DEEP settings for every number, not as a later re-check. E9's
+# short-budget protocol produced Track A zeros that a tighter, equally sound verifier
+# overturned completely, so no headline here rests on it.
+verify:
+  # Chosen by measurement on the trained seed-0 V, not carried over from E9. At eps=1e-3:
+  #   CROWN/0.005            full box VERIFIED, 174 subdomains, 55 s
+  #   CROWN/0.01             full box unknown,  174 subdomains, 83 s
+  #   CROWN-Optimized/0.005  quarter box unknown, 6 subdomains, 234 s, then native abort
+  # On this graph branch-and-bound DEPTH beats per-bound tightness, the opposite of E9,
+  # because the sum-of-squares V adds product nodes that make alpha-optimization
+  # expensive. Both methods are sound; this trades no soundness for speed.
+  method: CROWN
+  min_width: 0.005
+  budget_s: 300
+  eps_tolerance: 1.0e-3
+  scale_grid: [0.25, 0.5, 0.75, 1.0]
+  # Extended downward: seed 0's reported minimum hole of 0.05 was the old grid's
+  # smallest entry, i.e. a search floor rather than a measurement. Smaller holes are
+  # strictly harder, so this turns the reported number into a measured minimum.
+  inner_frac_grid: [0.01, 0.02, 0.05, 0.10, 0.20]   # tried only if the FULL box fails
+
+seeds: [0, 1, 2, 3, 4]
