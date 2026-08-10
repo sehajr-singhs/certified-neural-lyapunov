@@ -796,3 +796,75 @@ the table above must be read that way: 0.01 and 0.02 were tried on every seed an
   symmetry, already documented above, and on a slice that pins the other buses it cannot occur
   except at x*.
 - 4-D has NOT been run. Holding at 2-D per instruction.
+
+
+## E10, annulus reading (2026-08-10): the certified region as a ring around the operating point
+
+Prof. Cui reframed the ask after seeing E8 and E10: don't try to certify AT the equilibrium
+(the equality Lie(x*)=0, V(x*)-V*=0 makes that structurally impossible for any sound verifier,
+the wall E9 and E10 both hit). Certify a RING around it instead, excluding only a small
+neighbourhood that convergence carries the state INTO; certifying the ring is the useful
+guarantee. `experiments/e10_annulus_region.py` re-reads the already-committed E10 sweep
+(`results/e10_seed{0..4}.json`, `results/e10_dreal.json`) in that framing. No verifier ran to
+produce this section; every number below was already on disk. `src/slice.py::SliceSpec.punctured`
+already tiles exactly this shape (a square annulus: the outer box cut into a 3x3 grid per
+active-axis pair, centre cell dropped, 8 rectangular tiles), so nothing needed to be rebuilt,
+only reread.
+
+### THE RESULT: a fully certified, gap-free annulus, zero tolerance, five seeds
+
+  seed  eps  certified  tiles   failed  margin   audit_min_F
+  0     0.0  True       8/8     none    0.0      9.385e-4
+  1     0.0  True       8/8     none    0.0      9.867e-4
+  2     0.0  True       8/8     none    0.0      1.5243e-3
+  3     0.0  True       8/8     none    0.0      1.016e-3
+  4     0.0  True       8/8     none    0.0      7.517e-4
+
+Every seed certifies all 8 tiles at eps=0, no failed or unknown tiles, positive audit margin on
+every seed. Geometry, seed-invariant: outer boundary x* +/- (0.3 rad, 0.4 Hz), inner excluded
+neighbourhood x* +/- (0.015 rad, 0.020 Hz) -- physically, delta_5 in [0.1089, 0.7089] rad (6.24
+to 40.62 deg) and omega_5 in [-0.400, 0.400] Hz at the outer edge, and +/-0.86 deg / +/-0.02 Hz
+excluded at the centre. (4a) needs NO exclusion: it certifies the FULL box, including x* itself,
+at eps=0 on all five seeds (the same `track_b.cond_4a` sweep entry E10 already reported). So the
+excluded neighbourhood is entirely Prop-2-driven; (4a) contributes nothing to it.
+
+Also worth stating plainly: the whole ring sits inside LINEAR, unsaturated droop -- outer
+boundary +/-0.4 Hz against saturation at 0.453 Hz (gen 5). Unlike E8's offset box, this region
+is inside the controller's normal operating regime, not past it.
+
+### Why 0.05 is a measured minimum, not an arbitrary choice
+
+The Track B sweep already in `results/e10_seed{0..4}.json` tried inner_frac 0.01 and 0.02 before
+0.05. Both return verdict "unknown" on exactly one of the eight tiles, on every seed -- the
+CROWN-incompleteness shell already on record from E10. At 0.05 there is no unknown tile on any
+seed, and the certified margin is comfortably positive (audit_min_F 7.5e-4 to 1.5e-3), not
+borderline. So 0.05 is the smallest hole in the tested grid that clears the incompleteness shell
+entirely, with margin, on every seed -- a measured minimum, not an arbitrary round number.
+
+### Three-verifier status, stated precisely, not blurred
+
+CROWN certifies the ring directly (the table above). dReal (WSL2, delta=1e-3) confirms
+delta-unsat on the SAME 8 tiles, tile-exact, on seeds 0/1/2 (E10's own dReal run never covered
+seeds 3/4). JacobianOP agrees on all five seeds, 0 contradictions, but its 24-box soundness scan
+samples RANDOM sub-boxes across the full centered box, not the exact 8-tile Track B partition, so
+it is general corroboration of CROWN's soundness on this V, not a tile-exact replication the way
+dReal is. This distinction matters and is stated exactly here rather than folded into "three
+verifiers agree."
+
+### Artifacts
+
+`static/figures/annulus_region_e10.png` (+ `paper/figures/`): the ring (yellow) around the
+equilibrium (star) with the excluded neighbourhood (blue) and a zoomed inset, since the excluded
+region is only 5% of the outer half-width and would otherwise be a barely-visible dot at full
+scale. `results/annulus_e10_report.md`: the full per-seed table this section summarizes, plus
+the dReal and JacobianOP breakdowns.
+
+### Honest gaps
+
+- Shape is a SQUARE annulus (what SliceSpec.punctured actually tiles and what CROWN actually
+  certified), not a circular ring; drawn and reported as such rather than approximated as round.
+- dReal ran on seeds 0-2 only, matching E10's own seed-representative convention; seeds 3 and 4
+  have CROWN + JacobianOP only, no SMT cross-check.
+- This is a rereading of an existing result, not a new verification run. Everything here was
+  already true when E10 was written; it had not yet been read in the annulus framing.
+- 2-D only. No claim made here about 4-D; see E11 for that, separately, and still unresolved.

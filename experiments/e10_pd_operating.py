@@ -319,12 +319,26 @@ def train_stage(s, seed, cfg, active_buses):
         init_max_side=float(bab["init_max_side"]), max_cells=int(bab["max_cells"]),
         split_every=int(bab["split_every"]), steps=int(tr["steps"]), lr=float(tr["lr"]),
         eps=float(tr["eps"]), margin_4a=float(tr["margin_4a"]),
-        w_4a=float(tr["w_4a"]), w_pgd=float(tr["w_pgd"]), method=tr["method"], verbose=True)
+        w_4a=float(tr["w_4a"]), w_pgd=float(tr["w_pgd"]), method=tr["method"], verbose=True,
+        # Optional convergence-based stopping. Absent from configs/pd_operating.yaml, so
+        # plateau_window stays None there and the 2-D run reproduces its fixed 250 steps
+        # bit-for-bit. Set in configs/pd_operating_4d.yaml, where a fixed 2-D step count
+        # was measured to cut training off mid-descent.
+        check_every=int(tr.get("check_every", 25)),
+        plateau_window=(int(tr["plateau_window"]) if tr.get("plateau_window") else None),
+        plateau_tol=float(tr.get("plateau_tol", 0.005)),
+        min_steps=(int(tr["min_steps"]) if tr.get("min_steps") else None),
+        # Refuse to train with training-time BaB silently disabled. See the guard in
+        # certified_train.train; this is what the first 4-D attempt needed and lacked.
+        require_splitting=bool(bab.get("require_splitting", False)))
     torch.save(V.state_dict(), _ckpt(seed))
     info = dict(seed=seed, active_buses=active_buses, half_widths=half,
                 v_kind=hist["v_kind"], pd_c=hist["pd_c"], beta_train=hist["beta_train"],
                 puncture_frac=hist["puncture_frac"], warmstart=hist["warmstart"],
                 train_seconds=hist["train_seconds"], train_steps=hist["steps"],
+                train_steps_max=hist.get("steps_max"), stop_reason=hist.get("stop_reason"),
+                max_cells=hist.get("max_cells"), splitting_active=hist.get("splitting_active"),
+                convergence=hist.get("convergence"),
                 init_cells=hist["init_cells"], final_cells=hist["final_cells"],
                 history=hist["history"])
     with open(_info(seed), "w") as f:
@@ -436,6 +450,16 @@ def measure_stage(s, seed, cfg, active_buses):
         warmstart=info["warmstart"], train_seconds=info["train_seconds"],
         train_steps=info["train_steps"],
         train_diagnostics=dict(init_cells=info["init_cells"], final_cells=info["final_cells"],
+                               max_cells=info.get("max_cells"),
+                               # splitting_active is the check that the training-time BaB
+                               # actually ran. It is False exactly when max_cells <= the
+                               # initial grid, the confound that invalidated the first 4-D
+                               # attempt while every other number still looked plausible.
+                               splitting_active=info.get("splitting_active"),
+                               cells_grew=(info["final_cells"] > info["init_cells"]),
+                               steps_max=info.get("train_steps_max"),
+                               stop_reason=info.get("stop_reason"),
+                               convergence=info.get("convergence"),
                                history=info["history"],
                                note="training-time BaB is coarser than the verifier; diagnostic only"),
         checkpoint=os.path.relpath(_ckpt(seed), ROOT))

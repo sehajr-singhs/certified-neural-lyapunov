@@ -161,24 +161,14 @@ def _split_hard(bm4b, sp, cells, margin, max_cells):
     hard.sort(key=lambda i: lb[i].item())
     keep = [cells[i] for i in range(len(cells)) if i not in set(hard)]
     budget = max_cells - len(keep)
+    best_dims = _best_split_dims(bm4b, sp, cells, hard)
     new = []
     for i in hard:
         if len(new) + 2 > budget:
             new.append(cells[i])          # no room to split, keep whole
             continue
         cL, cU = cells[i]
-        best_dim, best_score = None, -1e30
-        with torch.no_grad():
-            for d in sp.active_dims:
-                if (cU[0, d] - cL[0, d]).item() <= 1e-6:
-                    continue
-                mid = (cL[0, d] + cU[0, d]).item() / 2
-                aL, aU = cL.clone(), cU.clone(); aU[0, d] = mid
-                bL, bU = cL.clone(), cU.clone(); bL[0, d] = mid
-                lbc = _batched_lb(bm4b, torch.cat([aL, bL], 0), torch.cat([aU, bU], 0))
-                score = float(lbc.min())   # dim giving the best (highest) worst child
-                if score > best_score:
-                    best_score, best_dim = score, d
+        best_dim = best_dims[i]
         if best_dim is None:
             new.append(cells[i]); continue
         mid = (cL[0, best_dim] + cU[0, best_dim]).item() / 2
@@ -186,6 +176,50 @@ def _split_hard(bm4b, sp, cells, margin, max_cells):
         bL, bU = cL.clone(), cU.clone(); bL[0, best_dim] = mid
         new.append((aL, aU)); new.append((bL, bU))
     return keep + new
+
+
+def _best_split_dims(bm4b, sp, cells, hard, chunk=512):
+    """For each hard cell, the active dimension maximizing the smaller child's bound
+    (Shi et al. Eq. 6). Returns {cell_index: dim or None}.
+
+    Identical in result to scoring each (cell, dim) pair one at a time, but batched.
+    This is a pure performance change and it is what makes training-time BaB affordable
+    above 2-D: the per-pair version issued one CROWN call of batch size 2 for every
+    (cell, dim) pair, which is 48 calls at 2-D (24 cells x 2 dims) and 2496 at 4-D
+    (624 cells x 4 dims), so splitting silently became the dominant cost exactly where
+    it was most needed. Every row's bound is independent of the others in its batch, so
+    grouping them changes nothing about what is computed. Validated against the
+    per-pair version in the module self-test, which asserts identical chosen dimensions.
+
+    Bounds here are detached; this only reshapes the cell partition."""
+    pairs = []                                   # (cell_index, dim, childL, childU)
+    for i in hard:
+        cL, cU = cells[i]
+        for d in sp.active_dims:
+            if (cU[0, d] - cL[0, d]).item() <= 1e-6:
+                continue                         # already at width, cannot split here
+            mid = (cL[0, d] + cU[0, d]).item() / 2
+            aL, aU = cL.clone(), cU.clone(); aU[0, d] = mid
+            bL, bU = cL.clone(), cU.clone(); bL[0, d] = mid
+            pairs.append((i, d, aL, aU, bL, bU))
+    best = {i: None for i in hard}
+    if not pairs:
+        return best
+    xL = torch.cat([p[2] for p in pairs] + [p[4] for p in pairs], 0)
+    xU = torch.cat([p[3] for p in pairs] + [p[5] for p in pairs], 0)
+    n = len(pairs)
+    with torch.no_grad():
+        outs = []
+        for s in range(0, xL.shape[0], chunk):
+            outs.append(_batched_lb(bm4b, xL[s:s + chunk], xU[s:s + chunk]))
+        lbc = torch.cat(outs, 0)
+    scores = torch.minimum(lbc[:n], lbc[n:])     # the smaller child, per pair
+    best_score = {i: -1e30 for i in hard}
+    for k, (i, d, *_rest) in enumerate(pairs):
+        s = float(scores[k])
+        if s > best_score[i]:
+            best_score[i], best[i] = s, d
+    return best
 
 
 def _tile(xL, xU, active_dims, max_side):
@@ -270,7 +304,9 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
           steps=1200, lr=6e-3, split_every=40, eps=0.15, margin_4a=0.05,
           w_4a=0.5, w_pgd=0.5, method="CROWN", verbose=True,
           box="offset", half_widths=None, cond_mode="4b", beta_train=None,
-          puncture_frac=None, v_kind="legacy", pd_c=0.5):
+          puncture_frac=None, v_kind="legacy", pd_c=0.5,
+          check_every=25, plateau_window=None, plateau_tol=0.005, min_steps=None,
+          require_splitting=False, milestone_steps=None, milestone_fn=None):
     """Certified-train V on the projected slice. Trains V only; the controller is
     the fixed LinearDroop. V is warm-started from the as-trained checkpoint and
     REFINED, never reinitialized (see _warmstart_V). Returns (V, history).
@@ -343,12 +379,33 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
     else:
         cells = sp.grid(xstar, lo_off, hi_off, init_max_side)
     init_cells = len(cells)
+
+    # Guard against the E11 confound recurring. _split_hard returns immediately when
+    # len(cells) >= max_cells, so a max_cells at or below the INITIAL grid size silently
+    # disables training-time branch-and-bound entirely: the central mechanism of the
+    # method no-ops on every step and the run still completes and reports numbers. That
+    # is exactly what happened on the first 4-D attempt (624 initial cells against a 256
+    # cap carried over from the 2-D config), and it invalidated every Prop-2 result.
+    # Nothing in the output made it obvious, so it is now checked rather than trusted.
+    if init_cells >= max_cells:
+        msg = (f"max_cells={max_cells} is <= the initial grid of {init_cells} cells at "
+               f"slice_dim={sp.slice_dim}, so _split_hard will no-op on every step and "
+               f"training-time BaB is DISABLED. Raise max_cells above {init_cells} "
+               f"(or coarsen init_max_side).")
+        if require_splitting:
+            raise ValueError(msg)
+        print(f"WARNING: {msg}", flush=True)
+
     opt = torch.optim.Adam(V.parameters(), lr=lr)
     for p in V.parameters():
         p.requires_grad_(True)
 
     t0 = time.time()
     history = []
+    conv_trace = []
+    best_frac, stale_checks = -1.0, 0
+    cells_at_last_check = init_cells
+    stop_reason, steps_run = "max_steps", steps
     box_full = sp.box(xstar, lo_off, hi_off)
     for step in range(steps):
         xL = torch.cat([c[0] for c in cells], 0)
@@ -388,7 +445,18 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
         if (step + 1) % split_every == 0:
             cells = _split_hard(bm_main, sp, cells, margin=0.0, max_cells=max_cells)
 
-        if verbose and (step % 100 == 0 or step == steps - 1):
+        # Milestone hook. Lets a caller probe V PART WAY THROUGH training without
+        # restarting it. Doing this by training in segments instead would reset the Adam
+        # optimizer state at every segment boundary, which changes the trajectory and
+        # would confound exactly the question a convergence study asks. Off by default.
+        if milestone_steps and milestone_fn and (step + 1) in set(milestone_steps):
+            milestone_fn(step + 1, V, dict(cells=len(cells),
+                                           frac_4b_verified=float((lb_main >= 0).float().mean()),
+                                           min_lb_4b=float(lb_main.min()),
+                                           loss=float(loss)))
+
+        is_check = plateau_window is not None and (step + 1) % check_every == 0
+        if verbose and (step % 100 == 0 or step == steps - 1 or is_check):
             with torch.no_grad():
                 frac = float((lb_main >= 0).float().mean())
                 rec = dict(step=step, cells=len(cells), frac_4b_verified=round(frac, 3),
@@ -399,12 +467,53 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
             history.append(rec)
             print(rec, flush=True)
 
+        # Convergence-based stopping. Off unless plateau_window is set, so every earlier
+        # experiment (E7, E9, E10) runs its fixed step count bit-for-bit as before.
+        #
+        # Why this exists: E11's first 4-D attempt was cut off mid-descent by a 250-step
+        # budget tuned at 2-D, ending at frac_4b_verified 0.18-0.26 against 0.95-0.98 at
+        # 2-D, with the loss still falling. A fixed step count is a 2-D constant being
+        # applied to a harder problem, so the budget is now set by observed convergence.
+        #
+        # Two conditions, not one. Requiring the CELL COUNT to be stable as well as the
+        # verified fraction matters because frac_4b_verified is computed over the CURRENT
+        # partition: splitting a hard cell in two usually raises the fraction on its own,
+        # so a plateau measured while the partition is still refining would compare
+        # different quantities and could stop early for the wrong reason.
+        if is_check:
+            with torch.no_grad():
+                frac_now = float((lb_main >= 0).float().mean())
+            cells_stable = (len(cells) == cells_at_last_check)
+            if frac_now > best_frac + plateau_tol:
+                best_frac, stale_checks = frac_now, 0
+            else:
+                stale_checks += 1
+            conv_trace.append(dict(step=step, frac=round(frac_now, 4), cells=len(cells),
+                                   stale=stale_checks, cells_stable=cells_stable))
+            cells_at_last_check = len(cells)
+            if (stale_checks >= plateau_window and cells_stable
+                    and (step + 1) >= (min_steps or 0)):
+                stop_reason = "plateau"
+                steps_run = step + 1
+                if verbose:
+                    print(f"[converged] frac_4b_verified plateaued at {frac_now:.3f} "
+                          f"({stale_checks} checks without a {plateau_tol} gain, "
+                          f"cells stable at {len(cells)}), stopping at step {step+1}"
+                          f" of {steps}", flush=True)
+                break
+
     seconds = round(time.time() - t0, 1)
     return V, dict(seed=seed, slice_dim=sp.slice_dim, active_buses=sp.active_buses,
                    active_dims=sp.active_dims, inner=inner, rho_target=rho_target,
                    box=box, half_widths=half, cond_mode=cond_mode, beta_train=beta_train,
                    puncture_frac=puncture_frac, v_kind=v_kind, pd_c=(pd_c if v_kind == "pd" else None),
-                   init_cells=init_cells, final_cells=len(cells), steps=steps,
+                   init_cells=init_cells, final_cells=len(cells), steps=steps_run,
+                   steps_max=steps, stop_reason=stop_reason, max_cells=max_cells,
+                   splitting_active=(init_cells < max_cells),
+                   convergence=dict(check_every=check_every, plateau_window=plateau_window,
+                                    plateau_tol=plateau_tol, min_steps=min_steps,
+                                    best_frac=round(best_frac, 4) if best_frac >= 0 else None,
+                                    trace=conv_trace),
                    train_seconds=seconds, method=method,
                    warmstart=ws_info, history=history)
 
