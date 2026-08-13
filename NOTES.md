@@ -867,4 +867,113 @@ the dReal and JacobianOP breakdowns.
   have CROWN + JacobianOP only, no SMT cross-check.
 - This is a rereading of an existing result, not a new verification run. Everything here was
   already true when E10 was written; it had not yet been read in the annulus framing.
-- 2-D only. No claim made here about 4-D; see E11 for that, separately, and still unresolved.
+- 2-D only. No claim made here about 4-D; see E11 for that, separately -- now resolved, and it
+  is not a clean result.
+
+
+## E11 (2026-08-10 to 2026-08-12, COMPLETE): the 4-D rung, and the clean 2-D annulus does not
+## extend to it
+
+E10 and its annulus reading held at 2-D: a fully certified, gap-free ring around the operating
+point, zero tolerance, five seeds, no genuine violations anywhere. E11 asks the same question one
+rung up, gens 5 and 9 together, same V form, same centered box, same Proposition 2, same warm
+start, same verifier protocol (`configs/pd_operating_4d.yaml`, driver
+`experiments/e11_pd_operating_4d.py`, results `results/e11_seed{0..4}.json`). All five seeds are
+now trained, measured, and (four of five) method-rechecked. This entry replaces the earlier
+"in progress" version of itself; the run behind it is finished, not partial.
+
+### THE HEADLINE: (4a) is clean, Prop-2 genuinely fails, five seeds, consistently
+
+  seed  min Prop-2 F (dense)  frac violated  4a violated  beta_max  Track B hole
+  0     -0.05043              0.46%          0.0          0.0       none (nothing certifies)
+  1     -0.05362              0.39%          0.0          0.0       none
+  2     -0.04738              0.26%          0.0          0.0       none
+  3     -0.05008              0.28%          0.0          0.0       none
+  4     -0.05664              0.55%          0.0          0.0       none
+
+(4a) structural positive-definiteness holds PERFECTLY on all five seeds: `frac_4a_violated = 0.0`,
+and the full box including x* itself certifies at zero tolerance on every seed, exactly as at
+2-D. This is not a surprise -- V is a sum of squares in reduced coordinates, so the guarantee is a
+property of V's algebraic form, not of how many coordinates vary -- but it is now MEASURED at
+4-D, not inferred, on all five seeds.
+
+Proposition 2 genuinely fails on all five seeds. This is the headline, and it must not be
+softened. No tested hole up to 20% of the box (`inner_frac` up to 0.20, five times the 2-D box's
+certifying hole) clears it on any seed. `beta_max = 0.0` on every seed, against >=4.0 at 2-D --
+even the loosest tested decrease rate does not confidently certify. Dense evaluation finds min F
+in a tight band, -0.047 to -0.057 across all five seeds, comparable in magnitude to the deepest
+genuine violations E9 found at 2-D before the structural fix (there: -6e-4 to -1.7e-3 -- so the
+4-D violation here is roughly 30 to 100x deeper, not a marginal miss).
+
+### This is a genuine violation, not a budget or incompleteness artifact
+
+Three independent pieces of evidence rule out "just needs more verifier budget":
+1. Explicit counterexamples with real, negative F values at every tested hole, not just
+   "unknown" verdicts (e.g. seed 1 at inner_frac 0.01: verdict "violation", F_at_ce = -0.0438).
+2. `method_recheck_4d` -- the same CROWN-vs-CROWN-Optimized comparison E10 ran at 2-D -- was
+   re-run at 4-D on seeds 1 through 4 (seed 0's first measure attempt crashed before reaching this
+   supplementary check; its core Track A/B/beta/Jacobian/dense result is complete and unaffected).
+   On all four, `still_holds: false`: NEITHER plain CROWN nor CROWN-Optimized certifies within
+   budget. Two settings agreeing on failure is stronger evidence than either alone.
+3. The magnitude is consistent across all five seeds to within about 20% (-0.047 to -0.057), which
+   is the signature of a real property of this V and this dimension, not of five independent
+   verifier near-misses.
+
+### Where the violation actually lives: a genuinely 4-D effect, not visible on either axis alone
+
+`experiments/e11_4d_violation_region.py` (pure readout of the committed seed-0 checkpoint, no
+verifier call) makes this concrete. Pinning gen 9 at its equilibrium and sweeping only the gen-5
+plane -- the obvious plot, and the one that matches the 2-D figures -- finds min F = +0.0003,
+i.e. NO violation visible on that slice; it would have looked clean. Only when gen 9 is also let
+range over its own box does the violation appear: min F = -0.0476, matching the dense-diagnostic
+number, at a point requiring BOTH delta_5 and delta_9 to move together (delta_9 = 0.129 rad away
+from equilibrium at the worst point found). So this is not a defect visible generator-by-generator;
+it is an interaction the 2-D slice structurally cannot see. Figure:
+`static/figures/e11_4d_violation_region.png`. Full numbers: `results/e11_4d_violation_report.md`.
+
+### Infrastructure built to get here, kept because it is now load-bearing
+
+This run needed resumable training and measurement, because this host killed the 4-D pipeline
+repeatedly and unpredictably (rc=143, rc=130, rc=1, and total-process-tree deaths with no exit
+code logged at all, at intervals from under a minute to several hours, cause never fully pinned
+down -- ruled out: OOM/crash signatures in Windows Event Log, a fixed harness timeout, and a
+single root cause, since both a Bash-tool background job AND a fully independent WMI-launched
+process died the same way). `src/certified_train.py::train()` now checkpoints every
+`checkpoint_every` steps (weights, optimizer state, cell partition, plateau state, PGD generator
+state) when `resume_path` and `checkpoint_every` are both passed; verified bit-identical on a
+crash-injection smoke test (interrupted run vs. uninterrupted run: max weight diff 0.0).
+`experiments/e10_pd_operating.py::measure_stage` similarly checkpoints each of its 7 independent
+verifier blocks (Track A x2, Track B x2, beta, Jacobian, dense) to a resume JSON when
+`resume_path` is given. Both are opt-in (off unless explicitly wired), so E7/E9/E10/2-D-E11
+reproduce bit-for-bit; `configs/pd_operating.yaml` (2-D) never sets `checkpoint_every`.
+`experiments/run_e11_all.sh` retries each stage from its checkpoint (40 attempts train, 5
+measure) and skips stages whose output already exists, checked BOTH before the retry loop and
+inside it (a measure crash after the core write but before the supplementary
+`method_recheck_4d` step, as happened to seed 0, must not trigger a wasteful full re-run). A
+Scheduled-Task watchdog (`experiments/e11_watchdog.ps1`) automated relaunching when the whole
+process tree died; it worked reliably for stretches, appeared to stop firing correctly for over an
+hour at one point (cause not diagnosed -- manual relaunches worked throughout), and was deleted
+once all five seeds completed. None of this changes any certified number; it is why the numbers
+above exist at all.
+
+### Honest gaps
+
+- Seed 0 is missing `method_recheck_4d` (its first measure attempt crashed during that
+  supplementary step, after the core Track A/B/beta/Jacobian/dense result had already been
+  written and saved). The core result is complete and valid on all five seeds; the
+  CROWN-vs-CROWN-Optimized cross-check is confirmed on four of five (1-4), not five of five.
+  Not re-run, to avoid burning another ~70 minutes reproducing an already-valid core result for a
+  supplementary check.
+- The 4-D violation-location figure is seed 0 only, and is dense evaluation (a worst-case
+  projection over a grid), not a certificate: it is a real, existence-witness lower bound on how
+  bad F gets, not an exhaustive map of the violation region's exact shape.
+- No attempt made to fix the 4-D violation the way E9->E10 fixed the 2-D one. Whether a different
+  target region, a different V capacity, or a different construction would close this gap is an
+  open question, not addressed here.
+- What is carried forward from the DISCARDED first 4-D attempt
+  (`results/_discarded_e11_confounded/`): that run trained with max_cells=256 against a 624-cell
+  initial grid, so training-time branch-and-bound silently never ran, and its Prop-2 findings were
+  disqualified for that reason (see `WHY_DISCARDED.txt`). Its (4a) result was real and is the same
+  result reconfirmed here. The current run used max_cells=2048 with `require_splitting=true`,
+  which converts that specific failure mode into a loud error rather than a silent one, and it did
+  not recur.

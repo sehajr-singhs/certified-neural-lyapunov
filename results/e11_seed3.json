@@ -1,0 +1,917 @@
+{
+  "experiment": "e11_pd_operating_4d",
+  "seed": 3,
+  "slice_dim": 4,
+  "active_buses": [
+    5,
+    9
+  ],
+  "V_form": "V = ||g(z) - g(z*)||^2 + c ||z - z*||^2, positive definite by construction",
+  "pd_c": 0.5,
+  "pd_structural_check": {
+    "V_at_xstar": 0.0,
+    "min_V_over_box": 0.0010174663038924336,
+    "min_V_minus_quadratic": 0.0,
+    "frac_V_negative": 0.0,
+    "guaranteed_margin_at_e9_violation": 0.0008845,
+    "note": "V(x*) must be exactly 0 and V - c||zeta||^2 must be >= 0 everywhere; this is the structural (4a) guarantee, checked numerically"
+  },
+  "target_region": {
+    "form": "centered box x* +/- half_widths (contains the equilibrium)",
+    "half_widths": [
+      0.3,
+      0.4,
+      0.3,
+      0.4
+    ],
+    "angle_unit": "rad",
+    "freq_unit": "Hz"
+  },
+  "condition": {
+    "certified": "prop2: Lie <= -beta (V - V*)",
+    "beta_train": 1.0,
+    "cond_4a": "structural, not trained: V - V* >= c||z - z*||^2"
+  },
+  "verifier_settings": {
+    "method": "CROWN",
+    "min_width": 0.005,
+    "budget": 300.0,
+    "eps_tolerance": 0.001,
+    "note": "used for EVERY number here, not only as a later re-check",
+    "selection_evidence": "chosen by measurement on the trained seed-0 V: CROWN/0.005 verified the full box in 174 subdomains / 55 s, CROWN/0.01 returned unknown, and CROWN-Optimized/0.005 returned unknown on a quarter-size box after 234 s and then aborted natively. Both methods are sound; depth beats tightness on this graph."
+  },
+  "track_a": {
+    "label": "TOLERANCE: certifies F >= -eps, NOT F >= 0",
+    "eps": 0.001,
+    "prop2": {
+      "max_scale": 0.0,
+      "sweep": [
+        {
+          "scale": 0.25,
+          "eps": 0.001,
+          "verdict": "unknown",
+          "certified": false,
+          "subdomains": 687,
+          "seconds": 326.1,
+          "certified_lower_bound_F": null,
+          "worst_lower_bound": -1.050492763519287,
+          "reason": "timeout",
+          "F_at_ce": null
+        }
+      ]
+    },
+    "cond_4a": {
+      "max_scale": 1.0,
+      "sweep": [
+        {
+          "scale": 0.25,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.3,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.5,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.3,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 0.75,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.4,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        },
+        {
+          "scale": 1.0,
+          "eps": 0.001,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.3,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        }
+      ]
+    },
+    "seconds": 360.9
+  },
+  "track_b": {
+    "label": "ZERO TOLERANCE: certifies F >= 0 exactly; inner_frac 0.0 means the FULL box including the equilibrium",
+    "prop2": {
+      "min_inner_frac": null,
+      "sweep": [
+        {
+          "inner_frac": 0.0,
+          "note": "FULL box, no hole, eps=0",
+          "scale": 1.0,
+          "eps": 0.0,
+          "verdict": "unknown",
+          "certified": false,
+          "subdomains": 461,
+          "seconds": 316.1,
+          "certified_lower_bound_F": null,
+          "worst_lower_bound": -100.72795104980469,
+          "reason": "timeout",
+          "F_at_ce": null
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.01,
+          "certified": false,
+          "failed_tile": 0,
+          "n_tiles": 80,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -8.712236404418945,
+          "F_at_ce": null,
+          "subdomains": 204,
+          "seconds": 136.7
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.02,
+          "certified": false,
+          "failed_tile": 0,
+          "n_tiles": 80,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -8.497879028320312,
+          "F_at_ce": null,
+          "subdomains": 204,
+          "seconds": 138.2
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.05,
+          "certified": false,
+          "failed_tile": 0,
+          "n_tiles": 80,
+          "verdict": "violation",
+          "reason": null,
+          "worst_lower_bound": -7.837782859802246,
+          "F_at_ce": -0.0034425482153892517,
+          "subdomains": 193,
+          "seconds": 146.1
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.1,
+          "certified": false,
+          "failed_tile": 0,
+          "n_tiles": 80,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -6.742924213409424,
+          "F_at_ce": null,
+          "subdomains": 162,
+          "seconds": 136.0
+        },
+        {
+          "scale": 1.0,
+          "inner_frac": 0.2,
+          "certified": false,
+          "failed_tile": 7,
+          "n_tiles": 80,
+          "verdict": "unknown",
+          "reason": "timeout",
+          "worst_lower_bound": -2.909212112426758,
+          "F_at_ce": null,
+          "subdomains": 661,
+          "seconds": 334.9
+        }
+      ]
+    },
+    "cond_4a": {
+      "min_inner_frac": 0.0,
+      "sweep": [
+        {
+          "inner_frac": 0.0,
+          "note": "FULL box, no hole, eps=0",
+          "scale": 1.0,
+          "eps": 0.0,
+          "verdict": "verified",
+          "certified": true,
+          "subdomains": 1,
+          "seconds": 0.2,
+          "certified_lower_bound_F": 0.0,
+          "worst_lower_bound": 0.0,
+          "reason": null,
+          "F_at_ce": null,
+          "audit_min_F": 0.0
+        }
+      ]
+    },
+    "joint_inner_frac": null,
+    "seconds": 1307.5
+  },
+  "certified_contains_operating_point": false,
+  "prop2_beta_max": 0.0,
+  "prop2_beta_bisection": [
+    {
+      "beta": 4.0,
+      "certified": false,
+      "verdict": "violation",
+      "seconds": 316.5
+    },
+    {
+      "beta": 2.0,
+      "certified": false,
+      "verdict": "violation",
+      "seconds": 318.0
+    },
+    {
+      "beta": 1.0,
+      "certified": false,
+      "verdict": "unknown",
+      "seconds": 318.9
+    },
+    {
+      "beta": 0.5,
+      "certified": false,
+      "verdict": "unknown",
+      "seconds": 336.2
+    },
+    {
+      "beta": 0.25,
+      "certified": false,
+      "verdict": "unknown",
+      "seconds": 340.0
+    },
+    {
+      "beta": 0.125,
+      "certified": false,
+      "verdict": "unknown",
+      "seconds": 336.6
+    },
+    {
+      "beta": 0.0625,
+      "certified": false,
+      "verdict": "unknown",
+      "seconds": 335.0
+    }
+  ],
+  "prop2_beta_limited_by": "unknown",
+  "prop2_beta_is_lower_bound": true,
+  "prop2_beta_note": "Measured by audited bisection on the full operating box at eps=0.001. This is a LOWER BOUND on the certifiable rate. limited_by='violation' means the rate is genuinely bounded there; 'unknown' means the verifier ran out of budget and the true rate may be higher, so quote it as '>= x, verifier-limited'; 'grid_top' means the top of the search range certified and no ceiling was found. An identical rerun of seed 0 gave 3.9375 and then 1.9375 purely because one bisection step timed out under load, which is why the limiting verdict is recorded alongside the number.",
+  "certified_ranges": {
+    "gen5": {
+      "delta": {
+        "unit": "rad",
+        "equilibrium": 0.4089077413082123,
+        "operating_min": 0.10890772938728333,
+        "operating_max": 0.7089077234268188,
+        "excluded_hole_half_width": null
+      },
+      "omega": {
+        "unit": "Hz",
+        "equilibrium": -2.465771942183892e-08,
+        "operating_min": -0.40000003576278687,
+        "operating_max": 0.3999999761581421,
+        "excluded_hole_half_width": null
+      }
+    },
+    "gen9": {
+      "delta": {
+        "unit": "rad",
+        "equilibrium": 0.4288561940193176,
+        "operating_min": 0.12885618209838867,
+        "operating_max": 0.7288562059402466,
+        "excluded_hole_half_width": null
+      },
+      "omega": {
+        "unit": "Hz",
+        "equilibrium": 2.2258737075731005e-08,
+        "operating_min": -0.3999999761581421,
+        "operating_max": 0.40000003576278687,
+        "excluded_hole_half_width": null
+      }
+    }
+  },
+  "jacobian_crosscheck": {
+    "condition": "prop2",
+    "beta": 1.0,
+    "max_scale": {
+      "analytic": 0.0,
+      "jacobian": 0.0
+    },
+    "soundness_scan": {
+      "n_boxes": 24,
+      "contradictions": 0,
+      "worst_gap": 0.0,
+      "worst_case": null
+    },
+    "agreement": true,
+    "disagreements": []
+  },
+  "dense_diagnostic": {
+    "method": "DENSE EVALUATION, not verification",
+    "points": 2825761,
+    "beta": 1.0,
+    "frac_lie_ge_0": 3.4680923121240615e-05,
+    "max_lie": 0.0046751536428928375,
+    "frac_prop2_violated": 0.0027928759721717444,
+    "min_prop2_F": -0.05007663741707802,
+    "frac_4a_violated": 0.0,
+    "min_4a": 2.2737367544323206e-13
+  },
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed3.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 17.312834,
+    "v_kind": "pd",
+    "pd_c": 0.5,
+    "loaded_keys": [
+      "dense1.bias",
+      "dense1.weight",
+      "dense2.bias",
+      "dense2.weight"
+    ],
+    "note": "feature map g warm-started from the as-trained checkpoint; V is a new functional of g, so this is a weaker warm start than E7/E9"
+  },
+  "train_seconds": 4635.2,
+  "train_steps": 600,
+  "train_diagnostics": {
+    "init_cells": 624,
+    "final_cells": 2392,
+    "max_cells": 2048,
+    "splitting_active": true,
+    "cells_grew": true,
+    "steps_max": 600,
+    "stop_reason": "max_steps",
+    "convergence": {
+      "check_every": 25,
+      "plateau_window": 6,
+      "plateau_tol": 0.005,
+      "min_steps": 200,
+      "best_frac": 0.5962,
+      "trace": [
+        {
+          "step": 24,
+          "frac": 0.0449,
+          "cells": 624,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 49,
+          "frac": 0.3727,
+          "cells": 1202,
+          "stale": 0,
+          "cells_stable": false
+        },
+        {
+          "step": 74,
+          "frac": 0.4052,
+          "cells": 1202,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 99,
+          "frac": 0.5548,
+          "cells": 1907,
+          "stale": 0,
+          "cells_stable": false
+        },
+        {
+          "step": 124,
+          "frac": 0.513,
+          "cells": 2392,
+          "stale": 1,
+          "cells_stable": false
+        },
+        {
+          "step": 149,
+          "frac": 0.5272,
+          "cells": 2392,
+          "stale": 2,
+          "cells_stable": true
+        },
+        {
+          "step": 174,
+          "frac": 0.5406,
+          "cells": 2392,
+          "stale": 3,
+          "cells_stable": true
+        },
+        {
+          "step": 199,
+          "frac": 0.5531,
+          "cells": 2392,
+          "stale": 4,
+          "cells_stable": true
+        },
+        {
+          "step": 224,
+          "frac": 0.5573,
+          "cells": 2392,
+          "stale": 5,
+          "cells_stable": true
+        },
+        {
+          "step": 249,
+          "frac": 0.5615,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 274,
+          "frac": 0.5681,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 299,
+          "frac": 0.5736,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 324,
+          "frac": 0.5786,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 349,
+          "frac": 0.5811,
+          "cells": 2392,
+          "stale": 1,
+          "cells_stable": true
+        },
+        {
+          "step": 374,
+          "frac": 0.5824,
+          "cells": 2392,
+          "stale": 2,
+          "cells_stable": true
+        },
+        {
+          "step": 399,
+          "frac": 0.5853,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 424,
+          "frac": 0.5882,
+          "cells": 2392,
+          "stale": 1,
+          "cells_stable": true
+        },
+        {
+          "step": 449,
+          "frac": 0.5907,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 474,
+          "frac": 0.5907,
+          "cells": 2392,
+          "stale": 1,
+          "cells_stable": true
+        },
+        {
+          "step": 499,
+          "frac": 0.5928,
+          "cells": 2392,
+          "stale": 2,
+          "cells_stable": true
+        },
+        {
+          "step": 524,
+          "frac": 0.5928,
+          "cells": 2392,
+          "stale": 3,
+          "cells_stable": true
+        },
+        {
+          "step": 549,
+          "frac": 0.5945,
+          "cells": 2392,
+          "stale": 4,
+          "cells_stable": true
+        },
+        {
+          "step": 574,
+          "frac": 0.5962,
+          "cells": 2392,
+          "stale": 0,
+          "cells_stable": true
+        },
+        {
+          "step": 599,
+          "frac": 0.5974,
+          "cells": 2392,
+          "stale": 1,
+          "cells_stable": true
+        }
+      ]
+    },
+    "history": [
+      {
+        "step": 0,
+        "cells": 624,
+        "frac_4b_verified": 0.0,
+        "min_lb_4b": -34.061,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 2.473,
+        "loss": 10.1562
+      },
+      {
+        "step": 24,
+        "cells": 624,
+        "frac_4b_verified": 0.045,
+        "min_lb_4b": -5.928,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.478,
+        "loss": 1.8418
+      },
+      {
+        "step": 49,
+        "cells": 1202,
+        "frac_4b_verified": 0.373,
+        "min_lb_4b": -1.464,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.202,
+        "loss": 0.4116
+      },
+      {
+        "step": 74,
+        "cells": 1202,
+        "frac_4b_verified": 0.405,
+        "min_lb_4b": -1.234,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.174,
+        "loss": 0.3483
+      },
+      {
+        "step": 99,
+        "cells": 1907,
+        "frac_4b_verified": 0.555,
+        "min_lb_4b": -0.62,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.099,
+        "loss": 0.2051
+      },
+      {
+        "step": 100,
+        "cells": 1907,
+        "frac_4b_verified": 0.553,
+        "min_lb_4b": -0.621,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.095,
+        "loss": 0.2025
+      },
+      {
+        "step": 124,
+        "cells": 2392,
+        "frac_4b_verified": 0.513,
+        "min_lb_4b": -0.338,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.056,
+        "loss": 0.1681
+      },
+      {
+        "step": 149,
+        "cells": 2392,
+        "frac_4b_verified": 0.527,
+        "min_lb_4b": -0.324,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.056,
+        "loss": 0.1635
+      },
+      {
+        "step": 174,
+        "cells": 2392,
+        "frac_4b_verified": 0.541,
+        "min_lb_4b": -0.312,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.053,
+        "loss": 0.1588
+      },
+      {
+        "step": 199,
+        "cells": 2392,
+        "frac_4b_verified": 0.553,
+        "min_lb_4b": -0.302,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.052,
+        "loss": 0.1554
+      },
+      {
+        "step": 200,
+        "cells": 2392,
+        "frac_4b_verified": 0.553,
+        "min_lb_4b": -0.301,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.052,
+        "loss": 0.1552
+      },
+      {
+        "step": 224,
+        "cells": 2392,
+        "frac_4b_verified": 0.557,
+        "min_lb_4b": -0.295,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.051,
+        "loss": 0.1532
+      },
+      {
+        "step": 249,
+        "cells": 2392,
+        "frac_4b_verified": 0.561,
+        "min_lb_4b": -0.289,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.051,
+        "loss": 0.1514
+      },
+      {
+        "step": 274,
+        "cells": 2392,
+        "frac_4b_verified": 0.568,
+        "min_lb_4b": -0.284,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1507
+      },
+      {
+        "step": 299,
+        "cells": 2392,
+        "frac_4b_verified": 0.574,
+        "min_lb_4b": -0.277,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1496
+      },
+      {
+        "step": 300,
+        "cells": 2392,
+        "frac_4b_verified": 0.574,
+        "min_lb_4b": -0.277,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1495
+      },
+      {
+        "step": 324,
+        "cells": 2392,
+        "frac_4b_verified": 0.579,
+        "min_lb_4b": -0.273,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1487
+      },
+      {
+        "step": 349,
+        "cells": 2392,
+        "frac_4b_verified": 0.581,
+        "min_lb_4b": -0.271,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1479
+      },
+      {
+        "step": 374,
+        "cells": 2392,
+        "frac_4b_verified": 0.582,
+        "min_lb_4b": -0.269,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1472
+      },
+      {
+        "step": 399,
+        "cells": 2392,
+        "frac_4b_verified": 0.585,
+        "min_lb_4b": -0.268,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1468
+      },
+      {
+        "step": 400,
+        "cells": 2392,
+        "frac_4b_verified": 0.586,
+        "min_lb_4b": -0.267,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1468
+      },
+      {
+        "step": 424,
+        "cells": 2392,
+        "frac_4b_verified": 0.588,
+        "min_lb_4b": -0.266,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1464
+      },
+      {
+        "step": 449,
+        "cells": 2392,
+        "frac_4b_verified": 0.591,
+        "min_lb_4b": -0.267,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1459
+      },
+      {
+        "step": 474,
+        "cells": 2392,
+        "frac_4b_verified": 0.591,
+        "min_lb_4b": -0.267,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.146
+      },
+      {
+        "step": 499,
+        "cells": 2392,
+        "frac_4b_verified": 0.593,
+        "min_lb_4b": -0.269,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1457
+      },
+      {
+        "step": 500,
+        "cells": 2392,
+        "frac_4b_verified": 0.593,
+        "min_lb_4b": -0.269,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1457
+      },
+      {
+        "step": 524,
+        "cells": 2392,
+        "frac_4b_verified": 0.593,
+        "min_lb_4b": -0.27,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1457
+      },
+      {
+        "step": 549,
+        "cells": 2392,
+        "frac_4b_verified": 0.594,
+        "min_lb_4b": -0.27,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1454
+      },
+      {
+        "step": 574,
+        "cells": 2392,
+        "frac_4b_verified": 0.596,
+        "min_lb_4b": -0.271,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1451
+      },
+      {
+        "step": 599,
+        "cells": 2392,
+        "frac_4b_verified": 0.597,
+        "min_lb_4b": -0.273,
+        "min_lb_4a": 0.0,
+        "worst_pgd_lie": 0.05,
+        "loss": 0.1449
+      }
+    ],
+    "note": "training-time BaB is coarser than the verifier; diagnostic only"
+  },
+  "checkpoint": "results\\lyap_pd4d_seed3.pt",
+  "rung": {
+    "slice_dim": 4,
+    "active_buses": [
+      5,
+      9
+    ],
+    "parent": "e10_pd_operating (2-D, gen 5)",
+    "what_changed": "the slice only; V form, region, condition, warm start and verifier protocol are identical to E10"
+  },
+  "method_recheck_4d": {
+    "scope": "Prop 2 at eps=1e-3 on the HALF-scale 4-D box, trained V of this seed",
+    "trials": [
+      {
+        "label": "CROWN/0.005",
+        "method": "CROWN",
+        "min_width": 0.005,
+        "verdict": "violation",
+        "certified": false,
+        "subdomains": 273,
+        "seconds": 341.1,
+        "error": null
+      },
+      {
+        "label": "CROWN/0.01",
+        "method": "CROWN",
+        "min_width": 0.01,
+        "verdict": "unknown",
+        "certified": false,
+        "subdomains": 278,
+        "seconds": 335.1,
+        "error": null
+      },
+      {
+        "label": "CROWN-Optimized/0.005",
+        "method": "CROWN-Optimized",
+        "min_width": 0.005,
+        "verdict": "violation",
+        "certified": false,
+        "subdomains": 5,
+        "seconds": 346.8,
+        "error": null
+      }
+    ],
+    "best_certifying": null,
+    "e10_2d_choice": "CROWN/0.005",
+    "still_holds": false,
+    "note": "E10 measured this at 2-D and found CROWN-Optimized not viable on the sum-of-squares graph. Re-measured here rather than assumed. best_certifying is the fastest setting that CERTIFIED; None means none of the three certified this box, which is a statement about the box and the budget, not about which method is sounder."
+  },
+  "cost_vs_2d": {
+    "slice_dim": 4,
+    "punctured_tiles_at_hole": {
+      "this": 80,
+      "ref_2d": 8,
+      "ratio": 10.0
+    },
+    "train_cells": {
+      "init": 624,
+      "final": 2392,
+      "ref_2d_init": 24
+    },
+    "subdomains": {
+      "track_a_prop2": 687,
+      "track_a_4a": 4,
+      "track_b_prop2": 1885,
+      "track_b_4a": 1
+    },
+    "primary_metric": "subdomains",
+    "seconds": {
+      "train": 4635.2,
+      "track_a": 360.9,
+      "track_b": 1307.5,
+      "total_measure": 1668.4,
+      "reliability": "SECONDARY. Wall-clock is not the cost metric here. The first 4-D attempt spanned a machine suspend and logged a 300 s-budget bisection step at 47072.8 s of suspended time, and even on a clean seed a 300 s-budget call ran 4013.6 s, so the per-call budget is not tightly enforced. This run suppresses system sleep (experiments/keepawake.py), but subdomain counts remain the metric to quote because they are immune to both effects."
+    },
+    "training_bab": {
+      "splitting_active": true,
+      "cells_grew": true,
+      "max_cells": 2048,
+      "stop_reason": "max_steps",
+      "steps_run": 600,
+      "steps_max": 600,
+      "note": "splitting_active and cells_grew are the check that training-time BaB actually ran. Both were effectively false in the discarded first attempt (624 initial cells, 256 cap), which is what invalidated it."
+    },
+    "note": "Compare against results/e10_seed{k}.json for the 2-D figures. The tile ratio is structural: the punctured region is 3^slice_dim - 1 boxes, so it is 10x at 4-D before any per-box cost is counted."
+  },
+  "comparison_to_2d": {
+    "joint_inner_frac": {
+      "this": null,
+      "ref_2d": 0.05
+    },
+    "hole_half_widths_ref_2d": {
+      "rad": 0.015,
+      "hz": 0.02
+    },
+    "beta_ref_2d": {
+      "value": 4.0,
+      "limited_by": "grid_top"
+    },
+    "note": "2-D reference values are the committed E10 five-seed results, identical on all five seeds there."
+  }
+}

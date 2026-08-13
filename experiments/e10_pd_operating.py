@@ -113,6 +113,9 @@ def _info(seed):
 def _out(seed):
     return os.path.join(ROOT, "results", f"e10_seed{seed}.json")
 
+def _resume(seed):
+    return os.path.join(ROOT, "results", f"_e10_resume_seed{seed}.pt")
+
 
 def build_V(s, xstar, c, seed=None, load=True):
     V = LyapunovPDOnState(s, xstar, c=c)
@@ -330,7 +333,12 @@ def train_stage(s, seed, cfg, active_buses):
         min_steps=(int(tr["min_steps"]) if tr.get("min_steps") else None),
         # Refuse to train with training-time BaB silently disabled. See the guard in
         # certified_train.train; this is what the first 4-D attempt needed and lacked.
-        require_splitting=bool(bab.get("require_splitting", False)))
+        require_splitting=bool(bab.get("require_splitting", False)),
+        # Checkpoint/resume. Absent from configs/pd_operating.yaml, so checkpoint_every
+        # stays None there and 2-D reproduces bit-for-bit (train() only touches
+        # resume_path when checkpoint_every is also set).
+        resume_path=_resume(seed),
+        checkpoint_every=(int(tr["checkpoint_every"]) if tr.get("checkpoint_every") else None))
     torch.save(V.state_dict(), _ckpt(seed))
     info = dict(seed=seed, active_buses=active_buses, half_widths=half,
                 v_kind=hist["v_kind"], pd_c=hist["pd_c"], beta_train=hist["beta_train"],
@@ -347,7 +355,7 @@ def train_stage(s, seed, cfg, active_buses):
           f"{hist['train_seconds']}s, warmstart {hist['warmstart']['warmstart_loaded']}", flush=True)
 
 
-def measure_stage(s, seed, cfg, active_buses):
+def measure_stage(s, seed, cfg, active_buses, resume_path=None):
     xstar = torch.tensor(np.load(os.path.join(ROOT, "results", f"equilibrium_seed{seed}.npy")),
                          dtype=torch.float32).reshape(1, -1)
     with open(_info(seed)) as f:
@@ -357,6 +365,33 @@ def measure_stage(s, seed, cfg, active_buses):
     sp = SliceSpec(s, active_buses); ctrl = LinearDroop(s)
     p2 = LyapunovCondition(s, V, ctrl, mode="prop2", x_star=xstar, beta=beta)
     c4a = LyapunovCondition(s, V, ctrl, mode="4a", x_star=xstar)
+
+    # Block-level checkpointing. Off unless resume_path is given, so 2-D E10 is
+    # unaffected. Measure has no single trainable loop to checkpoint mid-call the way
+    # train() does; instead each of the independent, expensive sub-computations below
+    # (Track A x2, Track B x2, beta bisection, Jacobian crosscheck) is memoized to disk
+    # as it completes, so a kill that lands between blocks loses at most one block, not
+    # the whole measure stage. This exists because this host has killed the 4-D measure
+    # stage repeatedly and unpredictably -- see NOTES.md E11 -- and unlike training,
+    # measure has no natural per-step checkpoint granularity to hook into.
+    mstate = {}
+    if resume_path and os.path.exists(resume_path):
+        with open(resume_path) as f:
+            mstate = json.load(f)
+        print(f"[measure resume] loaded {len(mstate)} completed block(s) from {resume_path}: "
+              f"{sorted(mstate)}", flush=True)
+
+    def checkpoint(key, compute_fn):
+        if key in mstate:
+            return mstate[key]
+        result = compute_fn()
+        mstate[key] = result
+        if resume_path:
+            tmp = resume_path + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump(mstate, f)
+            os.replace(tmp, resume_path)
+        return result
 
     # structural guarantee, checked rather than asserted
     with torch.no_grad():
@@ -375,18 +410,22 @@ def measure_stage(s, seed, cfg, active_buses):
                           "this is the structural (4a) guarantee, checked numerically"))
 
     t0 = time.time()
-    sA_p2, sweep_p2 = max_scale(p2, sp, xstar, half, EPS_TOL, seed)
-    sA_4a, sweep_4a = max_scale(c4a, sp, xstar, half, EPS_TOL, seed)
+    sA_p2, sweep_p2 = checkpoint("trackA_p2", lambda: list(max_scale(p2, sp, xstar, half, EPS_TOL, seed)))
+    sA_4a, sweep_4a = checkpoint("trackA_4a", lambda: list(max_scale(c4a, sp, xstar, half, EPS_TOL, seed)))
     ta = round(time.time() - t0, 1)
 
     t0 = time.time()
-    hole_p2, hole_p2_sweep = min_hole(p2, sp, xstar, half, seed)
-    hole_4a, hole_4a_sweep = min_hole(c4a, sp, xstar, half, seed)
+    hole_p2, hole_p2_sweep = checkpoint("trackB_p2", lambda: list(min_hole(p2, sp, xstar, half, seed)))
+    hole_4a, hole_4a_sweep = checkpoint("trackB_4a", lambda: list(min_hole(c4a, sp, xstar, half, seed)))
     tb = round(time.time() - t0, 1)
 
-    beta_max, beta_trail, beta_limited_by = measured_beta(s, sp, xstar, V, half, seed)
-    jac = jac_crosscheck(s, sp, xstar, V, half, beta, seed)
-    dense = dense_diagnostic(s, sp, xstar, V, half, beta)
+    beta_max, beta_trail, beta_limited_by = checkpoint(
+        "beta", lambda: list(measured_beta(s, sp, xstar, V, half, seed)))
+    jac = checkpoint("jacobian", lambda: jac_crosscheck(s, sp, xstar, V, half, beta, seed))
+    dense = checkpoint("dense", lambda: dense_diagnostic(s, sp, xstar, V, half, beta))
+
+    if resume_path and os.path.exists(resume_path):
+        os.remove(resume_path)          # finished normally; no interruption to resume from
 
     holes = [h for h in (hole_p2, hole_4a) if h is not None]
     joint_hole = max(holes) if len(holes) == 2 else None

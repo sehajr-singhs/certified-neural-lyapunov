@@ -1,0 +1,37 @@
+DISCARDED. Not a result. Do not cite, do not commit, do not reuse these checkpoints.
+
+First attempt at the E11 4-D rung, run 2026-08-02/03. Every Prop-2 finding in these
+files is DISQUALIFIED by a configuration confound found after the run.
+
+THE CONFOUND: training-time branch-and-bound never ran.
+  src/certified_train.py::_split_hard begins `if len(cells) >= max_cells: return cells`.
+  The 4-D initial grid is 624 cells; configs/pd_operating_4d.yaml carried max_cells 256
+  over from the 2-D config. So the split function returned immediately at every split
+  step of every seed. init_cells == final_cells == 624 on all five seeds, against 2-D
+  where cells grew 24 -> 124..164. Adaptive splitting is the CENTRAL mechanism of CT-BaB,
+  so this run measured the method with its main mechanism switched off.
+
+SECOND PROBLEM: training had not converged.
+  Final frac_4b_verified 0.179 to 0.263, against 0.945 to 0.984 at 2-D. Loss still
+  descending at the last step (seed 0: 23.76 -> 1.01 -> 0.54 -> 0.49). The 250-step
+  budget was tuned at 2-D, where convergence happened by ~step 100.
+
+Consequently the negative Prop-2 findings here (no certification at any hole, genuine
+violations of magnitude ~5e-2 on all five seeds, beta 0.0) are NOT evidence that the
+positive-definite-by-construction approach fails at 4-D. They are evidence that the 2-D
+configuration does not transfer.
+
+WHAT WAS REAL AND IS CARRIED FORWARD (both re-confirmed in the fixed re-run):
+  - the (4a) structural guarantee holds at 4-D: max scale 1.0, hole 0.0, zero dense
+    violations, V(x*) = 0 exactly, on all five seeds. Positive definiteness is a
+    property of V's algebraic form, so it is dimension-independent.
+  - the CROWN-Optimized vs plain-CROWN reversal at 4-D: CROWN-Optimized REFUTES in 4 to
+    24 subdomains where plain CROWN needs 229 to 1536 and usually returns unknown. This
+    reverses E10's 2-D ordering and is about refutation efficiency, not certification.
+
+ALSO NOT USABLE: wall-clock from this run. It spans an overnight machine suspend (seed 3
+logs a single 300 s-budget bisection step at 47072.8 s = 13.1 h of suspended time, not
+compute), and even on a clean seed a 300 s-budget call logged 4013.6 s, so the per-call
+budget is not tightly enforced. Subdomain counts are the sound cost metric.
+
+Kept on disk, uncommitted, purely so the confound claim above is auditable.

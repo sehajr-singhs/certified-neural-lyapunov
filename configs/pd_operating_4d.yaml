@@ -1,0 +1,101 @@
+# E11: the E10 setup, one rung up. 4-D slice, generators 5 and 9 varying together.
+#
+# EVERYTHING structural is identical to configs/pd_operating.yaml and is meant to stay
+# that way, because the point of this experiment is that the SLICE is the only variable:
+#   - V is positive definite by construction, V = ||g(z) - g(z*)||^2 + c||z - z*||^2
+#   - the target region is the CENTERED operating box, which contains x*
+#   - the certified condition is Proposition 2
+#   - the same warm start from lyap_seed{k}.pt
+#   - the same deep verification protocol, plain CROWN at min_width 0.005
+# This is NOT a return to the offset-box framing of E7/E8.
+#
+# Gens 5 and 9 are the pair the earlier 4-D climb (E7-4D) used, so the dimensional step
+# is comparable to the one already measured under the old framing.
+
+slice:
+  active_buses: [5, 9]     # 4-D. Holding here; 6-D is not run.
+
+operating:
+  # Unchanged from 2-D, and applied PER GENERATOR, so the 4-D box is
+  # x* +/- (0.3 rad, 0.4 Hz, 0.3 rad, 0.4 Hz). Per-generator standard deviations of the
+  # disturbance in e6_algorithm2.py (ang=0.3, freq=0.4 applied as ang*randn), i.e. the
+  # 1-sigma disturbance box. A repo scale, not an external grid standard.
+  angle_std_rad: 0.3
+  freq_std_hz: 0.4
+
+condition:
+  beta_train: 1.0          # as at 2-D; the largest CERTIFIABLE rate is measured
+                           # afterwards by audited bisection and reported as a lower
+                           # bound with its limiting verdict attached
+  pd_c: 0.5                # unchanged from 2-D on purpose. Re-tuning c per dimension
+                           # would confound the slice with the construction, and the
+                           # 2-D measurement that fixed it (c barely moves the Prop-2
+                           # bound, and c=0.5 guarantees 8.8e-4 at the location of E9's
+                           # worst observed 9.2e-4 violation) is a property of V and the
+                           # equilibrium, not of how many coordinates vary.
+
+train:
+  # steps is now a CEILING, not the budget. The first 4-D attempt used a fixed 250, the
+  # value tuned at 2-D where convergence happens by ~step 100, and it cut training off
+  # mid-descent: final frac_4b_verified 0.179 to 0.263 against 0.945 to 0.984 at 2-D,
+  # with the loss still falling at the last step. The budget is now set by observed
+  # convergence and the run stops when the verified fraction plateaus.
+  steps: 600
+  check_every: 25          # how often convergence is probed
+  plateau_window: 6        # stop after 6 consecutive checks (150 steps) with no gain
+  plateau_tol: 0.005       # "gain" means frac_4b_verified up by more than 0.5 points
+  min_steps: 200           # never stop before this, so an early flat patch cannot end it
+  checkpoint_every: 25     # resumable training: checkpoint every 25 steps (~2-3 min at
+                           # the observed ~6-7s/step), so a mid-training kill loses at
+                           # most one segment, not the whole run. See NOTES.md E11.
+  lr: 0.006
+  eps: 0.15
+  margin_4a: 0.0           # unused: with v_kind=pd the (4a) hinge is dropped entirely
+  w_4a: 0.0                # (4a) is structural, contributes NOTHING to the loss
+  w_pgd: 0.5
+  method: CROWN
+  puncture_frac: 0.05      # the Prop-2 residual is still exactly 0 at x*, so a training
+                           # cell containing x* still has an unsatisfiable hinge
+
+bab:
+  # init_max_side stays at the 2-D value, and that is a MEASURED choice, not inertia.
+  # The 4-D punctured region tiles into 624 training cells at 0.2 against 24 at 2-D, a
+  # 26x increase, so coarsening it was the obvious cost lever. Timed instead of assumed:
+  #   2-D, 24 cells   5.31 s/step
+  #   4-D, 80 cells   5.90 s/step   (init_max_side 0.4)
+  #   4-D, 224 cells  5.98 s/step   (init_max_side 0.3)
+  #   4-D, 624 cells  7.07 s/step   (init_max_side 0.2)
+  # A 26x cell increase costs 1.33x per step, because the step is dominated by fixed
+  # graph and PGD overhead rather than by the batched bound. Coarsening would have
+  # bought ~17% and changed the training geometry away from the validated 2-D setup, so
+  # it is not worth it. Keeping 0.2 means the slice is the only variable.
+  init_max_side: 0.2
+  # max_cells MUST exceed the initial grid or training-time branch-and-bound is silently
+  # disabled. _split_hard begins `if len(cells) >= max_cells: return cells`, so the 2-D
+  # value of 256 against a 4-D initial grid of 624 made it no-op on every step of every
+  # seed in the first attempt: cells pinned at 624, init_cells == final_cells, and the
+  # central mechanism of CT-BaB never ran while the run still produced plausible-looking
+  # numbers. That confound invalidated every Prop-2 result there.
+  # 2048 gives roughly 3.3x headroom over the 624 initial cells, against 10.7x (256/24)
+  # at 2-D. Measured effect of turning splitting back on, seed 0: cells 624 -> 2170 and
+  # frac_4b_verified 0.313 by step 21, already above the confounded run's FINAL 0.179 at
+  # step 249. require_splitting below makes the failure loud instead of silent.
+  max_cells: 2048
+  require_splitting: true
+  split_every: 40
+
+# Verification protocol carried over UNCHANGED from E10, and re-confirmed at 4-D rather
+# than assumed to transfer (see the method_recheck_4d block in each result JSON). E10
+# established that on the sum-of-squares V the product nodes make alpha-optimization
+# expensive, so branch-and-bound DEPTH beats per-bound tightness and CROWN-Optimized is
+# not viable. Whether that still holds when the branching space is 4-D is a real
+# question, so the driver measures it again on the trained 4-D V.
+verify:
+  method: CROWN
+  min_width: 0.005
+  budget_s: 300
+  eps_tolerance: 1.0e-3
+  scale_grid: [0.25, 0.5, 0.75, 1.0]
+  inner_frac_grid: [0.01, 0.02, 0.05, 0.10, 0.20]
+
+seeds: [0, 1, 2, 3, 4]

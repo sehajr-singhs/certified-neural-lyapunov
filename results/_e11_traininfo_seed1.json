@@ -1,0 +1,237 @@
+{
+  "seed": 1,
+  "active_buses": [
+    5,
+    9
+  ],
+  "half_widths": [
+    0.3,
+    0.4,
+    0.3,
+    0.4
+  ],
+  "v_kind": "pd",
+  "pd_c": 0.5,
+  "beta_train": 1.0,
+  "puncture_frac": 0.05,
+  "warmstart": {
+    "warmstart": "C:\\Users\\sehaj\\cnl-work\\results\\lyap_seed1.pt",
+    "warmstart_loaded": true,
+    "init_param_l2": 16.839287,
+    "v_kind": "pd",
+    "pd_c": 0.5,
+    "loaded_keys": [
+      "dense1.bias",
+      "dense1.weight",
+      "dense2.bias",
+      "dense2.weight"
+    ],
+    "note": "feature map g warm-started from the as-trained checkpoint; V is a new functional of g, so this is a weaker warm start than E7/E9"
+  },
+  "train_seconds": 1344.1,
+  "train_steps": 250,
+  "train_steps_max": 600,
+  "stop_reason": "plateau",
+  "max_cells": 2048,
+  "splitting_active": true,
+  "convergence": {
+    "check_every": 25,
+    "plateau_window": 6,
+    "plateau_tol": 0.005,
+    "min_steps": 200,
+    "best_frac": 0.5708,
+    "trace": [
+      {
+        "step": 24,
+        "frac": 0.0721,
+        "cells": 624,
+        "stale": 0,
+        "cells_stable": true
+      },
+      {
+        "step": 49,
+        "frac": 0.4225,
+        "cells": 1174,
+        "stale": 0,
+        "cells_stable": false
+      },
+      {
+        "step": 74,
+        "frac": 0.4549,
+        "cells": 1174,
+        "stale": 0,
+        "cells_stable": true
+      },
+      {
+        "step": 99,
+        "frac": 0.5708,
+        "cells": 1808,
+        "stale": 0,
+        "cells_stable": false
+      },
+      {
+        "step": 124,
+        "frac": 0.5162,
+        "cells": 2313,
+        "stale": 1,
+        "cells_stable": false
+      },
+      {
+        "step": 149,
+        "frac": 0.5175,
+        "cells": 2313,
+        "stale": 2,
+        "cells_stable": true
+      },
+      {
+        "step": 174,
+        "frac": 0.521,
+        "cells": 2313,
+        "stale": 3,
+        "cells_stable": true
+      },
+      {
+        "step": 199,
+        "frac": 0.5262,
+        "cells": 2313,
+        "stale": 4,
+        "cells_stable": true
+      },
+      {
+        "step": 224,
+        "frac": 0.5313,
+        "cells": 2313,
+        "stale": 5,
+        "cells_stable": true
+      },
+      {
+        "step": 249,
+        "frac": 0.5348,
+        "cells": 2313,
+        "stale": 6,
+        "cells_stable": true
+      }
+    ]
+  },
+  "init_cells": 624,
+  "final_cells": 2313,
+  "history": [
+    {
+      "step": 0,
+      "cells": 624,
+      "frac_4b_verified": 0.0,
+      "min_lb_4b": -34.602,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 1.778,
+      "loss": 7.9347
+    },
+    {
+      "step": 24,
+      "cells": 624,
+      "frac_4b_verified": 0.072,
+      "min_lb_4b": -5.681,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.291,
+      "loss": 1.2956
+    },
+    {
+      "step": 49,
+      "cells": 1174,
+      "frac_4b_verified": 0.422,
+      "min_lb_4b": -1.101,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.11,
+      "loss": 0.3211
+    },
+    {
+      "step": 74,
+      "cells": 1174,
+      "frac_4b_verified": 0.455,
+      "min_lb_4b": -0.931,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.058,
+      "loss": 0.2733
+    },
+    {
+      "step": 99,
+      "cells": 1808,
+      "frac_4b_verified": 0.571,
+      "min_lb_4b": -0.476,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.057,
+      "loss": 0.1764
+    },
+    {
+      "step": 100,
+      "cells": 1808,
+      "frac_4b_verified": 0.572,
+      "min_lb_4b": -0.476,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.057,
+      "loss": 0.1772
+    },
+    {
+      "step": 124,
+      "cells": 2313,
+      "frac_4b_verified": 0.516,
+      "min_lb_4b": -0.326,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.056,
+      "loss": 0.1632
+    },
+    {
+      "step": 149,
+      "cells": 2313,
+      "frac_4b_verified": 0.518,
+      "min_lb_4b": -0.321,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.055,
+      "loss": 0.1616
+    },
+    {
+      "step": 174,
+      "cells": 2313,
+      "frac_4b_verified": 0.521,
+      "min_lb_4b": -0.316,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.055,
+      "loss": 0.1593
+    },
+    {
+      "step": 199,
+      "cells": 2313,
+      "frac_4b_verified": 0.526,
+      "min_lb_4b": -0.311,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.055,
+      "loss": 0.1585
+    },
+    {
+      "step": 200,
+      "cells": 2313,
+      "frac_4b_verified": 0.527,
+      "min_lb_4b": -0.311,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.055,
+      "loss": 0.1583
+    },
+    {
+      "step": 224,
+      "cells": 2313,
+      "frac_4b_verified": 0.531,
+      "min_lb_4b": -0.307,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.055,
+      "loss": 0.1569
+    },
+    {
+      "step": 249,
+      "cells": 2313,
+      "frac_4b_verified": 0.535,
+      "min_lb_4b": -0.305,
+      "min_lb_4a": 0.0,
+      "worst_pgd_lie": 0.054,
+      "loss": 0.1558
+    }
+  ]
+}

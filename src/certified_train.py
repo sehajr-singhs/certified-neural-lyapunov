@@ -306,7 +306,8 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
           box="offset", half_widths=None, cond_mode="4b", beta_train=None,
           puncture_frac=None, v_kind="legacy", pd_c=0.5,
           check_every=25, plateau_window=None, plateau_tol=0.005, min_steps=None,
-          require_splitting=False, milestone_steps=None, milestone_fn=None):
+          require_splitting=False, milestone_steps=None, milestone_fn=None,
+          resume_path=None, checkpoint_every=None):
     """Certified-train V on the projected slice. Trains V only; the controller is
     the fixed LinearDroop. V is warm-started from the as-trained checkpoint and
     REFINED, never reinitialized (see _warmstart_V). Returns (V, history).
@@ -406,8 +407,33 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
     best_frac, stale_checks = -1.0, 0
     cells_at_last_check = init_cells
     stop_reason, steps_run = "max_steps", steps
+    start_step, elapsed_prior = 0, 0.0
     box_full = sp.box(xstar, lo_off, hi_off)
-    for step in range(steps):
+
+    # Resume support. Off unless BOTH resume_path and checkpoint_every are set, so E7/
+    # E9/E10/2-D-E11 are unaffected and reproduce bit-for-bit. Exists because a long 4-D
+    # run on this host has been silently killed mid-training more than once (rc=143, no
+    # forrtl abort text, cause not pinned down) -- see NOTES.md E11. Rather than chase the
+    # external cause further, training becomes resumable so a caller-side retry loop can
+    # recover from an interruption at any point instead of losing the whole run.
+    if resume_path and os.path.exists(resume_path):
+        ck = torch.load(resume_path, map_location="cpu", weights_only=False)
+        V.load_state_dict(ck["V_state"])
+        opt.load_state_dict(ck["opt_state"])
+        cells = ck["cells"]
+        start_step = ck["next_step"]
+        history = ck["history"]
+        conv_trace = ck["conv_trace"]
+        best_frac = ck["best_frac"]
+        stale_checks = ck["stale_checks"]
+        cells_at_last_check = ck["cells_at_last_check"]
+        elapsed_prior = ck["elapsed_seconds"]
+        gen.set_state(ck["gen_state"])
+        if verbose:
+            print(f"[resume] loaded {resume_path}: resuming at step {start_step}/{steps}, "
+                  f"{len(cells)} cells, {elapsed_prior:.1f}s prior wall time", flush=True)
+
+    for step in range(start_step, steps):
         xL = torch.cat([c[0] for c in cells], 0)
         xU = torch.cat([c[1] for c in cells], 0)
         lb_main = _batched_lb(bm_main, xL, xU, method)
@@ -502,7 +528,26 @@ def train(system, xstar, active_buses, seed=0, warmstart=None, require_warmstart
                           f" of {steps}", flush=True)
                 break
 
-    seconds = round(time.time() - t0, 1)
+        # Checkpoint AFTER the plateau check and any break, so a checkpoint step and a
+        # plateau-stop step never race: if this step just stopped the loop, resuming from
+        # a checkpoint one step earlier would just re-evaluate the same plateau condition
+        # and stop again immediately, not lose or repeat training.
+        if resume_path and checkpoint_every and (step + 1) % checkpoint_every == 0:
+            tmp = resume_path + ".tmp"
+            torch.save(dict(
+                V_state=V.state_dict(), opt_state=opt.state_dict(), cells=cells,
+                next_step=step + 1, history=history, conv_trace=conv_trace,
+                best_frac=best_frac, stale_checks=stale_checks,
+                cells_at_last_check=cells_at_last_check,
+                elapsed_seconds=elapsed_prior + (time.time() - t0),
+                gen_state=gen.get_state(),
+            ), tmp)
+            os.replace(tmp, resume_path)
+
+    if resume_path and os.path.exists(resume_path):
+        os.remove(resume_path)          # finished normally; no interruption to resume from
+
+    seconds = round(elapsed_prior + (time.time() - t0), 1)
     return V, dict(seed=seed, slice_dim=sp.slice_dim, active_buses=sp.active_buses,
                    active_dims=sp.active_dims, inner=inner, rho_target=rho_target,
                    box=box, half_widths=half, cond_mode=cond_mode, beta_train=beta_train,
