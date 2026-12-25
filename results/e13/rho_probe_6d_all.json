@@ -1,0 +1,227 @@
+[
+ {
+  "variant": "metric",
+  "seed": 0,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.00410308875143528,
+  "n_genuine_violations_found": 5813,
+  "v_viol_min": 0.024742735111714362,
+  "rho_hat": 0.00410308875143528,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.00012418426922522485,
+  "lowest_V_violation_state": [
+   0.0249,
+   -0.36798,
+   0.57941,
+   0.01573,
+   0.4116,
+   -0.0017
+  ],
+  "lowest_V_violation_dist_frac": 0.9199377827975308,
+  "seconds": 504.1
+ },
+ {
+  "variant": "metric",
+  "seed": 1,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.0016570530133321881,
+  "n_genuine_violations_found": 4192,
+  "v_viol_min": 0.002407771847312221,
+  "rho_hat": 0.0016570530133321881,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.001881956122815609,
+  "lowest_V_violation_state": [
+   0.13986,
+   -0.04746,
+   0.13107,
+   0.03885,
+   0.49038,
+   -0.0063
+  ],
+  "lowest_V_violation_dist_frac": 0.9261111915111542,
+  "seconds": 358.2
+ },
+ {
+  "variant": "metric",
+  "seed": 2,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.0015936210984364152,
+  "n_genuine_violations_found": 5697,
+  "v_viol_min": 0.007250157647365656,
+  "rho_hat": 0.0015936210984364152,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.00034828041680157185,
+  "lowest_V_violation_state": [
+   0.39481,
+   0.00884,
+   0.57871,
+   0.0095,
+   0.27911,
+   0.01212
+  ],
+  "lowest_V_violation_dist_frac": 0.6543905536333721,
+  "seconds": 46.7
+ },
+ {
+  "variant": "metric",
+  "seed": 3,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.0023153917863965034,
+  "n_genuine_violations_found": 7336,
+  "v_viol_min": 0.004605072747240421,
+  "rho_hat": 0.0023153917863965034,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.00028054355061613023,
+  "lowest_V_violation_state": [
+   0.12001,
+   -0.01936,
+   0.25243,
+   -0.00148,
+   0.48728,
+   -0.00063
+  ],
+  "lowest_V_violation_dist_frac": 0.5216073989868164,
+  "seconds": 34.1
+ },
+ {
+  "variant": "metric",
+  "seed": 4,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.003278822172433138,
+  "n_genuine_violations_found": 4015,
+  "v_viol_min": 0.003709931109377115,
+  "rho_hat": 0.003278822172433138,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.0004735936236102134,
+  "lowest_V_violation_state": [
+   0.23008,
+   0.01201,
+   0.55846,
+   0.01145,
+   0.38734,
+   0.00168
+  ],
+  "lowest_V_violation_dist_frac": 0.4985172549883525,
+  "seconds": 30.7
+ },
+ {
+  "variant": "cui1",
+  "seed": 0,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.018720626831054688,
+  "n_genuine_violations_found": 0,
+  "v_viol_min": null,
+  "rho_hat": 0.018720626831054688,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.011945397593080997,
+  "lowest_V_violation_state": null,
+  "lowest_V_violation_dist_frac": null,
+  "seconds": 25.6
+ },
+ {
+  "variant": "cui1",
+  "seed": 1,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.008793354034423828,
+  "n_genuine_violations_found": 0,
+  "v_viol_min": null,
+  "rho_hat": 0.008793354034423828,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.009290676563978195,
+  "lowest_V_violation_state": null,
+  "lowest_V_violation_dist_frac": null,
+  "seconds": 28.8
+ },
+ {
+  "variant": "cui1",
+  "seed": 2,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.0055866241455078125,
+  "n_genuine_violations_found": 0,
+  "v_viol_min": null,
+  "rho_hat": 0.0055866241455078125,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.0038999503012746572,
+  "lowest_V_violation_state": null,
+  "lowest_V_violation_dist_frac": null,
+  "seconds": 34.7
+ },
+ {
+  "variant": "cui1",
+  "seed": 3,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.012146949768066406,
+  "n_genuine_violations_found": 0,
+  "v_viol_min": null,
+  "rho_hat": 0.012146949768066406,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.007658782415091991,
+  "lowest_V_violation_state": null,
+  "lowest_V_violation_dist_frac": null,
+  "seconds": 26.9
+ },
+ {
+  "variant": "cui1",
+  "seed": 4,
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "V_at_xstar": 0.0,
+  "c_out": 0.010394811630249023,
+  "n_genuine_violations_found": 0,
+  "v_viol_min": null,
+  "rho_hat": 0.010394811630249023,
+  "rho_over_c_out": 1.0,
+  "box_share_inside_rho_hat": 0.008611613884568214,
+  "lowest_V_violation_state": null,
+  "lowest_V_violation_dist_frac": null,
+  "seconds": 178.9
+ }
+]
