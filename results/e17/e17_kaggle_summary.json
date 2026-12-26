@@ -1,0 +1,11 @@
+{
+ "source": "Kaggle kernel sehajrsingh/e17-verify-roa6d, run 2026-12-26",
+ "summary_lines": [
+  "[main] outside=47098 (0.9998 of box), proved=50226 (0.0002), unresolved=68944 (0.0001), cells=332535, t=208.7s\n",
+  "[boundary] passed=True, total 0.6s\n",
+  "[level] unresolved cells: 68944, c=0.000000, alpha fitting box inside {V<c}=0.000000, MC V<1 frac=0.000025\n",
+  "[level-extra] unresolved containing equilibrium: 64, not containing: 68880, c_excl=0.025092, alpha_excl=0.016603\n",
+  "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn\n"
+ ],
+ "note": "BaB finished; the script then crashed in the PGD audit (autograd on a tensor without grad), so no audit ran"
+}

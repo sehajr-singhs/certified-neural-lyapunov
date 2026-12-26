@@ -16,7 +16,8 @@ import lure_q as L
 from scipy.optimize import fsolve
 
 n = L.n
-sd = torch.load(os.path.join(ROOT, "results", "rnn_lyap_seed0.pt"), map_location="cpu", weights_only=False)
+CKPT = os.environ.get("E16_CKPT", "rnn_lyap_fixed_seed0.pt")
+sd = torch.load(os.path.join(ROOT, "results", CKPT), map_location="cpu", weights_only=False)
 sq = lambda t: (t.double() ** 2).numpy()
 wr, br = sd["w_recover"].double().numpy(), sd["b_recover"].double().numpy()
 W_PLUS = sq(sd["w_plus0"]) @ wr; B_PLUS = (-sq(sd["b_plus0"])) @ br
@@ -125,7 +126,7 @@ if __name__ == "__main__":
         log.append(dict(it=it, accepted=bool(acc), logdet=cur[1], grow=grow, seconds=round(time.time() - t0, 1)))
         print(json.dumps(log[-1]), flush=True)
         if grow < 1.02: break
-    P = cur[0]["P"]; tag = f"nnctrl_b{BETA:g}"
+    P = cur[0]["P"]; tag = f"nnctrl_{CKPT.replace('.pt', '')}_b{BETA:g}"
     OUT = os.path.join(ROOT, "results", "e16")
     np.save(os.path.join(OUT, f"{tag}_P.npy"), P)
 
@@ -158,7 +159,7 @@ if __name__ == "__main__":
         e = err(Xs); ok = (np.abs(e) < 1e-3).all(1)
         sim = float(idx[np.argmax(~ok)] * DT - 0.01) if (~ok).any() else 1.5
         rows.append(dict(fault_gen=kf + 1, cert_cct_s=cert, sim_cct_s_10ms_grid=sim)); print(json.dumps(rows[-1]), flush=True)
-    out = dict(controller="learned stacked-ReLU policy, results/rnn_lyap_seed0.pt", beta=BETA, equilibrium_residual=EQRES,
+    out = dict(controller="learned stacked-ReLU policy, results/" + CKPT, beta=BETA, equilibrium_residual=EQRES,
                log=log, verified=cur[2], W=W.tolist(), sample_check_max=worst, sample_check_pass=bool(worst <= 0),
                cct=rows, **L.extents(P))
     json.dump(out, open(os.path.join(OUT, f"{tag}.json"), "w"), indent=1, default=float)
