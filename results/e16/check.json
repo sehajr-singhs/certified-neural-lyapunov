@@ -1,0 +1,11 @@
+{
+ "sample_check_max": -1.3759045486904213,
+ "sample_check_pass": true,
+ "directions": 500,
+ "coverage_e16_median": 0.03686268003472838,
+ "coverage_e16_min": 0.02597141046789916,
+ "coverage_e16_max": 0.13346818000060817,
+ "coverage_e13_median": 0.0010780675024003202,
+ "gain_median": 37.1182372731419,
+ "note": "coverage = certified scale / simulated scale along the same direction; must be <= 1 for a sound certificate (the simulated scale is itself an estimate)"
+}
