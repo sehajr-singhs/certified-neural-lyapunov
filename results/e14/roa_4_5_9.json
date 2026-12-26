@@ -1,0 +1,15 @@
+{
+ "buses": [
+  4,
+  5,
+  9
+ ],
+ "dim": 6,
+ "quad_min_extent": 0.14844753174500253,
+ "quad_geo_extent": 0.10269657176530647,
+ "alpha_box_inside_sublevel": 0.1,
+ "pgd_min_F_inside": 8.765033708060907e-08,
+ "pgd_violation_found": false,
+ "steps": 6000,
+ "seconds": 1529
+}

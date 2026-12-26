@@ -80,6 +80,23 @@ verify the larger sublevel set. The quadratic set is the floor every neural resu
 (`quad_opt.py`, 4,000 diagonal draws per slice) gave no larger set than Q = I on any slice, so the limit is the
 remainder bound, not the choice of Q; growth has to come from the learned correction (`results/e13/quad_opt.json`).
 
+## First neural growth past the quadratic floor (E14, 6-D, an estimate, not yet a certificate)
+
+`experiments/e14/roa_train.py` trains V = e^T L L^T e + |phi(e) - phi(0)|^2, initialised exactly at the certified
+quadratic, in the ROA form (decrease only where V < 1, V >= 1 kept on the box boundary, a growing target box).
+The first version could not grow at all, because the learned term only added to V; making the quadratic part
+learnable fixed that. On the 6-D slice (buses 4, 5, 9), 6,000 steps (`results/e14/roa_4_5_9.json`):
+
+| V | largest box inside the region (fraction of half-width) | how it is known |
+|---|---|---|
+| certified quadratic | 0.043 | proved (closed form) |
+| ROA-trained neural V | 0.10 | sampling (20,000 points per box) + 16,384 PGD starts finding no Prop-2 violation inside {V < 1} |
+
+That is 2.3 times wider per axis, about 160 times the volume in 6-D, with no violation found, but it is a search
+result. The next step is the sound check of "V(x) >= 1 OR F(x) >= 0" over the box with the verifier (alpha,beta-CROWN
+on a Kaggle GPU), then the same at 10-D, where the run is in progress (`results/e14/roa_10d_run.log`; the 10-D
+quadratic floor is a box of 0.020 of the half-width).
+
 ## The plan
 
 **1. Train in the ROA form (the main change).** Replace box-wide decrease with the sublevel-set objective:
