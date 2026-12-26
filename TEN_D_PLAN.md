@@ -94,8 +94,27 @@ learnable fixed that. On the 6-D slice (buses 4, 5, 9), 6,000 steps (`results/e1
 
 That is 2.3 times wider per axis, about 160 times the volume in 6-D, with no violation found, but it is a search
 result. The next step is the sound check of "V(x) >= 1 OR F(x) >= 0" over the box with the verifier (alpha,beta-CROWN
-on a Kaggle GPU), then the same at 10-D, where the run is in progress (`results/e14/roa_10d_run.log`; the 10-D
+on a Kaggle GPU), then the same at 10-D, where the run is in progress (`results/e14/roa_3_4_5_8_9_result.json`; the 10-D
 quadratic floor is a box of 0.020 of the half-width).
+
+## The full system, all ten generators moving (E13d/e, Dec 25)
+
+What "10-D" meant so far: one Lyapunov function (not per-machine certificates) on a slice where 5 generators move
+and the other 5 are pinned at x*. The grid has 10 generators and 20 states. `experiments/e13/quad_cert_full.py`
+certifies the FULL system in the 19 coordinates that remain after removing only the uniform angle shift (9 relative
+angles, all 10 frequencies; the common-frequency mode stays, because the droop damps it). A tighter remainder bound
+(each generator's remainder is a quadratic form, maximized exactly over the level set by an eigenvalue) gains 7.9x in
+level over the crude bound; the level is then capped where generator 1's droop would saturate (its headroom is only
+0.0144 Hz), so saturation, not the proof, is what binds. Result (`results/e13/quad_cert_full.json`, "final"):
+rho = 2.02e-6, relative angles up to about 0.0028 to 0.0037 rad, frequencies up to 0.0013 to 0.0144 Hz.
+`quad_check_full.py`: 400,000 full 20-D states (with random uniform angle shifts, saturating droop), no violation,
+minimum margin +3.4e-6. This is a real certificate of the whole ten-machine grid, but a small one: it is the floor.
+
+## 10-D neural run: failed (E14)
+
+The ROA-trained network on the 10-D slice (buses 3, 4, 5, 8, 9) ended with a genuine Prop-2 violation inside its
+claimed region (PGD min F = -0.085, `results/e14/roa_3_4_5_8_9_result.json`). So at 10-D the only certified result is the
+quadratic one. The 6-D neural growth (0.10 vs 0.043) is still a search estimate until the verifier checks it.
 
 ## The plan
 
