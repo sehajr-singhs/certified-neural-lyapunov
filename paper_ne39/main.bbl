@@ -1,0 +1,74 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chiang(1989)]{chiang1989energy}
+Hsiao-Dong Chiang.
+\newblock Study of the existence of energy functions for power systems with
+  losses.
+\newblock \emph{IEEE Transactions on Circuits and Systems}, 36\penalty0
+  (11):\penalty0 1423--1429, 1989.
+
+\bibitem[Cui and Zhang(2022)]{cui2022lyapunov}
+Wenqi Cui and Baosen Zhang.
+\newblock Lyapunov-regularized reinforcement learning for power system
+  transient stability.
+\newblock \emph{IEEE Control Systems Letters}, 6:\penalty0 974--979, 2022.
+\newblock arXiv:2103.03869.
+
+\bibitem[Liu et~al.(2024)Liu, Meng, Fitzsimmons, and Zhou]{liu2024lyznet}
+Jun Liu, Yiming Meng, Maxwell Fitzsimmons, and Ruikun Zhou.
+\newblock Compositionally verifiable vector neural {L}yapunov functions for
+  stability analysis of interconnected nonlinear systems.
+\newblock In \emph{American Control Conference (ACC)}, 2024.
+\newblock arXiv:2403.10007.
+
+\bibitem[Shi et~al.(2024)Shi, Li, Hsieh, and Zhang]{shi2024certified}
+Zhouxing Shi, Haoyu Li, Cho-Jui Hsieh, and Huan Zhang.
+\newblock Certified training with branch-and-bound: A case study on
+  lyapunov-stable neural control.
+\newblock \emph{arXiv preprint arXiv:2411.18235}, 2024.
+
+\bibitem[Vu and Turitsyn(2016)]{vu2016lff}
+Thanh~Long Vu and Konstantin Turitsyn.
+\newblock Lyapunov functions family approach to transient stability assessment.
+\newblock \emph{IEEE Transactions on Power Systems}, 31\penalty0 (2), 2016.
+
+\bibitem[Wang et~al.(2021)Wang, Zhang, Xu, Lin, Jana, Hsieh, and
+  Kolter]{wang2021betacrown}
+Shiqi Wang, Huan Zhang, Kaidi Xu, Xue Lin, Suman Jana, Cho-Jui Hsieh, and
+  J.~Zico Kolter.
+\newblock Beta-{CROWN}: Efficient bound propagation with per-neuron split
+  constraints for neural network robustness verification.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2021.
+\newblock arXiv:2103.06624.
+
+\bibitem[Yang et~al.(2024)Yang, Dai, Shi, Hsieh, Tedrake, and
+  Zhang]{yang2024lyapunov}
+Lujie Yang, Hongkai Dai, Zhouxing Shi, Cho-Jui Hsieh, Russ Tedrake, and Huan
+  Zhang.
+\newblock Lyapunov-stable neural control for state and output feedback: A novel
+  formulation for efficient synthesis and verification.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+\newblock arXiv:2404.07956.
+
+\bibitem[Zhai and Nguyen(2019)]{zhai2019gp}
+Chao Zhai and Hung~D. Nguyen.
+\newblock Region of attraction for power systems using {G}aussian process and
+  converse {L}yapunov function, part {I}: Theoretical framework and off-line
+  study.
+\newblock \emph{arXiv preprint arXiv:1906.03590}, 2019.
+
+\bibitem[Zhang et~al.(2018)Zhang, Weng, Chen, Hsieh, and
+  Daniel]{zhang2018crown}
+Huan Zhang, Tsui-Wei Weng, Pin-Yu Chen, Cho-Jui Hsieh, and Luca Daniel.
+\newblock Efficient neural network robustness certification with general
+  activation functions.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
+
+\end{thebibliography}

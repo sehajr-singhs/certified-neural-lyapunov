@@ -8,7 +8,8 @@
 \newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 
-\title{A proved region of attraction for the full lossy New England 39-bus system with saturating frequency control}
+\title{A proved region of attraction for the full lossy New England 39-bus system with saturating frequency control,
+with real bus faults, line-trip contingencies and uncertain inertia}
 \author{Sehaj Singh}
 \date{Working paper, December 2026}
 
@@ -16,179 +17,215 @@
 \maketitle
 
 \begin{abstract}
-Formal stability guarantees for power grids stop at small systems. Energy functions do not exist once line losses are
-kept, and learned (neural) Lyapunov functions checked by neural network verifiers have so far been certified only on
-low-dimensional slices, with the other generators pinned at equilibrium. We give a single, monolithic certificate for
-all ten machines of the lossy Kron-reduced New England 39-bus system (19 states) with saturating droop frequency control,
-and we prove it in interval arithmetic. Every line coupling and every droop limiter is treated as a sector-bounded
-nonlinearity on an adaptively chosen box, which makes the decrease condition a linear matrix inequality and lets the
-certificate extend far past the point where the controllers saturate (generator 1 to \Nsatx{} times its saturation
-frequency). Against a simulated estimate of the true region of attraction, the proved set reaches a median
-\NcovB\% of the way to the boundary along random directions, \NgainB{} times more than a sound Taylor-based quadratic
-certificate. For bolted faults at each generator, it proves stability for every clearing time up to \NcctMinB{} ms, against
-simulated critical clearing times of \NsimMin{} to \NsimMax{} ms, covering the 50 to 100 ms in which breakers normally
-clear. The result shows that monolithic proofs of grid-level transient stability are within reach at realistic scale,
-and it measures exactly how much of the true region they still leave unproved.
+Formal transient-stability guarantees for multi-machine grids stop at small or lossless systems. Energy functions do not
+exist once line losses are kept, and learned (neural) Lyapunov functions checked by neural-network verifiers have been
+certified only on low-dimensional slices with the other machines pinned. We prove a single, monolithic certificate for all
+ten machines of the lossy Kron-reduced New England 39-bus system (19 states, every machine free), with the saturating
+droop controllers inside the proof, and we check every condition in interval arithmetic. Each of the 90 line couplings and
+10 limiters is a sector-bounded nonlinearity on an adaptively chosen box, so the decrease condition is a linear matrix
+inequality; the certificate reaches far into saturation (generator 1 to \Nsatx{} times its saturation frequency). Along
+random directions it covers a median \NcovB\% of the distance to a simulated estimate of the true stability boundary,
+\NgainB{} times a sound Taylor-based certificate. On a network rebuilt from public data that matches the original
+reduction to $10^{-13}$, it proves recovery from a bolted fault at every one of the 39 buses cleared within \NbusMinB{} ms
+(\NbusCyclesB{} cycles), against simulated critical clearing times of \NbusSimMin{} to \NbusSimMax{} ms. One certificate
+also holds for every inertia between 70\% and 130\% of nominal, even when inertia changes in time. We report the limits as
+plainly: the proved set is still a fraction of the true region, and a learned controller and a neural Lyapunov function
+both failed to certify, for reasons we identify.
 \end{abstract}
 
 \section{Introduction}
-As inverter-based resources replace synchronous machines, grid operators face faster and larger frequency swings, and
-the classical tools that certify transient stability have not kept up. A Lyapunov function gives a proof: if it decreases
-along every trajectory in a set that it also keeps invariant, every state in that set returns to the operating point.
-For lossless networks the system energy is such a function, and direct methods built on it have been studied for decades.
-With resistive losses kept, the transfer-conductance terms $G_{ij}\cos(\delta_i-\delta_j)$ are not the gradient of any
-scalar and no analytic energy function exists \citep{chiang1989energy}.
+As inverter-based resources displace synchronous machines, grids see faster and larger frequency swings, and the
+classical tools that certify transient stability have not kept up. A Lyapunov function gives a proof: if it decreases
+along every trajectory in a set it keeps invariant, every state in that set returns to the operating point. For lossless
+networks the system energy is such a function and direct methods built on it are mature. With resistive losses, the
+transfer-conductance terms $G_{ij}\cos(\delta_i-\delta_j)$ are not the gradient of any scalar and no analytic energy
+function exists \citep{chiang1989energy}.
 
-Two newer lines of work try to fill the gap. Learned Lyapunov functions, trained against a verifier and certified by
-neural-network bound propagation \citep{zhang2018crown,wang2021betacrown}, give formal results on systems with a handful
-of states \citep{yang2024lyapunov,shi2024certified}; on the lossy 39-bus system, our own verifier-guided training
-certified two- and four-dimensional slices and failed at six and ten dimensions with genuine counterexamples. Sampling
-and Gaussian-process methods reach the full 39-bus system but give probabilistic statements \citep{zhai2019gp}.
-Compositional (vector or small-gain) certificates scale by combining per-machine pieces \citep{liu2024lyznet}, but the
-coupling bounds that glue the pieces together throw away exactly the inter-machine interaction that drives inter-area
-swings, so a stable coupled system can fail the combined test.
+Learned Lyapunov functions, trained against a verifier and certified by bound propagation \citep{zhang2018crown,wang2021betacrown},
+give formal results on systems with a handful of states \citep{yang2024lyapunov,shi2024certified}. On the lossy 39-bus
+system our own verifier-guided training certified two- and four-dimensional slices and failed at six and ten dimensions
+with genuine counterexamples. Sampling and Gaussian-process methods reach the full 39-bus system but give probabilistic
+statements \citep{zhai2019gp}. Compositional (vector or small-gain) certificates scale by combining per-machine pieces
+\citep{liu2024lyznet}, but the coupling bounds that glue the pieces together discard exactly the interaction that drives
+inter-area swings, so a stable coupled system can fail the combined test. Lyapunov-function families computed by
+semidefinite programming, adapted to a given contingency, were introduced by Vu and Turitsyn \citep{vu2016lff}.
 
-We take the monolithic route and prove one certificate for the whole coupled system. Three choices make it work. First,
-every nonlinearity, all 90 directed line couplings and all ten saturating droop controllers, is bounded in a sector on a
-box, with the bounds computed rigorously. Second, after a loop transformation and a congruence, the decrease condition and
-the containment of the set in the boxes are linear in the unknowns, so the largest certified ellipsoid is a convex
-program. Third, the boxes themselves are adapted: inactive boxes are tightened, which narrows their sectors for free, and
-active boxes are widened, accepting each step only if the proved set grows. The solver output is then discarded as
-evidence and every condition is re-proved in interval arithmetic.
-
-Lyapunov function families computed by semidefinite programming for transient stability were introduced by Vu and
-Turitsyn \citep{vu2016lff}, including adaptation to a given contingency. Relative to that line, this work keeps the
-transfer conductances exactly, puts the saturating controllers inside the certificate, proves the result independently of
-the solver, and measures the proved set against a simulated estimate of the true region and against simulated critical
-clearing times.
+We take the monolithic route. Three choices make it work: every nonlinearity, couplings and limiters alike, is bounded
+rigorously in a sector on a box; a loop transformation and a congruence make both the decrease condition and the set's
+containment in the boxes linear, so the largest certified ellipsoid is a convex program; and the boxes are adapted,
+tightening those the set does not touch and widening those it does, accepting a step only if the proved set grows. The
+solver's output is then discarded as evidence and every condition is re-proved in interval arithmetic. Relative to prior
+LMI approaches, the transfer conductances are kept exactly, the saturating controllers are inside the proof, the result is
+independent of the solver, and the proved set is measured against a simulated true region and against fault clearing times
+on all 39 buses, on line-trip contingencies and under uncertain inertia.
 
 \section{Results}
 \subsection{System and what is proved}
-The model is the lossy Kron-reduced New England 39-bus system with ten machines used in learned frequency control
+The model is the lossy Kron-reduced New England 39-bus system with ten machines used for learned frequency control
 \citep{cui2022lyapunov}:
 \begin{equation}
 \dot\delta_i = 2\pi\omega_i,\qquad
 M_i\dot\omega_i = P_{m,i} - u_i(\omega_i) - \sum_{j} F_{ij}\sin(\delta_i-\delta_j) - \sum_j G_{ij}\big(\cos(\delta_i-\delta_j)-[i=j]\big),
 \end{equation}
-with droop $u_i=\mathrm{sat}(c_i\omega_i,\,\bar u_i)$. The droop of generator 1 saturates at only 0.0144 Hz and that of
-generator 10 at 0.034 Hz; the others at 0.40 to 0.64 Hz. The equilibrium is refined by Newton's method to a residual of
-\Neqres. In coordinates $e=(r_2,\dots,r_{10},w_1,\dots,w_{10})\in\R^{19}$ (angles relative to generator 1, frequency
-deviations) we prove:
+with droop $u_i=\mathrm{sat}(c_i\omega_i,\,\bar u_i)$. Generator 1's droop saturates at 0.0144 Hz and generator 10's at
+0.034 Hz; the others at 0.40 to 0.64 Hz. The equilibrium is Newton-refined to a residual of \Neqres. In coordinates
+$e=(r_2,\dots,r_{10},w_1,\dots,w_{10})\in\R^{19}$ (angles relative to generator 1, frequency deviations):
 
 \begin{theorem}
-For the matrices $P_\beta$ in the repository, with $\beta=1$ and with $\beta=0.1$, every state with
-$e^\top P_\beta e\le 1$ stays in this set and $e^\top P_\beta e$ decays at least as $e^{-\beta t}$, so every such state
-converges to the equilibrium. The proof holds for the full nonlinear, saturating model above.
+For each stored matrix $P_\beta$ ($\beta=1$ and $\beta=0.1$), every state with $e^\top P_\beta e\le 1$ stays in this set
+and $e^\top P_\beta e$ decays at least as $e^{-\beta t}$, so it converges to the equilibrium. The proof covers the full
+nonlinear, lossy, saturating model. For the stored $P_{\pm30}$ the same holds with every inertia $M_i(t)=\kappa(t)M_i$,
+$\kappa(t)\in[0.7,1.3]$, including time-varying $\kappa$.
 \end{theorem}
-$\beta=1$ is the decrease rate required by the stability condition of \citet{cui2022lyapunov}; $\beta=0.1$ gives a larger
-set and is enough for a region-of-attraction statement.
+$\beta=1$ is the decrease rate required by the stability condition of \citet{cui2022lyapunov}; $\beta=0.1$ is enough for a
+region-of-attraction statement and gives a larger set.
 
 \subsection{Saturation inside the certificate}
-A Taylor-remainder quadratic certificate for the same ten-machine system (our previous best, sound and checked on 400,000
-states) has to stay where every droop is linear, so generator 1 caps it at 0.0144 Hz and its sublevel value is
-$\rho=\NrhoE$; relative angles reach only about 0.003 rad. With the droops as sector nonlinearities the certificate is free
-to enter saturation. With $\beta=1$ the proved set reaches \NangMinA{} to \NangMaxA{} rad in relative angle and \NfrMinA{}
-to \NfrMaxA{} Hz in frequency, generator 1 reaching \NfrOneA{} Hz, \Nsatx{} times its saturation point (Fig.~\ref{fig:extent}).
-With $\beta=0.1$ the angles reach \NangMinB{} to \NangMaxB{} rad and the frequencies \NfrMinB{} to \NfrMaxB{} Hz.
+A Taylor-remainder quadratic certificate for the same system (sound, checked on 400,000 states) must stay where every droop
+is linear: generator 1 caps it at 0.0144 Hz, its level is $\rho=\NrhoE$ and its relative angles reach about 0.003 rad.
+With the limiters as sector nonlinearities the certificate enters saturation. At $\beta=1$ the proved set reaches
+\NangMinA{} to \NangMaxA{} rad in relative angle and \NfrMinA{} to \NfrMaxA{} Hz in frequency, generator 1 reaching
+\NfrOneA{} Hz, \Nsatx{} times its saturation point; at $\beta=0.1$, \NangMinB{} to \NangMaxB{} rad and \NfrMinB{} to
+\NfrMaxB{} Hz (Fig.~\ref{fig:extent}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_extent.pdf}
-\caption{Largest deviation of each coordinate inside the proved set (half-width of the ellipsoid's shadow on that axis).
-Dashed: frequency at which generator 1's droop saturates.}\label{fig:extent}
+\caption{Largest deviation of each coordinate inside the proved sets (half-width of each ellipsoid's shadow on that axis).
+Dashed blue: the certificate valid for inertia $\pm$30\%. Dashed gray: the frequency at which generator 1's droop
+saturates.}\label{fig:extent}
 \end{figure}
 
 \subsection{How much of the true region is proved}
-We estimate the true region of attraction by simulation: along 500 random directions, bisection finds the largest scale
-from which the full nonlinear model returns to the equilibrium. The ratio of the proved scale to this simulated scale is
-the per-direction coverage; it can only be below one for a sound certificate. The median coverage is \NcovE\% for the
-Taylor quadratic, \NcovU\% for the sector certificate with uniform boxes, \NcovA\% with adaptive boxes at $\beta=1$
-(\NgainA{} times the Taylor quadratic) and \NcovB\% at $\beta=0.1$ (\NgainB{} times). As an independent check with the
-real saturating dynamics rather than the sector model, $dV/dt+\beta V$ was evaluated at 400,000 states in each proved set,
-half on its boundary, with a random common angle shift: its maximum is \NchkA{} ($\beta=1$) and \NchkB{} ($\beta=0.1$),
-negative everywhere as the proof requires.
+We estimate the true region of attraction by simulation: along 500 random directions, bisection finds the largest scale from
+which the full nonlinear model returns. The ratio of the proved scale to the simulated one (coverage) must be below one for a
+sound certificate. Median coverage is \NcovE\% for the Taylor quadratic, \NcovU\% for the sector certificate with uniform
+boxes, \NcovA\% with adaptive boxes at $\beta=1$ (\NgainA{} times the Taylor quadratic) and \NcovB\% at $\beta=0.1$
+(\NgainB{} times). As a check with the real saturating dynamics rather than the sector model, $dV/dt+\beta V$ at 400,000
+states in each set (half on its boundary, random common angle shift) has maximum \NchkA{} ($\beta=1$) and \NchkB{}
+($\beta=0.1$): negative everywhere. Volume shares are far smaller (roughly coverage to the 19th power); we do not claim to
+prove most of the true region.
 
-Coverage per direction is the honest headline in 19 dimensions. Volume shares are much smaller, roughly the coverage to
-the 19th power, and we do not claim to prove most of the true region.
+\subsection{Faults at every bus of a rebuilt network}
+To test the certificate on real faults we rebuilt the Kron reduction from public data: the MATPOWER \texttt{case39} network
+and classical machine data, with constant-impedance loads at the power-flow solution and internal buses behind $x'_d$. The
+rebuilt $F$, $G$ and $P_m$ match the original reduction entry by entry to $1.4\times10^{-13}$ relative error, so the
+certificate applies unchanged. A bolted three-phase fault at a bus grounds that bus in the network before reduction, giving
+its own fault-on $(F,G,P_m)$; cleared without a topology change, the post-fault system is the certified one. Simulated
+critical clearing time is found by bisection (1 ms resolution, 20 s horizon); the certified clearing time is the first time
+the fault-on trajectory leaves the proved set, since clearing before it puts the post-fault state inside a proved invariant
+set.
 
-\subsection{Fault clearing times}
-To ask whether the proved region matters for real faults, we apply a bolted three-phase fault at each generator's internal
-bus (its EMF is zero while the fault is on, which in the Kron-reduced model removes every coupling term of that machine),
-clear it at time $t_c$, and return to the pre-fault network. The simulated critical clearing time is found by bisection.
-The certified clearing time is the first time the fault-on trajectory leaves the proved set: clearing before it puts the
-post-fault state inside a proved invariant set, so recovery is proved, not simulated. Table~\ref{tab:cct} and
-Fig.~\ref{fig:cct} give the results. The Taylor quadratic proves at most \NcctEmax{} ms. The adaptive $\beta=0.1$
-certificate proves every fault for clearing up to \NcctMinB{} ms, and up to \NcctMaxMidB{} ms for some; the median ratio
-of certified to simulated clearing time is \NratioB\% (\NratioA\% at $\beta=1$). For a fault at generator 1, the fault-on
-trajectory never leaves the proved set within the 1.5 s simulated.
-
-\begin{table}[t]\centering\small
-\caption{Critical clearing time (s) for a bolted fault at each generator's internal bus. ``Proved'' values are certified on
-a 1 ms grid of clearing times.}\label{tab:cct}
-\input{cct_table}
-\end{table}
+Fig.~\ref{fig:cct} and Table~\ref{tab:bus} give all 39 faults. The Taylor quadratic proves at most \NbusTaylorMax{} ms. The
+$\beta=0.1$ certificate proves every bus fault for clearing up to \NbusMinB{} ms (\NbusCyclesB{} cycles at 60 Hz), and up to
+\NbusMaxB{} ms for some buses; at $\beta=1$ the minimum is \NbusMinA{} ms. Typical primary protection clears in 50 to 100 ms.
+For the \NnbusUnc{} buses whose simulated clearing time is below the 1 s fault horizon, the median ratio of proved to
+simulated clearing time is \NbusRatioB\% ($\beta=0.1$) and \NbusRatioA\% ($\beta=1$); the other \NnbusCapped{} buses are
+stable for any fault shorter than 1 s.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_cct.pdf}
-\caption{Simulated and proved critical clearing times per faulted generator.}\label{fig:cct}
+\caption{Simulated and proved critical clearing times for a bolted fault at each bus. The shaded band is the 50 to 100 ms
+range in which primary protection normally clears.}\label{fig:cct}
 \end{figure}
 
-\subsection{Comparison with other approaches}
-Table~\ref{tab:cmp} places the result. The neural route was the one we pursued first; it certifies slices of two and four
-dimensions on this system and fails at six and ten dimensions with genuine counterexamples, while the structured sector
-certificate proves the full 19-dimensional system directly.
-
+\ifnum\NhaveLines=1
+\subsection{Line-trip (N-1) contingencies}
+When a fault is cleared by tripping a line, the post-fault network and its equilibrium change, so a certificate must be
+built for the post-fault system. Of the 46 branches, 35 can be tripped without islanding generators; for the ten most severe
+line-end faults (simulated clearing times 0.295 to 0.495 s) we built and interval-proved a certificate for each post-fault
+network with the same method, then read the certified clearing time off the fault-on trajectory (Table~\ref{tab:lines}).
+At $\beta=0.1$, \NnLinesB{} of 10 post-fault systems were proved, with certified clearing times \NlineMinB{} to \NlineMaxB{} ms
+(median \NlineRatioB\% of the simulated value).
 \begin{table}[t]\centering\small
-\caption{Approaches to certified stability regions, as they apply to this problem.}\label{tab:cmp}
-\begin{tabular}{>{\raggedright}p{4.3cm}>{\raggedright}p{2.3cm}>{\raggedright}p{1.2cm}>{\raggedright}p{1.5cm}>{\raggedright\arraybackslash}p{2.9cm}}\toprule
-approach & dimension & losses & saturation & guarantee\\\midrule
-Energy function / direct methods & full & no & no & formal, lossless only\\
-Neural Lyapunov + CROWN, verifier-guided (ours, prior) & 2-D, 4-D slices; fails 6, 10 & yes & yes & formal on slices\\
-CT-BaB certified training \citep{shi2024certified} & small benchmarks (pendulum, 2-D quadrotor) & n/a & n/a & formal\\
-Compositional Zubov / vector Lyapunov \citep{liu2024lyznet} & high & n/a & n/a & formal, combined pieces\\
-Gaussian process, converse Lyapunov \citep{zhai2019gp} & full 39-bus & yes & no & probabilistic\\
-Lyapunov function family by SDP \citep{vu2016lff} & full & see text & no & formal\\
-Taylor quadratic (ours) & full, 19 & yes & no (capped) & formal\\
-Sector certificate, adaptive boxes (this work) & full, 19 & yes & yes & formal, interval-proved\\\bottomrule
-\end{tabular}
+\caption{Ten most severe line-end faults cleared by tripping the line. Simulated and proved clearing time (s); n/p: no
+certificate was proved for that post-fault system.}\label{tab:lines}
+\input{lines_table}
 \end{table}
+\fi
+
+\subsection{Uncertain and time-varying inertia}
+Inertia does not change the equilibrium or the sector bounds; it scales the frequency rows of the dynamics. With
+$\theta=1/\kappa$ the LMI is affine in $\theta$ for a fixed Lyapunov matrix and multipliers, so imposing it at the two ends of
+the range with the same unknowns proves it for every $\kappa$ in between, and because $V$ does not depend on $\kappa$ the
+proof holds pointwise in time. For $\kappa\in[0.7,1.3]$ the proved set reaches \NrobAngMinW{} to \NrobAngMaxW{} rad and
+\NrobFrMinW{} to \NrobFrMaxW{} Hz; for $\kappa\in[0.85,1.15]$, \NrobAngMinN{} to \NrobAngMaxN{} rad and \NrobFrMinN{} to
+\NrobFrMaxN{} Hz. The real-dynamics check at random $\kappa$ in each range gives maxima \NrobChkW{} and \NrobChkN{}.
+\ifnum\NhaveKappa=1
+Table~\ref{tab:kappa} gives the smallest proved clearing time over the 39 bus faults at several inertia levels; the
+$\pm$30\% certificate proves every bus fault cleared within \NkapMinW{} ms at every tested inertia.
+\begin{table}[t]\centering\small
+\caption{Smallest proved clearing time over the 39 bus faults, by inertia scale, for the inertia-robust
+certificates.}\label{tab:kappa}
+\input{kappa_table}
+\end{table}
+\fi
+
+\subsection{What did not work}
+\paragraph{Energy-like terms.} Adding Lur'e--Postnikov terms $\sum_o\eta_o\int_0^{y_o}\phi_o$, which carry the sine geometry
+of the classical energy function, keeps the problem convex and passes the interval proof, but changed little: coverage
+\NcovLPB\% (versus \NcovB\%) and a minimum bus-fault clearing time of \NbusMinLP{} ms (versus \NbusMinB{} ms). The optimizer
+drives most of the integral weights to zero, which suggests the binding constraint is the sector boxes, not the shape of $V$.
+\paragraph{Neural Lyapunov function at 6-D.} A neural correction $V=|eL|^2+|\phi(e)-\phi(0)|^2$ trained in
+region-of-attraction form on a six-dimensional slice appeared, by sampling and gradient attack, to fit a box of 10\% of the
+half-width inside its level set. A sound branch-and-bound check with CROWN bounds (\NeSeventeenCells{} cells) proves its
+decrease condition only up to level \NeSeventeenLevel{} of the claimed level 1 (a box of \NeSeventeenAlpha\% of the
+half-width). The sampled estimate did not survive verification.
+\paragraph{A learned controller.} We tried to certify the decentralized monotone neural controller of the
+Lyapunov-regularized RL method \citep{cui2022lyapunov} in place of droop. In doing so we found that our earlier port of its
+parameterization was wrong (a band matrix kept the whole lower triangle where the original keeps only the diagonal and first
+superdiagonal), which broke monotonicity; after the fix, the retrained policy is monotone but has zero gain on one side of
+nominal frequency for \NnnZero{} of 10 generators. A zero response is then inside each sector,
+and the worst-case linearization has a real part of \NnnEig{}, so no sector-based certificate with $\beta>0$ can exist for it.
+Certifying such a policy needs a certificate that distinguishes the sign of the frequency error.
 
 \section{Discussion}
-The proved set is still conservative: a median \NcovB\% of the distance to the simulated boundary per direction. The limit
-is the quadratic shape. A quadratic set cannot follow the curved boundary of the true region, and its sector boxes must
-widen to grow, which loosens every sector at once. Two extensions keep the same convex structure: energy-like
-Lur'e-Postnikov terms $\sum_o \eta_o\int_0^{y_o}\phi_o$, which carry the sine geometry of the classical energy function
-(implemented; the first solve missed the interval check by a small margin and is being re-solved), and a neural
-correction to $V$ verified by bound propagation, started from the proved quadratic. Parameter uncertainty (inertia and
-injections in intervals) enters the same inequalities affinely and can be handled at the vertices.
+A single proof now covers all ten machines of the lossy 39-bus system, with the controllers' saturation inside it, and it
+proves recovery from a bolted fault at any bus cleared within normal protection times. It is still conservative, a median
+\NcovB\% of the distance to the simulated boundary, and the experiments above point to the sector boxes as the binding
+constraint: widening one loosens its sector for every state. Piecewise sector bounds (several boxes per nonlinearity joined
+by an S-procedure), sign-aware certificates for one-sided controllers, and post-fault certificates tailored to each
+contingency are the natural next steps; all stay convex.
 
-Limits of the present result: a classical second-order machine model; a stylized fault in which the faulted machine's EMF
-is zero; certified clearing times read from a numerically integrated fault-on trajectory (standard in direct methods; the
-proof covers the post-fault state); and sector constants that are computed in floating point but widened by a rigorous
-Lipschitz margin far larger than rounding error.
+Limits: a classical second-order machine model with constant EMFs and constant-impedance loads; bolted faults; certified
+clearing times read from a numerically integrated fault-on trajectory (standard in direct methods; the proof covers the
+post-fault state); and sector constants computed in floating point but widened by a Lipschitz margin far larger than rounding
+error. No EMT or higher-order validation has been run.
 
 \section{Methods}
 \paragraph{Sector bounds.} For each ordered pair $(i,j)$ with a nonzero coupling,
 $\phi_{ij}(D)=F_{ij}[\sin(d^*_{ij}+D)-\sin d^*_{ij}]+G_{ij}[\cos(d^*_{ij}+D)-\cos d^*_{ij}]$ satisfies
 $a_{ij}D^2\le\phi_{ij}(D)D\le b_{ij}D^2$ on $|D|\le\Delta_{ij}$, with $a,b$ the minimum and maximum of $\phi/D$ on a
-40,001-point grid widened by $(|F_{ij}|+|G_{ij}|)h/2$ ($h$ the grid step), since $|\tfrac{d}{dD}(\phi/D)|\le(|F|+|G|)/2$.
-For the droop, $u_i(w)/w$ is monotone in $|w|$, so its minimum on $|w|\le W_i$ is attained at the endpoints.
+40,001-point grid widened by $(|F_{ij}|+|G_{ij}|)h/2$, since $|\tfrac{d}{dD}(\phi/D)|\le(|F|+|G|)/2$. For a droop (or any
+piecewise-linear controller), $u(w)/w$ is monotone on each linear piece, so its extremes on $|w|\le W$ are attained at
+breakpoints, saturation crossings or the interval ends.
 \paragraph{Convex program.} Writing each nonlinearity as $a_oy_o+\psi_o$ with $\psi_o\in[0,k_o]y_o$ and $A=A_0+B\,\mathrm{diag}(a)C$,
 the S-procedure gives $\dot V+\beta V\le0$ on the boxes if
 $\begin{bmatrix}A^\top P+PA+\beta P & PB+C^\top K\Lambda\\ \cdot & -2\Lambda\end{bmatrix}\preceq0$; the congruence
-$\mathrm{diag}(Q,T)$, $Q=P^{-1}$, $T=\Lambda^{-1}$, makes it linear in $(Q,T)$. Containment of $\{e^\top Q^{-1}e\le1\}$ in
-$|c^\top e|\le m$ is $c^\top Qc\le m^2$. We maximize $\log\det Q$ with Clarabel through CVXPY, in coordinates with
-frequencies scaled by $2\pi$ and each channel normalized to unit sector width; one solve takes 10 to 160 s on a laptop.
-\paragraph{Box adaptation.} Starting from uniform boxes, each iteration tightens every box the ellipsoid does not touch to
-1.02 times its extent and widens every touched box by a growth factor (1.3, halved after each rejected step), accepting a
-step only if the interval-proved set grows.
-\paragraph{Interval proof.} With the stored double-precision $P$ and multipliers taken as exact rational numbers, we form the
-$P$-form matrix in interval arithmetic (mpmath, 30 digits) and run an interval Cholesky factorization of its negation,
-of $P$, and of each $m^2P-cc^\top$; all pivots must have a positive lower bound. All 119 pivots pass for both certificates.
-\paragraph{True-region estimate and clearing times.} Simulation with fourth-order Runge-Kutta (2 ms for the region estimate,
-1 ms for faults), convergence declared when every relative angle and frequency error is below $10^{-3}$ after 8 s (region)
-or 20 s (faults). The 500 directions are drawn uniformly in the metric of the Taylor certificate.
-\paragraph{Code and data.} All scripts and results: \texttt{experiments/e13}, \texttt{e15}, \texttt{e16} and
-\texttt{results/} in the project repository. Heavy runs used Kaggle CPU kernels.
+$\mathrm{diag}(Q,T)$, $Q=P^{-1}$, $T=\Lambda^{-1}$, makes it linear in $(Q,T)$, and containment of $\{e^\top Q^{-1}e\le1\}$ in
+$|c^\top e|\le m$ is $c^\top Qc\le m^2$. We maximize $\log\det Q$ with Clarabel through CVXPY, in coordinates with frequencies
+scaled by $2\pi$ and each channel normalized to unit sector width.
+\paragraph{Box adaptation.} Each iteration tightens every box the set does not touch to 1.02 times its extent and widens every
+touched box by a growth factor (1.3, halved after a rejected step), accepting a step only if the interval-proved set grows.
+\paragraph{Interval proof.} With the stored double-precision $P$ and multipliers taken as exact, we form the $P$-form matrix in
+interval arithmetic (mpmath, 30 digits) and run an interval Cholesky factorization of its negation, of $P$, and of each
+$m^2P-cc^\top$; all pivots must have a positive lower bound. All 119 pivots pass for every certificate reported.
+\paragraph{Network rebuild and contingencies.} MATPOWER \texttt{case39} (100 MVA base), Newton power flow (mismatch
+$2.2\times10^{-13}$), constant-impedance loads, machine $x'_d$, $H$, $D$ from the classical 10-machine data, internal buses, and
+Kron reduction; the self term $|E_i|^2G_{ii}$ is folded into $P_m$ exactly as in the original, so $P_m$ is recomputed for every
+fault-on and post-fault network.
+\paragraph{Simulation.} Fourth-order Runge--Kutta (2 ms for the region estimate, 1 ms for faults); convergence when every
+relative angle and frequency error is below $10^{-3}$. The 500 directions are uniform in the metric of the Taylor certificate.
+\paragraph{Code and data.} \texttt{experiments/e13}, \texttt{e15}, \texttt{e16}, \texttt{e17}, \texttt{e18} and \texttt{results/}
+in the project repository; heavy runs on Kaggle CPU kernels.
+
+\appendix
+\section{All 39 bus faults}
+\begin{table}[h]\centering\scriptsize
+\caption{Simulated and proved critical clearing time (s) for a bolted fault at each bus of the rebuilt network, cleared with no
+topology change. $\geq$1.0: stable (or never leaving the set) for the whole 1 s fault horizon. L-P: Lur'e--Postnikov
+certificate.}\label{tab:bus}
+\input{bus_table}
+\end{table}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

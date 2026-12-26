@@ -1,0 +1,61 @@
+{
+ "source": "Kaggle kernels cnl-e16-popov-pb01 / pb1, 2026-12-26",
+ "beta_0.1": {
+  "it": 2,
+  "status": "optimal",
+  "seconds": 251.9,
+  "logdet_Pup_inv": -12.51857387311309,
+  "eta_nonzero": 16,
+  "lmi_neg_def": true,
+  "lmi_pivots_ok": 119,
+  "P_low_pos_def": true,
+  "boxes_ok": true,
+  "ok": true,
+  "eval": {
+   "coverage_median": 0.1733432025844071,
+   "coverage_min": 0.0938491270234913,
+   "coverage_max": 0.3074307218968586,
+   "cert_cct_s": [
+    1.0,
+    0.22,
+    0.23600000000000002,
+    0.23500000000000001,
+    0.255,
+    0.215,
+    0.253,
+    0.20400000000000001,
+    0.188,
+    0.335
+   ]
+  }
+ },
+ "beta_1": {
+  "it": 2,
+  "status": "optimal",
+  "seconds": 258.9,
+  "logdet_Pup_inv": -28.278008077433242,
+  "eta_nonzero": 93,
+  "lmi_neg_def": true,
+  "lmi_pivots_ok": 119,
+  "P_low_pos_def": true,
+  "boxes_ok": true,
+  "ok": true,
+  "eval": {
+   "coverage_median": 0.10273865325430305,
+   "coverage_min": 0.054777303574253235,
+   "coverage_max": 0.22110715012579257,
+   "cert_cct_s": [
+    0.39,
+    0.139,
+    0.147,
+    0.14200000000000002,
+    0.155,
+    0.139,
+    0.164,
+    0.14,
+    0.11800000000000001,
+    0.158
+   ]
+  }
+ }
+}
