@@ -1,0 +1,87 @@
+{
+ "power_flow": {
+  "newton_iters": 5,
+  "max_mismatch_pu": 2.228833138254663e-13,
+  "max_abs_Vm_diff_vs_case_file": 4.799101005481532e-08,
+  "max_abs_Va_diff_deg_vs_case_file": 4.952308731986932e-07,
+  "max_abs_gen_P_diff_MW_vs_case_file": 0.00012576085373439128,
+  "max_abs_gen_Q_diff_MVAr_vs_case_file": 0.00048641628691825645
+ },
+ "K": {
+  "max_abs_err": 1.595168441781425e-12,
+  "max_rel_err_entrywise": 1.1551092976372384e-13,
+  "max_err_over_max_abs": 6.367975963443415e-14
+ },
+ "gamma": {
+  "max_abs_err": 1.532107773982716e-14,
+  "max_rel_err_entrywise": 3.1886845203797125e-14,
+  "max_err_over_max_abs": 4.942182702011099e-15
+ },
+ "A_Pm": {
+  "max_abs_err": 3.97015753605956e-13,
+  "max_rel_err_entrywise": 7.006341300863385e-14,
+  "max_err_over_max_abs": 6.143485686051398e-14
+ },
+ "F": {
+  "max_abs_err": 1.5916157281026244e-12,
+  "max_rel_err_entrywise": 1.1535312828126494e-13,
+  "max_err_over_max_abs": 7.1986372232529e-14
+ },
+ "G": {
+  "max_abs_err": 1.2256862191861728e-13,
+  "max_rel_err_entrywise": 1.3710898554323108e-13,
+  "max_err_over_max_abs": 1.0409446599699703e-14
+ },
+ "Pm_vs_data_py": {
+  "max_abs_err": 3.97015753605956e-13,
+  "max_rel_err_entrywise": 7.006341300863385e-14,
+  "max_err_over_max_abs": 6.143485686051398e-14
+ },
+ "H": {
+  "max_abs_err": 0.0,
+  "max_rel_err_entrywise": 0.0,
+  "max_err_over_max_abs": 0.0
+ },
+ "D": {
+  "max_abs_err": 0.0,
+  "max_rel_err_entrywise": 0.0,
+  "max_err_over_max_abs": 0.0
+ },
+ "omega_R_abs_err": 0.0,
+ "M_vs_data_py": {
+  "max_abs_err": 0.0,
+  "max_rel_err_entrywise": 0.0,
+  "max_err_over_max_abs": 0.0
+ },
+ "E_abs": [
+  1.1001419889281585,
+  1.2366990724238935,
+  1.1505345159820692,
+  1.0804799414469934,
+  1.3967254392431805,
+  1.1907522481882102,
+  1.1393399969851246,
+  1.0695480705376261,
+  1.1362392208681593,
+  1.0362095934881281
+ ],
+ "delta0_rad": [
+  -0.0614913039272246,
+  0.3995991222229589,
+  0.30647939492594656,
+  0.25524516117537255,
+  0.46565597706974493,
+  0.2941195895942817,
+  0.3064097490532342,
+  0.25625359016618177,
+  0.48560448473102324,
+  -0.19744158689035232
+ ],
+ "conventions": {
+  "baseMVA": 100.0,
+  "generator_order": "MATPOWER gen order, buses 30..39; gen 10 = bus 39 (H=500)",
+  "load_model": "constant impedance at the power-flow voltage, including the loads at gen buses 31 and 39",
+  "E": "E = (V + Q x'_d/V + j P x'_d/V) e^{j phi} from the solved flow, |E| frozen"
+ },
+ "prefault_eq_residual_at_pf_angles": 2.4868995751603507e-14
+}
