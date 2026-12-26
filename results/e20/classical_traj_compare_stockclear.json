@@ -1,0 +1,30 @@
+[
+ {
+  "bus": 29,
+  "tcl": 0.34,
+  "droop": true,
+  "dt": 0.00208333333,
+  "t_cmp": 4.0,
+  "nofix": true,
+  "max_relangle_err_deg_faulton": 1.0894954088944344,
+  "max_relangle_err_deg": 48.537873043372684,
+  "max_speed_err_hz": 0.9627633875118615,
+  "andes_max_spread_deg": 180.12170460725415,
+  "ours_max_spread_deg": 135.22204546160955,
+  "min_bus_v_after_clear": -1.2237884130157898e-13
+ },
+ {
+  "bus": 29,
+  "tcl": 0.34,
+  "droop": false,
+  "dt": 0.00208333333,
+  "t_cmp": 4.0,
+  "nofix": true,
+  "max_relangle_err_deg_faulton": 0.38662381352330105,
+  "max_relangle_err_deg": 0.38662381352330105,
+  "max_speed_err_hz": 0.0060670238393618625,
+  "andes_max_spread_deg": 180.00695032628272,
+  "ours_max_spread_deg": 180.38040020318343,
+  "min_bus_v_after_clear": null
+ }
+]

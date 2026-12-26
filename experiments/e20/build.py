@@ -57,7 +57,7 @@ def load_base():
     return andes.load(CASE39, setup=False, default_config=True, no_output=True, config_option=OPTS)
 
 
-def add_full_dynamics(ss, sn_mode=SN_MODE, gov=True, avr=True, pss=True):
+def add_full_dynamics(ss, sn_mode=SN_MODE, gov=True, avr=True, pss=True, xd2_frac=None):
     gidx = _gen_idx(ss)
     vn = {int(b): float(v) for b, v in zip(ss.Bus.idx.v, ss.Bus.Vn.v)}
     for rec in SHEETS["GENROU"].to_dict("records"):
@@ -65,6 +65,10 @@ def add_full_dynamics(ss, sn_mode=SN_MODE, gov=True, avr=True, pss=True):
         r["gen"] = gidx[b]; r["Vn"] = vn[b]
         if sn_mode == "1000":
             r["Sn"] = 1000.0
+        if xd2_frac is not None:
+            # sensitivity only: the shipped xd2 (= the PSS/E source reactance) is below xl on 9 of 10 machines, which
+            # GENROU flags as atypical; replace by xd2 = xq2 = xd2_frac * x'_d (a value I chose, not from any data set)
+            r["xd2"] = r["xq2"] = xd2_frac * float(r["xd1"])
         r.pop("coi", None); r.pop("coi2", None)
         ss.add("GENROU", r)
     if gov:
