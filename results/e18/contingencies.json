@@ -1,0 +1,1760 @@
+{
+ "summary": {
+  "n_branches": 46,
+  "n_ok": 35,
+  "n_ok_small_signal_stable": 35,
+  "ok_branches": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    39
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    25
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    39
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    12,
+    11
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    16,
+    24
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    26,
+    28
+   ],
+   [
+    26,
+    29
+   ],
+   [
+    28,
+    29
+   ]
+  ],
+  "failed": [
+   {
+    "branch": [
+     2,
+     30
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     6,
+     31
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     10,
+     32
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     16,
+     19
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     19,
+     20
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     19,
+     33
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     20,
+     34
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     22,
+     35
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     23,
+     36
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     25,
+     37
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   },
+   {
+    "branch": [
+     29,
+     38
+    ],
+    "status": "islanded: generators split, no common-frequency equilibrium"
+   }
+  ],
+  "bus_faults_all_ok": true,
+  "bus_faults_max_eq_shift": 0.0
+ },
+ "line_trips": [
+  {
+   "branch": 0,
+   "from_bus": 1,
+   "to_bus": 2,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.0028638291662428576,
+   "max_real_eig": -1.509874584397903,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.16212587375235898,
+   "droop_saturated": []
+  },
+  {
+   "branch": 1,
+   "from_bus": 1,
+   "to_bus": 39,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 7.993605777301127e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0009191320507699584,
+   "max_real_eig": -1.5481139375061903,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.06557051004255018,
+   "droop_saturated": []
+  },
+  {
+   "branch": 2,
+   "from_bus": 2,
+   "to_bus": 3,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.1938006966593093e-13,
+   "newton_iters": 3,
+   "om0_hz": 0.0070185047087981236,
+   "max_real_eig": -1.577786381303055,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.07979209723983738,
+   "droop_saturated": []
+  },
+  {
+   "branch": 3,
+   "from_bus": 2,
+   "to_bus": 25,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 3.552713678800501e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.0054813770420500335,
+   "max_real_eig": -1.597344706070051,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.30301323407296055,
+   "droop_saturated": []
+  },
+  {
+   "branch": 4,
+   "from_bus": 2,
+   "to_bus": 30,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     30
+    ]
+   ]
+  },
+  {
+   "branch": 5,
+   "from_bus": 3,
+   "to_bus": 4,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0015391220564138126,
+   "max_real_eig": -1.6673417049713084,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.029399550701845856,
+   "droop_saturated": []
+  },
+  {
+   "branch": 6,
+   "from_bus": 3,
+   "to_bus": 18,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.5543122344752192e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0007763756897604731,
+   "max_real_eig": -1.6440849280773666,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.014197175770654047,
+   "droop_saturated": []
+  },
+  {
+   "branch": 7,
+   "from_bus": 4,
+   "to_bus": 5,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.4210854715202004e-14,
+   "newton_iters": 3,
+   "om0_hz": 0.0014044250924260615,
+   "max_real_eig": -1.6876732578607787,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.049473696718190574,
+   "droop_saturated": []
+  },
+  {
+   "branch": 8,
+   "from_bus": 4,
+   "to_bus": 14,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0015436734846836426,
+   "max_real_eig": -1.642641708586114,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.03106484885786509,
+   "droop_saturated": []
+  },
+  {
+   "branch": 9,
+   "from_bus": 5,
+   "to_bus": 6,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 4,
+   "om0_hz": 0.00240302977199413,
+   "max_real_eig": -1.639413361890587,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.0687549014275064,
+   "droop_saturated": []
+  },
+  {
+   "branch": 10,
+   "from_bus": 5,
+   "to_bus": 8,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.1102230246251565e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.001436312275301621,
+   "max_real_eig": -1.625874609337096,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.015613822554275014,
+   "droop_saturated": []
+  },
+  {
+   "branch": 11,
+   "from_bus": 6,
+   "to_bus": 7,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.687538997430238e-14,
+   "newton_iters": 3,
+   "om0_hz": 0.0023619253850428383,
+   "max_real_eig": -1.6212701957888056,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.03251294038887764,
+   "droop_saturated": []
+  },
+  {
+   "branch": 12,
+   "from_bus": 6,
+   "to_bus": 11,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 4,
+   "om0_hz": 0.002424781620651011,
+   "max_real_eig": -1.6211975441340465,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.0867517383041031,
+   "droop_saturated": []
+  },
+  {
+   "branch": 13,
+   "from_bus": 6,
+   "to_bus": 31,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     31
+    ]
+   ]
+  },
+  {
+   "branch": 14,
+   "from_bus": 7,
+   "to_bus": 8,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 3,
+   "om0_hz": 0.0006686697836307614,
+   "max_real_eig": -1.6325692961062934,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.013338478543025944,
+   "droop_saturated": []
+  },
+  {
+   "branch": 15,
+   "from_bus": 8,
+   "to_bus": 9,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.005769948456307502,
+   "max_real_eig": -1.452481623805237,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.06779667860432681,
+   "droop_saturated": []
+  },
+  {
+   "branch": 16,
+   "from_bus": 9,
+   "to_bus": 39,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 3,
+   "om0_hz": 0.0021146453565206334,
+   "max_real_eig": -1.4593015646072267,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.022461330604723773,
+   "droop_saturated": []
+  },
+  {
+   "branch": 17,
+   "from_bus": 10,
+   "to_bus": 11,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 5.808686864838819e-13,
+   "newton_iters": 3,
+   "om0_hz": 0.0017956888424388916,
+   "max_real_eig": -1.6302985069403577,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.06191850594123216,
+   "droop_saturated": []
+  },
+  {
+   "branch": 18,
+   "from_bus": 10,
+   "to_bus": 13,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 6.350475700855895e-13,
+   "newton_iters": 3,
+   "om0_hz": 0.0020188221949694277,
+   "max_real_eig": -1.6695889570116338,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.0707743174160711,
+   "droop_saturated": []
+  },
+  {
+   "branch": 19,
+   "from_bus": 10,
+   "to_bus": 32,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     32
+    ]
+   ]
+  },
+  {
+   "branch": 20,
+   "from_bus": 12,
+   "to_bus": 11,
+   "transformer": true,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.2737367544323206e-13,
+   "newton_iters": 2,
+   "om0_hz": -2.4793464974666088e-05,
+   "max_real_eig": -1.6600101041800535,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.0009222235116481681,
+   "droop_saturated": []
+  },
+  {
+   "branch": 21,
+   "from_bus": 12,
+   "to_bus": 13,
+   "transformer": true,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 5.1514348342607263e-14,
+   "newton_iters": 2,
+   "om0_hz": -8.986869920202614e-05,
+   "max_real_eig": -1.6597060645117785,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.000740988011658783,
+   "droop_saturated": []
+  },
+  {
+   "branch": 22,
+   "from_bus": 13,
+   "to_bus": 14,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.0026569337347421536,
+   "max_real_eig": -1.6744985026656516,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.10089958054469383,
+   "droop_saturated": []
+  },
+  {
+   "branch": 23,
+   "from_bus": 14,
+   "to_bus": 15,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0014990241390959037,
+   "max_real_eig": -1.7074466973524425,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.023884767301306398,
+   "droop_saturated": []
+  },
+  {
+   "branch": 24,
+   "from_bus": 15,
+   "to_bus": 16,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 3.019806626980426e-14,
+   "newton_iters": 3,
+   "om0_hz": 0.001832502303829443,
+   "max_real_eig": -1.683991540941455,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.03828684750112077,
+   "droop_saturated": []
+  },
+  {
+   "branch": 25,
+   "from_bus": 16,
+   "to_bus": 17,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.4424906541753444e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.0028081157682211025,
+   "max_real_eig": -1.415058824889649,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.1623916887350899,
+   "droop_saturated": []
+  },
+  {
+   "branch": 26,
+   "from_bus": 16,
+   "to_bus": 19,
+   "transformer": false,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     19,
+     20,
+     33,
+     34
+    ]
+   ]
+  },
+  {
+   "branch": 27,
+   "from_bus": 16,
+   "to_bus": 21,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 4,
+   "om0_hz": 0.004454791996429453,
+   "max_real_eig": -1.6204781564893547,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.1971043447656532,
+   "droop_saturated": []
+  },
+  {
+   "branch": 28,
+   "from_bus": 16,
+   "to_bus": 24,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 3,
+   "om0_hz": -0.00019973308480467116,
+   "max_real_eig": -1.6535055711991893,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.011382022295202576,
+   "droop_saturated": []
+  },
+  {
+   "branch": 29,
+   "from_bus": 17,
+   "to_bus": 18,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.220446049250313e-14,
+   "newton_iters": 3,
+   "om0_hz": 0.0007067099215751357,
+   "max_real_eig": -1.633743393222054,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.049517004432140355,
+   "droop_saturated": []
+  },
+  {
+   "branch": 30,
+   "from_bus": 17,
+   "to_bus": 27,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.1102230246251565e-15,
+   "newton_iters": 3,
+   "om0_hz": 0.0015467130670935307,
+   "max_real_eig": -1.6558124605307465,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.01818323048272763,
+   "droop_saturated": []
+  },
+  {
+   "branch": 31,
+   "from_bus": 19,
+   "to_bus": 20,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     20,
+     34
+    ]
+   ]
+  },
+  {
+   "branch": 32,
+   "from_bus": 19,
+   "to_bus": 33,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     33
+    ]
+   ]
+  },
+  {
+   "branch": 33,
+   "from_bus": 20,
+   "to_bus": 34,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     34
+    ]
+   ]
+  },
+  {
+   "branch": 34,
+   "from_bus": 21,
+   "to_bus": 22,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 4.956035581926699e-13,
+   "newton_iters": 4,
+   "om0_hz": 0.014393837697727101,
+   "max_real_eig": -1.5935461896532517,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.4044114199858385,
+   "droop_saturated": []
+  },
+  {
+   "branch": 35,
+   "from_bus": 22,
+   "to_bus": 23,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 3,
+   "om0_hz": 0.0008549190692246907,
+   "max_real_eig": -1.6589252331723965,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.012237567361957247,
+   "droop_saturated": []
+  },
+  {
+   "branch": 36,
+   "from_bus": 22,
+   "to_bus": 35,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     36,
+     37,
+     38,
+     39
+    ],
+    [
+     35
+    ]
+   ]
+  },
+  {
+   "branch": 37,
+   "from_bus": 23,
+   "to_bus": 24,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.6645352591003757e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.005336197044746572,
+   "max_real_eig": -1.626559586588505,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.16533819598614363,
+   "droop_saturated": []
+  },
+  {
+   "branch": 38,
+   "from_bus": 23,
+   "to_bus": 36,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39
+    ],
+    [
+     36
+    ]
+   ]
+  },
+  {
+   "branch": 39,
+   "from_bus": 25,
+   "to_bus": 26,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 3,
+   "om0_hz": 0.0027196528733806,
+   "max_real_eig": -1.638847334389674,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.014825914609756574,
+   "droop_saturated": []
+  },
+  {
+   "branch": 40,
+   "from_bus": 25,
+   "to_bus": 37,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     38,
+     39
+    ],
+    [
+     37
+    ]
+   ]
+  },
+  {
+   "branch": 41,
+   "from_bus": 26,
+   "to_bus": 27,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 1.7763568394002505e-15,
+   "newton_iters": 4,
+   "om0_hz": 0.0026350312767469534,
+   "max_real_eig": -1.661402561381149,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.051145695881757214,
+   "droop_saturated": []
+  },
+  {
+   "branch": 42,
+   "from_bus": 26,
+   "to_bus": 28,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 8.881784197001252e-16,
+   "newton_iters": 4,
+   "om0_hz": 0.00507045991513747,
+   "max_real_eig": -1.6507004000573544,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.16215020337273078,
+   "droop_saturated": []
+  },
+  {
+   "branch": 43,
+   "from_bus": 26,
+   "to_bus": 29,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 7.904787935331115e-14,
+   "newton_iters": 4,
+   "om0_hz": 0.007310521293364114,
+   "max_real_eig": -1.650314291867955,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.23344230368151742,
+   "droop_saturated": []
+  },
+  {
+   "branch": 44,
+   "from_bus": 28,
+   "to_bus": 29,
+   "transformer": false,
+   "status": "ok",
+   "islands": null,
+   "eq_residual": 2.6645352591003757e-15,
+   "newton_iters": 5,
+   "om0_hz": 0.007729213206221184,
+   "max_real_eig": -1.6511790898799528,
+   "small_signal_stable": true,
+   "max_rel_angle_shift_rad": 0.33369885603847893,
+   "droop_saturated": []
+  },
+  {
+   "branch": 45,
+   "from_bus": 29,
+   "to_bus": 38,
+   "transformer": true,
+   "status": "islanded: generators split, no common-frequency equilibrium",
+   "islands": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     39
+    ],
+    [
+     38
+    ]
+   ]
+  }
+ ],
+ "bus_faults": [
+  {
+   "kind": "bus_fault",
+   "bus": 1,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 3.3566462324895436
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 2,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.3508523804576562
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 3,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.291211621022148
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 4,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.4773541115928417
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 5,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.6857230170279358
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 6,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.6555119155717737
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 7,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.6972497062154037
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 8,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.839416088900176
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 9,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 3.425723210463717
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 10,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.2280999902335843
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 11,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.3297000316381453
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 12,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.6916988024340682
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 13,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.1925530036628462
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 14,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.2451814048841658
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 15,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8126702727930848
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 16,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.7921812303070652
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 17,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8684251675790549
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 18,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.9436597067534152
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 19,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.1743336214397937
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 20,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.0048904285681006
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 21,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8178575861961042
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 22,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.9968539167071082
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 23,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8304700441232855
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 24,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.6881805242347623
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 25,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.7873771372719549
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 26,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.9792302044784877
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 27,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.6582675858604032
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 28,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.4122690144618266
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 29,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.6416829000153523
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 30,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.2077895433055716
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 31,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.6713829091505623
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 32,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.7214429310439625
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 33,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.4189086357929135
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 34,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.7285475131210672
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 35,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.9968539167071082
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 36,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8011223348101071
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 37,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 0.8940806764042311
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 38,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 1.8376140859680916
+  },
+  {
+   "kind": "bus_fault",
+   "bus": 39,
+   "status": "ok",
+   "eq_residual": 2.4868995751603507e-14,
+   "newton_iters": 0,
+   "om0": 0.0,
+   "max_abs_delta_shift_from_prefault": 0.0,
+   "max_real_eig": -1.6596660986271927,
+   "faulton_Pm_change_max_abs": 11.774749093977242
+  }
+ ]
+}
