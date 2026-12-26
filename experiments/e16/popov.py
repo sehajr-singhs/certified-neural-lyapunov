@@ -163,12 +163,12 @@ def make_V(dm, W, sol):
                 i, j = kd[1], kd[2]; d = L.d0[i] - L.d0[j]; Fij, Gij = L.F[i, j], L.G[i, j]
                 I = Fij * (np.cos(d) - np.cos(d + y) - y * np.sin(d)) + Gij * (np.sin(d + y) - np.sin(d) - y * np.cos(d))
             else:
-                i = kd[1]; c_, um = L.coff[i], L.umax[i]
+                i = kd[1]; c_, um = L.coff[i], L.umax[i]; u0i = float(u0[i])
                 # int_0^w (sat(c(om0+s)) - u0) ds by fine quadrature-free piecewise formula
                 s1 = (um / c_ - L.om0); s2 = (-um / c_ - L.om0)        # saturation breakpoints in w
                 wpos = np.clip(y, 0, s1); wneg = np.clip(y, s2, 0)
-                I = 0.5 * c_ * (wpos ** 2 + wneg ** 2) + (c_ * L.om0 - u0) * (wpos + wneg)
-                I = I + np.where(y > s1, (um - u0) * (y - s1), 0) + np.where(y < s2, (-um - u0) * (y - s2), 0)
+                I = 0.5 * c_ * (wpos ** 2 + wneg ** 2) + (c_ * L.om0 - u0i) * (wpos + wneg)
+                I = I + np.where(y > s1, (um - u0i) * (y - s1), 0) + np.where(y < s2, (-um - u0i) * (y - s2), 0)
             out = out + eta[o] * I
         return out
     return V, boxes
@@ -220,7 +220,11 @@ if __name__ == "__main__":
             rec["logdet_Pup_inv"] = float(-np.linalg.slogdet(Pup)[1]); rec["eta_nonzero"] = int((sol["eta"] > 1e-8).sum())
             ver = verify(dm, W, sol); rec.update(ver)
             rec["ok"] = bool(ver["lmi_neg_def"] and ver["P_low_pos_def"] and ver["boxes_ok"])
-            ev = evaluate(dm, W, sol); rec["eval"] = ev
+            np.savez(os.path.join(OUT, f"popov_it{it}_b{BETA:g}_{START.replace('adapt_', '')}_raw.npz"), P=sol["P"], eta=sol["eta"], lam=sol["lam"])
+            try:
+                rec["eval"] = evaluate(dm, W, sol)
+            except Exception as ex:
+                rec["eval"] = "error " + repr(ex)[:200]
             np.savez(os.path.join(OUT, f"popov_it{it}_b{BETA:g}_{START.replace('adapt_', '')}.npz"), P=sol["P"], eta=sol["eta"], lam=sol["lam"])
             if rec["ok"] and (best is None or rec["logdet_Pup_inv"] > best[0]["logdet_Pup_inv"]):
                 best = (rec, sol)

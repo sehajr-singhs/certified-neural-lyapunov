@@ -156,3 +156,45 @@ and the three-verifier cross-check.
 The E13 table above, and one question before spending compute: is the ROA (sublevel-set) form acceptable for the
 paper's claim, given that her eq. (4) region is already a sublevel-set statement? If yes, step 1 at 6-D is the next
 experiment.
+
+## E16 (Dec 26): saturation inside the certificate, full ten-machine NE39, proved in interval arithmetic
+
+`experiments/e16/lure_q.py`, `adapt.py`, `check.py`, `cct.py`, `cct_tailored.py`, `popov.py`; results in `results/e16/`.
+
+Method: every coupling term phi_ij(r_i - r_j) and every saturating droop u_i(w_i) is a sector nonlinearity on a box
+(rigorous sector bounds: 40,001-point grid plus a Lipschitz margin for couplings, exact endpoints for the droop).
+Loop transformation plus congruence makes the S-procedure LMI linear in (Q = P^-1, T); containment of {V <= 1} in
+every box is linear in Q; maximize log det Q. After the solve, the stored P and multipliers are checked in
+interval arithmetic (mpmath.iv Cholesky of the negated LMI, of P, and of every m^2 P - c c^T). Then the boxes are
+adapted (inactive boxes tightened to their extent, active ones widened, step accepted only if the proved set grows),
+for pair angle boxes and per-generator frequency boxes.
+
+| certificate | beta | log det P^-1 | rel. angle extent (rad) | freq extent (Hz) | coverage of true ROA, median over 500 dirs | real-dynamics check, 400k states |
+|---|---|---|---|---|---|---|
+| E13 Taylor quadratic | 1 | n/a | 0.0028 to 0.0037 | 0.0013 to 0.0144 | 0.0011 | pass |
+| E16 uniform boxes (0.5, w 0.1) | 1 | -43.4 | 0.14 to 0.37 | 0.06 to 0.64 | 0.037 | pass (max -1.38) |
+| E16 adaptive pair + freq boxes | 1 | -28.6 | 0.29 to 0.55 | 0.10 to 0.78 (gen 1: 0.33, 23x its 0.0144 Hz saturation point) | 0.102 | pass (max -1.59) |
+| E16 adaptive pair + freq boxes | 0.1 | -12.8 | 0.58 to 0.97 | 0.21 to 1.00 | 0.173 | pass (max -1.96) |
+
+Critical clearing times (bolted fault at generator k's internal bus, E_k = 0, temporary; certified = first exit of
+the fault-on trajectory from the proved set, 1 ms grid; simulated = bisection, 20 s horizon):
+
+| fault gen | simulated CCT (s) | E13 | E16 beta=1 adaptive | E16 beta=0.1 adaptive |
+|---|---|---|---|---|
+| 1 | >1.5 (stable to horizon) | 0.001 | 0.391 | >=1.5 (never leaves the set) |
+| 2 | 0.495 | 0 | 0.135 | 0.214 |
+| 3 | 0.581 | 0 | 0.144 | 0.231 |
+| 4 | 0.645 | 0 | 0.136 | 0.227 |
+| 5 | 0.625 | 0 | 0.146 | 0.241 |
+| 6 | 0.616 | 0 | 0.131 | 0.208 |
+| 7 | 0.743 | 0 | 0.155 | 0.246 |
+| 8 | 0.594 | 0 | 0.137 | 0.195 |
+| 9 | 0.467 | 0 | 0.111 | 0.177 |
+| 10 | >1.5 (stable to horizon) | 0 | 0.160 | 0.335 |
+Median certified/simulated: 0.23 (beta 1), 0.37 (beta 0.1). Every fault is proved stable for clearing within 111 ms
+(beta 1) / 177 ms (beta 0.1); typical breaker clearing is 50 to 100 ms.
+
+Fault-tailored certificates (one LMI per fault with trajectory points as constraints, Kaggle, uniform boxes) gave
+only small gains over the uniform-box general certificate (59 to 140 ms); superseded by the adaptive boxes.
+Lur'e-Postnikov (energy-like) certificate: first solve failed the interval check at pivot 114/119 (margin too
+small); rerunning on Kaggle with a larger margin and exact-V evaluation.
