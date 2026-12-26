@@ -180,7 +180,7 @@ class Lohner:
             Yn = X0 + hull0h(self.md.f_incl(Y), h)
             if np.all(Yn.subset_of(Y)):
                 return Yn
-            Y = self._widen(Y, Yn, 0.2, 1e-13)
+            Y = self._widen(Yn, Yn, 0.25, 1e-13)
         return None
 
     def vbound(self, J, h):
@@ -192,7 +192,7 @@ class Lohner:
             Vn = I + hull0h(matmul(J, V), h)
             if np.all(Vn.subset_of(V)):
                 return Vn
-            V = self._widen(V, Vn, 0.2, 1e-15)
+            V = self._widen(Vn, Vn, 0.25, 1e-15)
         return None
 
     def step(self, st, h):
