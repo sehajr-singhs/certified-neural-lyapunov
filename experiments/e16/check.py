@@ -11,7 +11,8 @@ import lure_q as L
 from cct import f, err
 
 n = L.n; d0, om0 = L.d0, L.om0
-P = np.load(os.path.join(ROOT, "results", "e16", "lure_P.npy")); k = P.shape[0]
+PFILE = os.environ.get("E16_P", "lure_P.npy"); BETA = float(os.environ.get("E16_B", "1.0"))
+P = np.load(os.path.join(ROOT, "results", "e16", PFILE)); k = P.shape[0]
 rng = np.random.default_rng(1)
 Lc = np.linalg.cholesky(np.linalg.inv(P))
 worst = -np.inf; N = 400000; B = 20000
@@ -24,7 +25,7 @@ for b in range(N // B):
     Xd = f(X, L.F, L.G)
     Ed = np.concatenate([Xd[:, 1:n] - Xd[:, :1], Xd[:, n:]], 1)
     e = err(X, d0)
-    val = 2 * np.einsum("bi,ij,bj->b", e, P, Ed) + L.BETA * np.einsum("bi,ij,bj->b", e, P, e)
+    val = 2 * np.einsum("bi,ij,bj->b", e, P, Ed) + BETA * np.einsum("bi,ij,bj->b", e, P, e)
     worst = max(worst, float(val.max()))
 print("max of dV/dt + beta V over 400k states in {V<=1}:", worst)
 
@@ -36,10 +37,10 @@ r0 = np.random.default_rng(0); U = r0.standard_normal((Nd, k)); U /= np.linalg.n
 D = U @ np.linalg.cholesky(np.linalg.inv(P13)).T           # E13 metric: V13(D) = 1
 s16 = 1 / np.sqrt(np.einsum("bi,ij,bj->b", D, P, D)); s13 = np.full(Nd, np.sqrt(rho13))
 cov16, cov13 = s16 / s_true, s13 / s_true
-out = dict(sample_check_max=worst, sample_check_pass=bool(worst <= 0), directions=Nd,
+out = dict(certificate=PFILE, beta=BETA, sample_check_max=worst, sample_check_pass=bool(worst <= 0), directions=Nd,
            coverage_e16_median=float(np.median(cov16)), coverage_e16_min=float(cov16.min()), coverage_e16_max=float(cov16.max()),
            coverage_e13_median=float(np.median(cov13)), gain_median=float(np.median(cov16 / cov13)),
            note="coverage = certified scale / simulated scale along the same direction; must be <= 1 for a sound certificate "
                 "(the simulated scale is itself an estimate)")
 print(json.dumps(out, indent=1))
-json.dump(out, open(os.path.join(ROOT, "results", "e16", "check.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(ROOT, "results", "e16", "check_" + PFILE.replace(".npy", "") + ".json"), "w"), indent=1)

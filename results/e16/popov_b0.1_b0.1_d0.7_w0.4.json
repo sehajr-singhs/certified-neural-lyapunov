@@ -1,0 +1,19 @@
+{
+ "start": "adapt_b0.1_d0.7_w0.4",
+ "beta": 0.1,
+ "log": [
+  {
+   "it": 0,
+   "status": "optimal",
+   "seconds": 774.8,
+   "logdet_Pup_inv": -25.823361733555007,
+   "eta_nonzero": 99,
+   "lmi_neg_def": false,
+   "lmi_pivots_ok": 114,
+   "P_low_pos_def": true,
+   "boxes_ok": true,
+   "ok": false
+  }
+ ],
+ "best": null
+}

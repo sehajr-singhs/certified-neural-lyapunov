@@ -1,0 +1,102 @@
+{
+ "certificate": "adapt_P_b1_d0.5_w0.1.npy",
+ "fault_model": "bolted fault at generator internal bus (E_k = 0), temporary, cleared to pre-fault network",
+ "rows": [
+  {
+   "fault_gen": 1,
+   "sim_cct_s": 1.5,
+   "sim_capped_at_horizon": true,
+   "cert_cct_e16_s": 0.182,
+   "cert_cct_e13_s": 0.001,
+   "ratio_e16": 0.12133333333333333,
+   "ratio_e13": 0.0006666666666666666
+  },
+  {
+   "fault_gen": 2,
+   "sim_cct_s": 0.495,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.076,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.15353535353535352,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 3,
+   "sim_cct_s": 0.581,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.092,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.15834767641996558,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 4,
+   "sim_cct_s": 0.645,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.08600000000000001,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.13333333333333333,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 5,
+   "sim_cct_s": 0.625,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.1,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.16,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 6,
+   "sim_cct_s": 0.616,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.099,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.16071428571428573,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 7,
+   "sim_cct_s": 0.743,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.096,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.12920592193808883,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 8,
+   "sim_cct_s": 0.594,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.105,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.17676767676767677,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 9,
+   "sim_cct_s": 0.467,
+   "sim_capped_at_horizon": false,
+   "cert_cct_e16_s": 0.08600000000000001,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.1841541755888651,
+   "ratio_e13": 0.0
+  },
+  {
+   "fault_gen": 10,
+   "sim_cct_s": 1.5,
+   "sim_capped_at_horizon": true,
+   "cert_cct_e16_s": 0.076,
+   "cert_cct_e13_s": 0.0,
+   "ratio_e16": 0.050666666666666665,
+   "ratio_e13": 0.0
+  }
+ ],
+ "summary": {
+  "median_ratio_e16": 0.15594151497765957,
+  "min_ratio_e16": 0.050666666666666665,
+  "median_ratio_e13": 0.0,
+  "min_ratio_e13": 0.0
+ }
+}

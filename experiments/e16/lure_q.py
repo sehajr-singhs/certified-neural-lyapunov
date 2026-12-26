@@ -70,12 +70,18 @@ def wvec(i):
     v = np.zeros(k); v[n - 1 + i] = 1.0; return v
 
 
+def dm_of(dmax, i, j):
+    """dmax is one number for every pair, or a dict {(i, j) with i < j: bound} (adaptive per-pair boxes)."""
+    return float(dmax[(min(i, j), max(i, j))]) if isinstance(dmax, dict) else float(dmax)
+
+
 def coupling_sectors(dmax, npts=40001):
-    D = np.linspace(-dmax, dmax, npts); D = D[np.abs(D) > 1e-12]; step = 2 * dmax / (npts - 1)
     out = []
     for i in range(n):
         for j in range(n):
             if i == j or (F[i, j] == 0 and G[i, j] == 0): continue
+            dm = dm_of(dmax, i, j)
+            D = np.linspace(-dm, dm, npts); D = D[np.abs(D) > 1e-12]; step = 2 * dm / (npts - 1)
             dd = d0[i] - d0[j]
             g = (F[i, j] * (np.sin(dd + D) - np.sin(dd)) + G[i, j] * (np.cos(dd + D) - np.cos(dd))) / D
             marg = (abs(F[i, j]) + abs(G[i, j])) / 2 * step + 1e-12
@@ -108,7 +114,7 @@ def build(dmax, W):
     A = A0 + B @ np.diag(a) @ C
     # containment boxes: every coupled pair |r_i - r_j| <= dmax, every |w_i| <= W_i
     pairs = sorted({(min(t[1], t[2]), max(t[1], t[2])) for t in tags if t[0] == "pair"})
-    boxes = [(rvec(i) - rvec(j), dmax) for (i, j) in pairs] + [(wvec(i), W[i]) for i in range(n)]
+    boxes = [(rvec(i) - rvec(j), dm_of(dmax, i, j)) for (i, j) in pairs] + [(wvec(i), W[i]) for i in range(n)]
     return A, B, C, a, kk, boxes
 
 

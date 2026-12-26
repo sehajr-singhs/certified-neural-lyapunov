@@ -1,0 +1,13 @@
+{
+ "certificate": "adapt_P_b1_d0.5_w0.1.npy",
+ "beta": 1.0,
+ "sample_check_max": -1.4611949116115996,
+ "sample_check_pass": true,
+ "directions": 500,
+ "coverage_e16_median": 0.03723599695466338,
+ "coverage_e16_min": 0.027166807119929786,
+ "coverage_e16_max": 0.1340161050978553,
+ "coverage_e13_median": 0.0010780675024003202,
+ "gain_median": 37.146345972202056,
+ "note": "coverage = certified scale / simulated scale along the same direction; must be <= 1 for a sound certificate (the simulated scale is itself an estimate)"
+}

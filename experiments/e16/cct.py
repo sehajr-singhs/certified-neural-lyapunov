@@ -80,7 +80,8 @@ def cert_cct(traj, P, level, dref):
 
 
 if __name__ == "__main__":
-    Plq = np.load(os.path.join(ROOT, "results", "e16", "lure_P.npy"))
+    PFILE = os.environ.get("E16_P", "lure_P.npy")
+    Plq = np.load(os.path.join(ROOT, "results", "e16", PFILE))
     Pq = np.load(os.path.join(ROOT, "results", "e13", "quad_full_P.npy"))
     rq = json.load(open(os.path.join(ROOT, "results", "e13", "quad_cert_full.json")))["final"]["rho"]
     xs13 = np.load(os.path.join(ROOT, "results", "equilibrium_seed0.npy")).reshape(-1).astype(float)
@@ -99,5 +100,5 @@ if __name__ == "__main__":
                 median_ratio_e13=float(np.median(r13)), min_ratio_e13=float(np.min(r13)))
     print(json.dumps(summ))
     os.makedirs(os.path.join(ROOT, "results", "e16"), exist_ok=True)
-    json.dump(dict(fault_model="bolted fault at generator internal bus (E_k = 0), temporary, cleared to pre-fault network",
-                   rows=rows, summary=summ), open(os.path.join(ROOT, "results", "e16", "cct.json"), "w"), indent=1)
+    json.dump(dict(certificate=PFILE, fault_model="bolted fault at generator internal bus (E_k = 0), temporary, cleared to pre-fault network",
+                   rows=rows, summary=summ), open(os.path.join(ROOT, "results", "e16", "cct.json" if PFILE == "lure_P.npy" else "cct_" + PFILE.replace(".npy", "") + ".json"), "w"), indent=1)
