@@ -1,0 +1,8 @@
+libm {'n': 200000, 'max_abs_err_sin': 8.330338693786868e-17, 'max_abs_err_cos': 9.080342919848226e-17, 'assumed_bound': 8.881784197001252e-16, 'ok': True}
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+ne39 {'bus': 29, 't_clear': 0.29296875, 'ok': True, 'worst_outside': 0.0, 'worst_outside_rel_to_ref_tol': 0.0, 'seconds': 127.1}
+ne39 {'bus': 16, 't_clear': 0.5859375, 'ok': True, 'worst_outside': 0.0, 'worst_outside_rel_to_ref_tol': 0.0, 'seconds': 81.5}
+ne39 {'bus': 5, 't_clear': 0.48828125, 'ok': True, 'worst_outside': 0.0, 'worst_outside_rel_to_ref_tol': 0.0, 'seconds': 135.0}
+ne39 {'bus': 38, 't_clear': 0.29296875, 'ok': True, 'worst_outside': 0.0, 'worst_outside_rel_to_ref_tol': 0.0, 'seconds': 244.2}
