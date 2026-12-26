@@ -1,0 +1,293 @@
+{
+ "kappa": 0.85,
+ "fault_model": "bolted 3-phase fault at each of the 39 buses, rebuilt NE39 network (e18), no topology change",
+ "fault_horizon_s": 1.0,
+ "rows": [
+  {
+   "bus": 1,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.197,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.342
+  },
+  {
+   "bus": 2,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.059000000000000004,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.095
+  },
+  {
+   "bus": 3,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.052000000000000005,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.082
+  },
+  {
+   "bus": 4,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.052000000000000005,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.082
+  },
+  {
+   "bus": 5,
+   "sim_cct_s": 0.541,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.053,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.081
+  },
+  {
+   "bus": 6,
+   "sim_cct_s": 0.464,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.052000000000000005,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.079
+  },
+  {
+   "bus": 7,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.064,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.10200000000000001
+  },
+  {
+   "bus": 8,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.063,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.099
+  },
+  {
+   "bus": 9,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.151,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.279
+  },
+  {
+   "bus": 10,
+   "sim_cct_s": 0.515,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.056,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.08600000000000001
+  },
+  {
+   "bus": 11,
+   "sim_cct_s": 0.676,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.057,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.088
+  },
+  {
+   "bus": 12,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.139,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.253
+  },
+  {
+   "bus": 13,
+   "sim_cct_s": 0.6940000000000001,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.059000000000000004,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.091
+  },
+  {
+   "bus": 14,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.054,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.084
+  },
+  {
+   "bus": 15,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.051000000000000004,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.079
+  },
+  {
+   "bus": 16,
+   "sim_cct_s": 0.671,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.039,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.058
+  },
+  {
+   "bus": 17,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.044,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.067
+  },
+  {
+   "bus": 18,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.052000000000000005,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.082
+  },
+  {
+   "bus": 19,
+   "sim_cct_s": 0.47200000000000003,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.053,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.078
+  },
+  {
+   "bus": 20,
+   "sim_cct_s": 0.551,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.07,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.10300000000000001
+  },
+  {
+   "bus": 21,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.054,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.081
+  },
+  {
+   "bus": 22,
+   "sim_cct_s": 0.526,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.055,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.08
+  },
+  {
+   "bus": 23,
+   "sim_cct_s": 0.641,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.058,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.085
+  },
+  {
+   "bus": 24,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.048,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.073
+  },
+  {
+   "bus": 25,
+   "sim_cct_s": 0.47900000000000004,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.055,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.081
+  },
+  {
+   "bus": 26,
+   "sim_cct_s": 0.422,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.056,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.084
+  },
+  {
+   "bus": 27,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.059000000000000004,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.093
+  },
+  {
+   "bus": 28,
+   "sim_cct_s": 0.47100000000000003,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.078,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.11
+  },
+  {
+   "bus": 29,
+   "sim_cct_s": 0.333,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.067,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.092
+  },
+  {
+   "bus": 30,
+   "sim_cct_s": 0.9560000000000001,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.112,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.191
+  },
+  {
+   "bus": 31,
+   "sim_cct_s": 0.419,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.081,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.122
+  },
+  {
+   "bus": 32,
+   "sim_cct_s": 0.47600000000000003,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.082,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.123
+  },
+  {
+   "bus": 33,
+   "sim_cct_s": 0.43,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.069,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.099
+  },
+  {
+   "bus": 34,
+   "sim_cct_s": 0.498,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.085,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.123
+  },
+  {
+   "bus": 35,
+   "sim_cct_s": 0.495,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.07200000000000001,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.10200000000000001
+  },
+  {
+   "bus": 36,
+   "sim_cct_s": 0.543,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.088,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.13
+  },
+  {
+   "bus": 37,
+   "sim_cct_s": 0.445,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.075,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.10300000000000001
+  },
+  {
+   "bus": 38,
+   "sim_cct_s": 0.316,
+   "sim_capped": false,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.068,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.091
+  },
+  {
+   "bus": 39,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_robustM_b0.1_k0.7-1.3_P": 0.096,
+   "cert_robustM_b0.1_k0.85-1.15_P": 0.164
+  }
+ ],
+ "summary": {
+  "robustM_b0.1_k0.7-1.3_P": {
+   "min_cert_s": 0.039,
+   "median_ratio": 0.1087378640776699,
+   "min_ratio": 0.044
+  },
+  "robustM_b0.1_k0.85-1.15_P": {
+   "min_cert_s": 0.058,
+   "median_ratio": 0.16525423728813557,
+   "min_ratio": 0.067
+  }
+ },
+ "seconds": 715.2
+}

@@ -60,7 +60,7 @@ m["haveLines"] = "1" if lines else "0"
 if lines:
     by = {}
     for r in lines: by.setdefault(r["index"], {})[r["beta"]] = r
-    ok01 = [r for r in lines if r["beta"] == 0.1 and "cert_cct_s" in r]; ok1 = [r for r in lines if r["beta"] == 1.0 and "cert_cct_s" in r]
+    ok01 = [r for r in lines if r["beta"] == 0.1 and r.get("cert_cct_s", -1) >= 0]; ok1 = [r for r in lines if r["beta"] == 1.0 and r.get("cert_cct_s", -1) >= 0]
     put("nLinesB", len(ok01), "{:d}"); put("nLinesA", len(ok1), "{:d}")
     if ok01:
         put("lineMinB", 1000 * min(r["cert_cct_s"] for r in ok01), "{:.0f}"); put("lineMaxB", 1000 * max(r["cert_cct_s"] for r in ok01), "{:.0f}")
@@ -71,7 +71,7 @@ if lines:
         f.write("\\begin{tabular}{rlccc}\\toprule\n\\# & contingency & simulated & proved $\\beta{=}1$ & proved $\\beta{=}0.1$\\\\\\midrule\n")
         for i in sorted(by):
             b = by[i]; any_ = next(iter(b.values()))
-            g = lambda bb: ("%.3f" % b[bb]["cert_cct_s"]) if bb in b and "cert_cct_s" in b[bb] else "n/p"
+            g = lambda bb: (("%.3f" % b[bb]["cert_cct_s"]) if b[bb]["cert_cct_s"] >= 0 else "none") if bb in b and "cert_cct_s" in b[bb] else "n/p"
             f.write("%d & %s & %.3f & %s & %s \\\\\n" % (i + 1, any_["label"].replace("-", "--"), any_["sim_cct_s"], g(1.0), g(0.1)))
         f.write("\\bottomrule\\end{tabular}\n")
 
