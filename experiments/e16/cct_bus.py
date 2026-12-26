@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "experiments", "e18"))
 
 DT = 1e-3; T_FAULT = 1.0
+KAPPA = float(os.environ.get("E16_KAPPA", "1.0"))   # inertia scale applied to every machine (fault-on and post-fault)
 
 
 def load():
@@ -38,8 +39,8 @@ def rk4(X, *a):
 def one_bus(bus):
     L, CT = load(); n = L.n
     c = CT.build({"kind": "bus_fault", "bus": bus})
-    fo = c["fault_on"]; pre = (L.M, L.Pm, L.F, L.G, L.coff, L.umax, n)
-    fon = (L.M, fo["Pm"], fo["F"], fo["G"], L.coff, L.umax, n)
+    fo = c["fault_on"]; Mk = L.M * KAPPA; pre = (Mk, L.Pm, L.F, L.G, L.coff, L.umax, n)
+    fon = (Mk, fo["Pm"], fo["F"], fo["G"], L.coff, L.umax, n)
     X = np.concatenate([L.d0, np.full(n, L.om0)])[None]; tr = [X[0].copy()]
     for _ in range(int(T_FAULT / DT)):
         X = rk4(X, *fon); tr.append(X[0].copy())
@@ -81,11 +82,11 @@ if __name__ == "__main__":
     q13 = json.load(open(os.path.join(R, "e13", "quad_cert_full.json")))["final"]["rho"]
     P13 = np.load(os.path.join(R, "e13", "quad_full_P.npy"))
     quad = lambda P, lev=1.0: (lambda E: np.einsum("ti,ij,tj->t", E, P, E) / lev)
-    certs = {"taylor_quad": quad(P13, q13),
+    certs = {} if KAPPA != 1.0 else {"taylor_quad": quad(P13, q13),
              "sector_uniform_b1": quad(np.load(os.path.join(R, "e16", "lure_P_beta1_v1.npy"))),
              "sector_adaptive_b1": quad(np.load(os.path.join(R, "e16", "adapt_P_b1_d0.5_w0.1_aw.npy"))),
              "sector_adaptive_b0.1": quad(np.load(os.path.join(R, "e16", "adapt_P_b0.1_d0.7_w0.6_aw.npy")))}
-    for tag, start, beta in (("lurepostnikov_b0.1", "adapt_b0.1_d0.7_w0.6_aw", 0.1), ("lurepostnikov_b1", "adapt_b1_d0.5_w0.1_aw", 1.0)):
+    for tag, start, beta in [] if KAPPA != 1.0 else (("lurepostnikov_b0.1", "adapt_b0.1_d0.7_w0.6_aw", 0.1), ("lurepostnikov_b1", "adapt_b1_d0.5_w0.1_aw", 1.0)):
         fn = os.path.join(R, "e16", f"popov_best_b{beta:g}.npz")
         if os.path.exists(fn):
             PP.START = start; dm, W, _ = PP.load_start(); z = np.load(fn)
@@ -103,7 +104,7 @@ if __name__ == "__main__":
     for name in certs:
         r = [rw["cert_" + name] / rw["sim_cct_s"] for rw in rows if rw["sim_cct_s"] > 0]
         summ[name] = dict(min_cert_s=min(rw["cert_" + name] for rw in rows), median_ratio=float(np.median(r)), min_ratio=float(np.min(r)))
-    out = dict(fault_model="bolted 3-phase fault at each of the 39 buses, rebuilt NE39 network (e18), no topology change",
+    out = dict(kappa=KAPPA, fault_model="bolted 3-phase fault at each of the 39 buses, rebuilt NE39 network (e18), no topology change",
                fault_horizon_s=T_FAULT, rows=rows, summary=summ, seconds=round(time.time() - t0, 1))
-    json.dump(out, open(os.path.join(R, "e16", "cct_bus.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(R, "e16", "cct_bus.json" if KAPPA == 1.0 and not os.environ.get("E16_EXTRA") else f"cct_bus_k{KAPPA:g}.json"), "w"), indent=1)
     print("SUMMARY", json.dumps(summ, indent=1))
