@@ -1,0 +1,81 @@
+70 contingencies
+{"branch": 0, "from_bus": 1, "to_bus": 2, "end": "from", "fault_bus": 1, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 85.9}
+{"branch": 0, "from_bus": 1, "to_bus": 2, "end": "to", "fault_bus": 2, "sim_cct_s": 1.257, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 113.8}
+{"branch": 1, "from_bus": 1, "to_bus": 39, "end": "from", "fault_bus": 1, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 87.0}
+{"branch": 1, "from_bus": 1, "to_bus": 39, "end": "to", "fault_bus": 39, "sim_cct_s": 1.463, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 118.9}
+{"branch": 2, "from_bus": 2, "to_bus": 3, "end": "from", "fault_bus": 2, "sim_cct_s": 1.02, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 116.6}
+{"branch": 2, "from_bus": 2, "to_bus": 3, "end": "to", "fault_bus": 3, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 86.7}
+{"branch": 3, "from_bus": 2, "to_bus": 25, "end": "from", "fault_bus": 2, "sim_cct_s": 1.075, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 114.2}
+{"branch": 3, "from_bus": 2, "to_bus": 25, "end": "to", "fault_bus": 25, "sim_cct_s": 0.496, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 117.9}
+{"branch": 5, "from_bus": 3, "to_bus": 4, "end": "from", "fault_bus": 3, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 77.5}
+{"branch": 5, "from_bus": 3, "to_bus": 4, "end": "to", "fault_bus": 4, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 78.2}
+{"branch": 6, "from_bus": 3, "to_bus": 18, "end": "from", "fault_bus": 3, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 76.4}
+{"branch": 6, "from_bus": 3, "to_bus": 18, "end": "to", "fault_bus": 18, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 81.3}
+{"branch": 7, "from_bus": 4, "to_bus": 5, "end": "from", "fault_bus": 4, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 80.5}
+{"branch": 7, "from_bus": 4, "to_bus": 5, "end": "to", "fault_bus": 5, "sim_cct_s": 0.564, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 146.8}
+{"branch": 8, "from_bus": 4, "to_bus": 14, "end": "from", "fault_bus": 4, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 86.6}
+{"branch": 8, "from_bus": 4, "to_bus": 14, "end": "to", "fault_bus": 14, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 82.3}
+{"branch": 9, "from_bus": 5, "to_bus": 6, "end": "from", "fault_bus": 5, "sim_cct_s": 0.578, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 162.4}
+{"branch": 9, "from_bus": 5, "to_bus": 6, "end": "to", "fault_bus": 6, "sim_cct_s": 0.496, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 154.6}
+{"branch": 10, "from_bus": 5, "to_bus": 8, "end": "from", "fault_bus": 5, "sim_cct_s": 0.581, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 145.5}
+{"branch": 10, "from_bus": 5, "to_bus": 8, "end": "to", "fault_bus": 8, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 112.1}
+{"branch": 11, "from_bus": 6, "to_bus": 7, "end": "from", "fault_bus": 6, "sim_cct_s": 0.5, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 162.9}
+{"branch": 11, "from_bus": 6, "to_bus": 7, "end": "to", "fault_bus": 7, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 110.3}
+{"branch": 12, "from_bus": 6, "to_bus": 11, "end": "from", "fault_bus": 6, "sim_cct_s": 0.474, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 180.7}
+{"branch": 12, "from_bus": 6, "to_bus": 11, "end": "to", "fault_bus": 11, "sim_cct_s": 0.712, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 157.3}
+{"branch": 14, "from_bus": 7, "to_bus": 8, "end": "from", "fault_bus": 7, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 115.7}
+{"branch": 14, "from_bus": 7, "to_bus": 8, "end": "to", "fault_bus": 8, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 114.0}
+{"branch": 15, "from_bus": 8, "to_bus": 9, "end": "from", "fault_bus": 8, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 117.8}
+{"branch": 15, "from_bus": 8, "to_bus": 9, "end": "to", "fault_bus": 9, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 115.7}
+{"branch": 16, "from_bus": 9, "to_bus": 39, "end": "from", "fault_bus": 9, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 120.2}
+{"branch": 16, "from_bus": 9, "to_bus": 39, "end": "to", "fault_bus": 39, "sim_cct_s": 1.482, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 158.1}
+{"branch": 17, "from_bus": 10, "to_bus": 11, "end": "from", "fault_bus": 10, "sim_cct_s": 0.545, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 187.1}
+{"branch": 17, "from_bus": 10, "to_bus": 11, "end": "to", "fault_bus": 11, "sim_cct_s": 0.714, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 204.4}
+{"branch": 18, "from_bus": 10, "to_bus": 13, "end": "from", "fault_bus": 10, "sim_cct_s": 0.54, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 177.2}
+{"branch": 18, "from_bus": 10, "to_bus": 13, "end": "to", "fault_bus": 13, "sim_cct_s": 0.723, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 202.0}
+{"branch": 20, "from_bus": 12, "to_bus": 11, "end": "from", "fault_bus": 12, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 135.8}
+{"branch": 20, "from_bus": 12, "to_bus": 11, "end": "to", "fault_bus": 11, "sim_cct_s": 0.721, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 194.7}
+{"branch": 21, "from_bus": 12, "to_bus": 13, "end": "from", "fault_bus": 12, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 131.2}
+{"branch": 21, "from_bus": 12, "to_bus": 13, "end": "to", "fault_bus": 13, "sim_cct_s": 0.739, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 179.4}
+{"branch": 22, "from_bus": 13, "to_bus": 14, "end": "from", "fault_bus": 13, "sim_cct_s": 0.717, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 181.1}
+{"branch": 22, "from_bus": 13, "to_bus": 14, "end": "to", "fault_bus": 14, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 133.4}
+{"branch": 23, "from_bus": 14, "to_bus": 15, "end": "from", "fault_bus": 14, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 137.4}
+{"branch": 23, "from_bus": 14, "to_bus": 15, "end": "to", "fault_bus": 15, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 133.7}
+{"branch": 24, "from_bus": 15, "to_bus": 16, "end": "from", "fault_bus": 15, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 129.9}
+{"branch": 24, "from_bus": 15, "to_bus": 16, "end": "to", "fault_bus": 16, "sim_cct_s": 0.717, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 193.4}
+{"branch": 25, "from_bus": 16, "to_bus": 17, "end": "from", "fault_bus": 16, "sim_cct_s": 0.69, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 191.1}
+{"branch": 25, "from_bus": 16, "to_bus": 17, "end": "to", "fault_bus": 17, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 143.4}
+{"branch": 27, "from_bus": 16, "to_bus": 21, "end": "from", "fault_bus": 16, "sim_cct_s": 0.696, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 192.5}
+{"branch": 27, "from_bus": 16, "to_bus": 21, "end": "to", "fault_bus": 21, "sim_cct_s": 1.059, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 200.9}
+{"branch": 28, "from_bus": 16, "to_bus": 24, "end": "from", "fault_bus": 16, "sim_cct_s": 0.717, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 195.8}
+{"branch": 28, "from_bus": 16, "to_bus": 24, "end": "to", "fault_bus": 24, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 126.9}
+{"branch": 29, "from_bus": 17, "to_bus": 18, "end": "from", "fault_bus": 17, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 138.4}
+{"branch": 29, "from_bus": 17, "to_bus": 18, "end": "to", "fault_bus": 18, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 134.5}
+{"branch": 30, "from_bus": 17, "to_bus": 27, "end": "from", "fault_bus": 17, "sim_cct_s": 1.5, "capped_at_fault_horizon": true, "non_monotone_on_grid": false, "n_sims": 151, "seconds": 127.7}
+{"branch": 30, "from_bus": 17, "to_bus": 27, "end": "to", "fault_bus": 27, "sim_cct_s": 0.959, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 179.0}
+{"branch": 34, "from_bus": 21, "to_bus": 22, "end": "from", "fault_bus": 21, "sim_cct_s": 1.001, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 167.7}
+{"branch": 34, "from_bus": 21, "to_bus": 22, "end": "to", "fault_bus": 22, "sim_cct_s": 0.532, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 177.1}
+{"branch": 35, "from_bus": 22, "to_bus": 23, "end": "from", "fault_bus": 22, "sim_cct_s": 0.521, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 168.5}
+{"branch": 35, "from_bus": 22, "to_bus": 23, "end": "to", "fault_bus": 23, "sim_cct_s": 0.62, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 177.5}
+{"branch": 37, "from_bus": 23, "to_bus": 24, "end": "from", "fault_bus": 23, "sim_cct_s": 0.658, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 189.3}
+{"branch": 37, "from_bus": 23, "to_bus": 24, "end": "to", "fault_bus": 24, "sim_cct_s": 1.435, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 162.9}
+{"branch": 39, "from_bus": 25, "to_bus": 26, "end": "from", "fault_bus": 25, "sim_cct_s": 0.495, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 174.9}
+{"branch": 39, "from_bus": 25, "to_bus": 26, "end": "to", "fault_bus": 26, "sim_cct_s": 0.418, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 197.7}
+{"branch": 41, "from_bus": 26, "to_bus": 27, "end": "from", "fault_bus": 26, "sim_cct_s": 0.444, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 213.5}
+{"branch": 41, "from_bus": 26, "to_bus": 27, "end": "to", "fault_bus": 27, "sim_cct_s": 0.994, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 211.3}
+{"branch": 42, "from_bus": 26, "to_bus": 28, "end": "from", "fault_bus": 26, "sim_cct_s": 0.403, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 199.8}
+{"branch": 42, "from_bus": 26, "to_bus": 28, "end": "to", "fault_bus": 28, "sim_cct_s": 0.43, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 205.2}
+{"branch": 43, "from_bus": 26, "to_bus": 29, "end": "from", "fault_bus": 26, "sim_cct_s": 0.39, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 192.4}
+{"branch": 43, "from_bus": 26, "to_bus": 29, "end": "to", "fault_bus": 29, "sim_cct_s": 0.305, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 187.1}
+{"branch": 44, "from_bus": 28, "to_bus": 29, "end": "from", "fault_bus": 28, "sim_cct_s": 0.399, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 155, "seconds": 205.9}
+{"branch": 44, "from_bus": 28, "to_bus": 29, "end": "to", "fault_bus": 29, "sim_cct_s": 0.295, "capped_at_fault_horizon": false, "non_monotone_on_grid": false, "n_sims": 154, "seconds": 180.8}
+1 29 28 29 0.295
+2 29 26 29 0.305
+3 26 26 29 0.39
+4 28 28 29 0.399
+5 26 26 28 0.403
+6 26 25 26 0.418
+7 28 26 28 0.43
+8 26 26 27 0.444
+9 6 6 11 0.474
+10 25 25 26 0.495
