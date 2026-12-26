@@ -76,7 +76,9 @@ margin +1.2e-6 to +9.6e-5 (`results/e13/quad_check.json`).
 What this is and isn't: a real, sound 10-D certificate of the same decrease condition the neural rungs use, but small
 (at 10-D the set reaches about a tenth of the half-width). The neural work is now about growing it: train
 V = e^T P e + (learned correction) in the ROA form, starting from a V that is already certified on this ellipsoid, and
-verify the larger sublevel set. The quadratic set is the floor every neural result has to beat at each dimension.
+verify the larger sublevel set. The quadratic set is the floor every neural result has to beat at each dimension. Searching the Lyapunov weight Q
+(`quad_opt.py`, 4,000 diagonal draws per slice) gave no larger set than Q = I on any slice, so the limit is the
+remainder bound, not the choice of Q; growth has to come from the learned correction (`results/e13/quad_opt.json`).
 
 ## The plan
 
