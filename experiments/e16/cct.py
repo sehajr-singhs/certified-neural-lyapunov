@@ -22,16 +22,17 @@ d0, om0 = L.d0, L.om0
 DT = 1e-3
 
 
-def f(X, Fm, Gm):
+def f(X, Fm, Gm, Pmv=None):
+    Pmv = Pm if Pmv is None else Pmv
     d, w = X[:, :n], X[:, n:]
     dij = d[:, :, None] - d[:, None, :]
     Pe = (Fm * np.sin(dij)).sum(-1) + (Gm * (np.cos(dij) - np.eye(n))).sum(-1)
     u = np.clip(coff * w, -umax, umax)
-    return np.concatenate([2 * np.pi * w, (Pm - u - Pe) / M], 1)
+    return np.concatenate([2 * np.pi * w, (Pmv - u - Pe) / M], 1)
 
 
-def rk4(X, Fm, Gm, dt=DT):
-    a = f(X, Fm, Gm); b = f(X + dt / 2 * a, Fm, Gm); c = f(X + dt / 2 * b, Fm, Gm); e = f(X + dt * c, Fm, Gm)
+def rk4(X, Fm, Gm, dt=DT, Pmv=None):
+    a = f(X, Fm, Gm, Pmv); b = f(X + dt / 2 * a, Fm, Gm, Pmv); c = f(X + dt / 2 * b, Fm, Gm, Pmv); e = f(X + dt * c, Fm, Gm, Pmv)
     return X + dt / 6 * (a + 2 * b + 2 * c + e)
 
 
@@ -41,11 +42,14 @@ def err(X, dref):
 
 
 def fault_traj(kf, T=1.5):
+    # E_k = 0: every coupling of machine k vanishes, and its self term |E_k|^2 G_kk, which src/data.py folds into
+    # Pm_k = P_g,k - |E_k|^2 G_kk, must be added back (fixed 2026-12-26; before, the faulted machine was under-accelerated)
     Fm, Gm = F.copy(), G.copy(); Fm[kf, :] = Fm[:, kf] = 0; Gm[kf, :] = Gm[:, kf] = 0
+    Pmf = Pm.copy(); Pmf[kf] += G[kf, kf]
     X = np.concatenate([d0, np.full(n, om0)])[None]
     out = [X[0].copy()]
     for _ in range(int(round(T / DT))):
-        X = rk4(X, Fm, Gm); out.append(X[0].copy())
+        X = rk4(X, Fm, Gm, Pmv=Pmf); out.append(X[0].copy())
     return np.array(out)
 
 

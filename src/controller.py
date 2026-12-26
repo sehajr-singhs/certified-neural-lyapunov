@@ -48,7 +48,9 @@ class StackedReLU(nn.Module):
         self.m = internal_units
         self.register_buffer("max_action", torch.as_tensor(system["max_action"], dtype=torch.float32))
         # her band-recover matrices make the stacked relus a monotone piecewise line
-        w_recover = torch.tril(-torch.ones(self.m, self.m), diagonal=1) + 2 * torch.eye(self.m)
+        # tf.linalg.band_part(-ones, 0, 1) keeps only the diagonal and the first SUPERdiagonal (fixed 2026-12-26:
+        # the earlier torch.tril(..., diagonal=1) kept the whole lower triangle, which breaks monotonicity)
+        w_recover = torch.triu(torch.tril(-torch.ones(self.m, self.m), diagonal=1), diagonal=0) + 2 * torch.eye(self.m)
         b_recover = torch.triu(torch.ones(self.m, self.m), diagonal=0) - torch.eye(self.m)
         self.register_buffer("w_recover", w_recover)
         self.register_buffer("b_recover", b_recover)
