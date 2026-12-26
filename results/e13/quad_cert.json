@@ -1,0 +1,220 @@
+[
+ {
+  "buses": [
+   5
+  ],
+  "dim": 2,
+  "ok": true,
+  "rho": 0.005225672807065083,
+  "r_star": 0.2877886208283824,
+  "a": 5.512764909277939,
+  "max_extent_frac_of_half": 0.6600904339188237,
+  "min_extent_frac_of_half": 0.5743437241685444,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 0.24254364683333843,
+  "lam_min_P": 0.06309500485322958,
+  "lam_max_P": 0.315156968207505
+ },
+ {
+  "buses": [
+   5,
+   9
+  ],
+  "dim": 4,
+  "ok": true,
+  "rho": 0.0019750344188631855,
+  "r_star": 0.17700218332732492,
+  "a": 8.025327853947068,
+  "max_extent_frac_of_half": 0.4058780999082511,
+  "min_extent_frac_of_half": 0.35053318240508313,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 0.003721982499615939,
+  "lam_min_P": 0.06304017667158907,
+  "lam_max_P": 0.3519885995628175
+ },
+ {
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "dim": 6,
+  "ok": true,
+  "rho": 0.00045167948433895736,
+  "r_star": 0.0851436694420794,
+  "a": 14.9573005340609,
+  "max_extent_frac_of_half": 0.19334143016387337,
+  "min_extent_frac_of_half": 0.14844753174500253,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 1.1731017343778654e-06,
+  "lam_min_P": 0.062305392875216886,
+  "lam_max_P": 0.3926127701078253
+ },
+ {
+  "buses": [
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 8,
+  "ok": true,
+  "rho": 0.0002550595260122486,
+  "r_star": 0.06400384724287732,
+  "a": 18.96838901433191,
+  "max_extent_frac_of_half": 0.14525659058224827,
+  "min_extent_frac_of_half": 0.10810776767847893,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 5.303347101085889e-10,
+  "lam_min_P": 0.06226290622651316,
+  "lam_max_P": 0.4118446953078979
+ },
+ {
+  "buses": [
+   2,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 0.00015211727488669235,
+  "r_star": 0.0543086744606265,
+  "a": 21.422917749217557,
+  "max_extent_frac_of_half": 0.12763220401425943,
+  "min_extent_frac_of_half": 0.08352566619782677,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 1.090729391302019e-13,
+  "lam_min_P": 0.051575106193847975,
+  "lam_max_P": 0.4297562298921894
+ },
+ {
+  "buses": [
+   3,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 0.00017814987365073222,
+  "r_star": 0.05353839347786137,
+  "a": 21.60648325996058,
+  "max_extent_frac_of_half": 0.12142160904006334,
+  "min_extent_frac_of_half": 0.09040502096459055,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 1.9307841602438984e-13,
+  "lam_min_P": 0.06215196276508755,
+  "lam_max_P": 0.4322356498138786
+ },
+ {
+  "buses": [
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 0.00014243205354608608,
+  "r_star": 0.04787776897343776,
+  "a": 23.011103517959743,
+  "max_extent_frac_of_half": 0.10843232228475952,
+  "min_extent_frac_of_half": 0.078560049417246,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 4.837608330139216e-14,
+  "lam_min_P": 0.06213551843869753,
+  "lam_max_P": 0.4538356975739867
+ },
+ {
+  "buses": [
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 0.00014601194520167692,
+  "r_star": 0.04855755963654639,
+  "a": 23.313517397077298,
+  "max_extent_frac_of_half": 0.11145187055845553,
+  "min_extent_frac_of_half": 0.08182123221630537,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 7.98609262344886e-14,
+  "lam_min_P": 0.06192623582753773,
+  "lam_max_P": 0.44167757535670454
+ },
+ {
+  "buses": [
+   1,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 3.0985365394366478e-06,
+  "r_star": 0.018615665811220834,
+  "a": 23.706355459380717,
+  "max_extent_frac_of_half": 0.04626885554463677,
+  "min_extent_frac_of_half": 0.008875288204190495,
+  "inside_box": true,
+  "droop_unsaturated": false,
+  "box_volume_share": 4.901540280535885e-22,
+  "lam_min_P": 0.008941275448875047,
+  "lam_max_P": 1.1329914653684825
+ },
+ {
+  "buses": [
+   4,
+   5,
+   8,
+   9,
+   10
+  ],
+  "dim": 10,
+  "ok": true,
+  "rho": 4.407514099295122e-06,
+  "r_star": 0.008418982807013477,
+  "a": 21.335387787809374,
+  "max_extent_frac_of_half": 0.019104377789252846,
+  "min_extent_frac_of_half": 0.0041109771964867895,
+  "inside_box": true,
+  "droop_unsaturated": true,
+  "box_volume_share": 2.6437563271988616e-22,
+  "lam_min_P": 0.06218340010728461,
+  "lam_max_P": 2.7836193116727466
+ },
+ {
+  "buses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "dim": 20,
+  "ok": false,
+  "reason": "A + beta/2 I not Hurwitz on this slice",
+  "max_real": 0.5000000000000009
+ }
+]

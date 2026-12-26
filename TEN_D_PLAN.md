@@ -50,6 +50,34 @@ can help a net that fails at the equilibrium, which matches E12's negative Prop-
 (`results/e13/rho_probe_6d_cui1_final.json`). So the two classes fail for different reasons: the metric class fails
 on shape (fixable by the ROA objective), cui1 fails locally (fixable only by step 2 below, or not at all).
 
+## Step 2 done first: a sound certificate at every rung up to 10-D (E13b, Dec 25)
+
+`experiments/e13/quad_cert.py`: V = e^T P e from the shifted Lyapunov equation (A + beta/2 I)^T P + P (A + beta/2 I) = -I
+on the active block, with the sin/cos Taylor remainder bounded in closed form (|r_i| <= (1/2M_i) sum_j (|F_ij|+|G_ij|)
+(e_di - e_dj)^2). It proves Prop 2 at beta = 1 on the whole sublevel set {V <= rho}, with no verifier and no hole, at
+any dimension. `results/e13/quad_cert.json`:
+
+| slice | dim | certified rho | extent (fraction of half-width) | inside box | droop unsaturated |
+|---|---|---|---|---|---|
+| 5 | 2 | 5.23e-3 | 0.57 to 0.66 | yes | yes |
+| 5, 9 | 4 | 1.98e-3 | 0.35 to 0.41 | yes | yes |
+| 4, 5, 9 | 6 | 4.52e-4 | 0.15 to 0.19 | yes | yes |
+| 4, 5, 8, 9 | 8 | 2.55e-4 | 0.11 to 0.15 | yes | yes |
+| 3, 4, 5, 8, 9 | 10 | 1.78e-4 | 0.09 to 0.12 | yes | yes |
+| 2 / 6 / 7 as the fifth bus | 10 | 1.42e-4 to 1.52e-4 | 0.08 to 0.13 | yes | yes |
+| 10 as the fifth bus | 10 | 4.41e-6 | 0.004 to 0.02 | yes | yes |
+| 1 as the fifth bus | 10 | 3.10e-6 | 0.009 to 0.05 | yes | **no**: droop saturates, not valid |
+| all ten | 20 | none | the full state has the rotational zero mode; needs reduced coordinates | | |
+
+`experiments/e13/quad_check.py` checks each one independently with the repo's own `SwingDynamics` and `LinearDroop`
+(saturation included): 200,000 random states inside each set plus 50,000 on its boundary, no violation, minimum Prop-2
+margin +1.2e-6 to +9.6e-5 (`results/e13/quad_check.json`).
+
+What this is and isn't: a real, sound 10-D certificate of the same decrease condition the neural rungs use, but small
+(at 10-D the set reaches about a tenth of the half-width). The neural work is now about growing it: train
+V = e^T P e + (learned correction) in the ROA form, starting from a V that is already certified on this ellipsoid, and
+verify the larger sublevel set. The quadratic set is the floor every neural result has to beat at each dimension.
+
 ## The plan
 
 **1. Train in the ROA form (the main change).** Replace box-wide decrease with the sublevel-set objective:

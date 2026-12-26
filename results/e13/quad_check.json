@@ -1,0 +1,122 @@
+[
+ {
+  "buses": [
+   5
+  ],
+  "dim": 2,
+  "min_prop2_F": 2.1923272406337066e-07,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   5,
+   9
+  ],
+  "dim": 4,
+  "min_prop2_F": 2.305987962491909e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   4,
+   5,
+   9
+  ],
+  "dim": 6,
+  "min_prop2_F": 6.234769523230356e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 8,
+  "min_prop2_F": 5.35635041815975e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   2,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "min_prop2_F": 7.589612824455077e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   3,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "min_prop2_F": 7.827696789551448e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "dim": 10,
+  "min_prop2_F": 9.223979638005437e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "dim": 10,
+  "min_prop2_F": 9.594476524298291e-05,
+  "violations": false,
+  "droop_unsaturated": true
+ },
+ {
+  "buses": [
+   1,
+   4,
+   5,
+   8,
+   9
+  ],
+  "dim": 10,
+  "min_prop2_F": 1.536518696311241e-06,
+  "violations": false,
+  "droop_unsaturated": false
+ },
+ {
+  "buses": [
+   4,
+   5,
+   8,
+   9,
+   10
+  ],
+  "dim": 10,
+  "min_prop2_F": 1.174066642017688e-06,
+  "violations": false,
+  "droop_unsaturated": true
+ }
+]
