@@ -1,0 +1,248 @@
+{
+ "tag": "wa_k20_d0.5_w4",
+ "K": "/kaggle/working/run/w/results/e22/wa_k20_d0.5_w4_K.npy",
+ "P": "/kaggle/working/run/w/results/e22/wa_k20_d0.5_w4_P.npy",
+ "rows": [
+  {
+   "bus": 1,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.455
+  },
+  {
+   "bus": 2,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.156
+  },
+  {
+   "bus": 3,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.158
+  },
+  {
+   "bus": 4,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.176
+  },
+  {
+   "bus": 5,
+   "sim_cct_s": 0.6890000000000001,
+   "sim_capped": false,
+   "cert_cct_s": 0.162
+  },
+  {
+   "bus": 6,
+   "sim_cct_s": 0.5700000000000001,
+   "sim_capped": false,
+   "cert_cct_s": 0.154
+  },
+  {
+   "bus": 7,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.233
+  },
+  {
+   "bus": 8,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.218
+  },
+  {
+   "bus": 9,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 1.0
+  },
+  {
+   "bus": 10,
+   "sim_cct_s": 0.634,
+   "sim_capped": false,
+   "cert_cct_s": 0.181
+  },
+  {
+   "bus": 11,
+   "sim_cct_s": 0.894,
+   "sim_capped": false,
+   "cert_cct_s": 0.195
+  },
+  {
+   "bus": 12,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 1.0
+  },
+  {
+   "bus": 13,
+   "sim_cct_s": 0.929,
+   "sim_capped": false,
+   "cert_cct_s": 0.209
+  },
+  {
+   "bus": 14,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.203
+  },
+  {
+   "bus": 15,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.226
+  },
+  {
+   "bus": 16,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.134
+  },
+  {
+   "bus": 17,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.178
+  },
+  {
+   "bus": 18,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.198
+  },
+  {
+   "bus": 19,
+   "sim_cct_s": 0.587,
+   "sim_capped": false,
+   "cert_cct_s": 0.153
+  },
+  {
+   "bus": 20,
+   "sim_cct_s": 0.737,
+   "sim_capped": false,
+   "cert_cct_s": 0.219
+  },
+  {
+   "bus": 21,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.223
+  },
+  {
+   "bus": 22,
+   "sim_cct_s": 0.669,
+   "sim_capped": false,
+   "cert_cct_s": 0.181
+  },
+  {
+   "bus": 23,
+   "sim_cct_s": 0.812,
+   "sim_capped": false,
+   "cert_cct_s": 0.197
+  },
+  {
+   "bus": 24,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.192
+  },
+  {
+   "bus": 25,
+   "sim_cct_s": 0.587,
+   "sim_capped": false,
+   "cert_cct_s": 0.161
+  },
+  {
+   "bus": 26,
+   "sim_cct_s": 0.61,
+   "sim_capped": false,
+   "cert_cct_s": 0.2
+  },
+  {
+   "bus": 27,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 1.0
+  },
+  {
+   "bus": 28,
+   "sim_cct_s": 0.861,
+   "sim_capped": false,
+   "cert_cct_s": 0.23900000000000002
+  },
+  {
+   "bus": 29,
+   "sim_cct_s": 0.481,
+   "sim_capped": false,
+   "cert_cct_s": 0.171
+  },
+  {
+   "bus": 30,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.17400000000000002
+  },
+  {
+   "bus": 31,
+   "sim_cct_s": 0.526,
+   "sim_capped": false,
+   "cert_cct_s": 0.182
+  },
+  {
+   "bus": 32,
+   "sim_cct_s": 0.605,
+   "sim_capped": false,
+   "cert_cct_s": 0.199
+  },
+  {
+   "bus": 33,
+   "sim_cct_s": 0.508,
+   "sim_capped": false,
+   "cert_cct_s": 0.162
+  },
+  {
+   "bus": 34,
+   "sim_cct_s": 0.6880000000000001,
+   "sim_capped": false,
+   "cert_cct_s": 0.22
+  },
+  {
+   "bus": 35,
+   "sim_cct_s": 0.631,
+   "sim_capped": false,
+   "cert_cct_s": 0.197
+  },
+  {
+   "bus": 36,
+   "sim_cct_s": 0.6940000000000001,
+   "sim_capped": false,
+   "cert_cct_s": 0.212
+  },
+  {
+   "bus": 37,
+   "sim_cct_s": 0.594,
+   "sim_capped": false,
+   "cert_cct_s": 0.183
+  },
+  {
+   "bus": 38,
+   "sim_cct_s": 0.454,
+   "sim_capped": false,
+   "cert_cct_s": 0.163
+  },
+  {
+   "bus": 39,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "cert_cct_s": 0.234
+  }
+ ],
+ "summary": {
+  "min_cert_s": 0.134,
+  "median_sim_s": 0.894,
+  "min_sim_s": 0.454,
+  "n_capped": 18
+ },
+ "seconds": 749.3
+}

@@ -1,0 +1,9 @@
+{
+ "beta": 0.1,
+ "kmax": 0.0,
+ "d0": 0.5,
+ "wv_factor": 4.0,
+ "solve": {
+  "status": "error Solver 'CLARABEL' failed. Try another solver, or solve with "
+ }
+}
