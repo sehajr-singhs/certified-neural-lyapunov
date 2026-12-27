@@ -1,0 +1,92 @@
+{
+ "tag": "wa_k20_d0.5_w4",
+ "beta": 0.1,
+ "gamma_proved": 0.8046875,
+ "log": [
+  {
+   "gamma": 0.5,
+   "feasible": true,
+   "proved": true,
+   "verify": {
+    "lmi_neg_def": true,
+    "pivots": 129,
+    "P_pos_def": true,
+    "boxes_ok": true,
+    "lmi_max_eig": -1.325323325148165e-07
+   },
+   "seconds": 316.3
+  },
+  {
+   "gamma": 10.25,
+   "feasible": false,
+   "proved": false,
+   "verify": null,
+   "seconds": 203.9
+  },
+  {
+   "gamma": 5.375,
+   "feasible": false,
+   "proved": false,
+   "verify": null,
+   "seconds": 196.3
+  },
+  {
+   "gamma": 2.9375,
+   "feasible": false,
+   "proved": false,
+   "verify": null,
+   "seconds": 191.0
+  },
+  {
+   "gamma": 1.71875,
+   "feasible": false,
+   "proved": false,
+   "verify": null,
+   "seconds": 212.2
+  },
+  {
+   "gamma": 1.109375,
+   "feasible": false,
+   "proved": false,
+   "verify": null,
+   "seconds": 341.6
+  },
+  {
+   "gamma": 0.8046875,
+   "feasible": true,
+   "proved": true,
+   "verify": {
+    "lmi_neg_def": true,
+    "pivots": 129,
+    "P_pos_def": true,
+    "boxes_ok": true,
+    "lmi_max_eig": -1.429500762002308e-07
+   },
+   "seconds": 278.5
+  }
+ ],
+ "rel_angle_extent_rad": [
+  0.358,
+  0.3539,
+  0.356,
+  0.364,
+  0.351,
+  0.3597,
+  0.3371,
+  0.3483,
+  0.2557
+ ],
+ "freq_extent_hz": [
+  0.1963,
+  0.6629,
+  0.6156,
+  0.6665,
+  0.6396,
+  0.6338,
+  0.7037,
+  0.6911,
+  0.6498,
+  0.1581
+ ],
+ "logdet_Pinv": -35.29913576510099
+}
