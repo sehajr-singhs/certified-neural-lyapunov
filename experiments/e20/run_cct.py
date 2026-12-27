@@ -17,10 +17,11 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 
 JOBS = {
     "full": dict(kind="full", droop_T1=None),            # MATPOWER case39 + shipped GENROU/IEEEX1/IEEEST/TGOV1N, Sn = 1000
-    "droop": dict(kind="full_nogov", droop_T1=0.005),     # same, governors replaced by OUR droop (TGOV1N, lag 5 ms)
+    "droop": dict(kind="full_nogov_xd2", droop_T1=0.005), # full_xd2 with governors replaced by OUR droop (TGOV1N, lag 5 ms)
     "classical": dict(kind="classical", droop_T1=0.005),  # GENCLS replica of our classical model + OUR droop
     "shipped": dict(kind="shipped", droop_T1=None),       # ieee39_full.xlsx as shipped (own dispatch, Sn), Toggler off
-    "full_xd2": dict(kind="full_xd2", droop_T1=None),     # "full" with xd2 = xq2 = 0.75 x'_d (sensitivity, my choice)
+    "full_xd2": dict(kind="full_xd2", droop_T1=None),     # "full" with xd2 = xq2 = 0.75 x'_d (my choice, see build.py)
+    "full_xd2_06": dict(kind="full_xd2_06", droop_T1=None),  # same with xd2 = xq2 = 0.6 x'_d
 }
 JOB = os.environ.get("E20_JOB", "full")
 CCT = json.load(open(os.path.join(ROOT, "results", "e16", "cct_bus.json")))

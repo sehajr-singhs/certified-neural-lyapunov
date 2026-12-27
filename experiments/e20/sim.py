@@ -130,6 +130,10 @@ def make(kind, bus=None, tcl=None, droop=None, shipped_toggle_off=True):
             B.add_full_dynamics(ss, gov=False)
         elif kind == "full_xd2":
             B.add_full_dynamics(ss, xd2_frac=0.75)
+        elif kind == "full_xd2_06":
+            B.add_full_dynamics(ss, xd2_frac=0.6)
+        elif kind == "full_nogov_xd2":
+            B.add_full_dynamics(ss, gov=False, xd2_frac=0.75)
         else:
             raise ValueError(kind)
     if droop is not None:
@@ -167,13 +171,20 @@ def run(ss, t_end=T_END, dt=DT):
     x = np.asarray(ts.x)
     d = x[:, g.delta.a]; w = x[:, g.omega.a]
     M = g.M.v
-    vpost = None
+    vpost = None; persist = False
     if ss.Fault.n:
         tc = float(ss.Fault.tc.v[0]); y = np.asarray(ts.y)
         k = int(np.searchsorted(t, tc + 1e-9))
         if k < len(t):
             vpost = float(np.min(y[k, ss.Bus.v.a]))
-    return dict(ok=True, v_faultbus_post=vpost, init_ok=init_ok, t=t, delta=d, omega=w, M=M, wall=time.time() - t0,
+            # persistent collapse: some bus at |V| < 1e-3 for >= 5 consecutive stored steps after clearance (the
+            # spurious polar-form solution; a genuine pole slip passes through low voltage only momentarily)
+            low = (np.abs(y[k:, ss.Bus.v.a]) < 1e-3)
+            run_ = np.zeros(low.shape[1], int); best = 0
+            for row in low:
+                run_ = np.where(row, run_ + 1, 0); best = max(best, int(run_.max()))
+            persist = best >= 5
+    return dict(ok=True, v_faultbus_post=vpost, v_collapse_persistent=persist, init_ok=init_ok, t=t, delta=d, omega=w, M=M, wall=time.time() - t0,
                 t_reached=float(t[-1]), busted=bool(getattr(ss.TDS, "busted", False)))
 
 
@@ -200,7 +211,8 @@ def judge(r, t_end=T_END):
                 angle_ok=bool(max_spread < ANG_LIM), settled=bool(rel < W_TOL), final_relangle_dev_deg=rel_dev,
                 pre_spread_deg=float(np.degrees(spread[0])) if finite else None, t_reached=r["t_reached"],
                 v_faultbus_post=r.get("v_faultbus_post"),
-                spurious_clear=bool(r.get("v_faultbus_post") is not None and abs(r["v_faultbus_post"]) < V_SPURIOUS))
+                spurious_clear=bool((r.get("v_faultbus_post") is not None and abs(r["v_faultbus_post"]) < V_SPURIOUS)
+                                    or r.get("v_collapse_persistent", False)))
 
 
 def trial(kind, bus, tcl, droop=None):
