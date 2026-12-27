@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "full",
+  "fault_bus": 30,
+  "machine": 1,
+  "tcl": 0.324,
+  "speed_dev_at_clearing_hz": -0.35066328077610454,
+  "min_speed_dev_during_fault_hz": -1.0495579211308192,
+  "max_speed_dev_during_fault_hz": -0.005985475900829318,
+  "decelerates": true
+ },
+ {
+  "kind": "full_xd2",
+  "fault_bus": 30,
+  "machine": 1,
+  "tcl": 0.324,
+  "speed_dev_at_clearing_hz": 0.46576453190882994,
+  "min_speed_dev_during_fault_hz": 7.845261789540814e-05,
+  "max_speed_dev_during_fault_hz": 0.46576453190882994,
+  "decelerates": false
+ },
+ {
+  "kind": "full",
+  "fault_bus": 33,
+  "machine": 4,
+  "tcl": 0.15,
+  "speed_dev_at_clearing_hz": -2.094027424787417,
+  "min_speed_dev_during_fault_hz": -2.82734578631894,
+  "max_speed_dev_during_fault_hz": -0.011089220532214394,
+  "decelerates": true
+ },
+ {
+  "kind": "full_xd2",
+  "fault_bus": 33,
+  "machine": 4,
+  "tcl": 0.15,
+  "speed_dev_at_clearing_hz": 0.9056052677510662,
+  "min_speed_dev_during_fault_hz": 0.0003189082246413122,
+  "max_speed_dev_during_fault_hz": 0.9056052677510662,
+  "decelerates": false
+ },
+ {
+  "kind": "full",
+  "fault_bus": 34,
+  "machine": 5,
+  "tcl": 0.103,
+  "speed_dev_at_clearing_hz": -8.079008093905895,
+  "min_speed_dev_during_fault_hz": -8.079008093905895,
+  "max_speed_dev_during_fault_hz": -0.010346788549175923,
+  "decelerates": true
+ },
+ {
+  "kind": "full_xd2",
+  "fault_bus": 34,
+  "machine": 5,
+  "tcl": 0.103,
+  "speed_dev_at_clearing_hz": 0.5758486827916665,
+  "min_speed_dev_during_fault_hz": 0.0002913637240142819,
+  "max_speed_dev_during_fault_hz": 0.5758486827916665,
+  "decelerates": false
+ },
+ {
+  "kind": "full",
+  "fault_bus": 38,
+  "machine": 9,
+  "tcl": 0.083,
+  "speed_dev_at_clearing_hz": -0.9244486148449371,
+  "min_speed_dev_during_fault_hz": -1.2250421128658195,
+  "max_speed_dev_during_fault_hz": -0.0068057740970584035,
+  "decelerates": true
+ },
+ {
+  "kind": "full_xd2",
+  "fault_bus": 38,
+  "machine": 9,
+  "tcl": 0.083,
+  "speed_dev_at_clearing_hz": 0.5760178202760047,
+  "min_speed_dev_during_fault_hz": 0.0003523816844719363,
+  "max_speed_dev_during_fault_hz": 0.5766467744144821,
+  "decelerates": false
+ }
+]
