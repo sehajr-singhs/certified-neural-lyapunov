@@ -2,6 +2,32 @@
  "method": "E19: computer-assisted proof of critical clearing times for bolted faults at the NE39 buses.\n\nFor bus b and clearing time t_c = m / 1024 s (dyadic, so every step length and their sum are exact floats):\n  1. validated enclosure of the fault-on trajectory from the pre-fault equilibrium point (lure_q d0, om0) over [0, t_c]\n     (integ.Lohner, base step 2^-8 s halved on demand, the same fault-on (F, G, Pm) as e16/cct_bus.py);\n  2. validated enclosure of the post-fault (pre-fault network, the certified system) trajectory from that set, with\n     adaptive steps, until the rigorous upper bound of e^T P e over the enclosure is < 1 for one of the proved\n     invariant sets S_P (P = adapt_P_b0.1_d0.7_w0.6_aw, adapt_P_b1_d0.5_w0.1_aw). Then by invariance of S_P the system\n     recovers: a proof for (b, t_c).\n  3. bisection on m between the last fault-on grid time whose enclosure is already in S (trivially proved) and\n     ceil(1024 * (sim_cct + 4 ms)) (16 buses whose simulated CCT is capped at the 1 s horizon are searched up to 1 s).\nBisection presumes monotonicity only to SEARCH; the reported value is a single t_c that was actually proved.\nPer-bus JSON in results/e19/bus/, summary in results/e19/cct19.json.\n",
  "rows": [
   {
+   "bus": 1,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.667,
+   "e16_ratio": 0.667,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 0.0605926513671875,
+   "seconds": null
+  },
+  {
+   "bus": 2,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.157,
+   "e16_ratio": 0.157,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 2.0468368530273438,
+   "seconds": null
+  },
+  {
    "bus": 3,
    "sim_cct_s": 1.0,
    "sim_capped": true,
@@ -65,6 +91,45 @@
    "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
    "t_enter_post_s": 1.394500732421875,
    "seconds": 206.5
+  },
+  {
+   "bus": 8,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.167,
+   "e16_ratio": 0.167,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.502410888671875,
+   "seconds": null
+  },
+  {
+   "bus": 9,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.516,
+   "e16_ratio": 0.516,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 0.44921875,
+   "seconds": null
+  },
+  {
+   "bus": 10,
+   "sim_cct_s": 0.553,
+   "sim_capped": false,
+   "proved_cct_s": 0.552734375,
+   "first_unproved_s": 0.5537109375,
+   "ratio": 0.999519665461121,
+   "e16_cert_s": 0.14200000000000002,
+   "e16_ratio": 0.25678119349005424,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.739349365234375,
+   "seconds": null
   },
   {
    "bus": 11,
@@ -132,6 +197,58 @@
    "seconds": 46.5
   },
   {
+   "bus": 16,
+   "sim_cct_s": 0.716,
+   "sim_capped": false,
+   "proved_cct_s": 0.7158203125,
+   "first_unproved_s": 0.716796875,
+   "ratio": 0.9997490398044693,
+   "e16_cert_s": 0.093,
+   "e16_ratio": 0.1298882681564246,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 3.4802093505859375,
+   "seconds": null
+  },
+  {
+   "bus": 17,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.109,
+   "e16_ratio": 0.109,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 2.01239013671875,
+   "seconds": null
+  },
+  {
+   "bus": 18,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.138,
+   "e16_ratio": 0.138,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.61822509765625,
+   "seconds": null
+  },
+  {
+   "bus": 19,
+   "sim_cct_s": 0.507,
+   "sim_capped": false,
+   "proved_cct_s": 0.5068359375,
+   "first_unproved_s": 0.5078125,
+   "ratio": 0.9996764053254438,
+   "e16_cert_s": 0.122,
+   "e16_ratio": 0.24063116370808676,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 2.1567230224609375,
+   "seconds": null
+  },
+  {
    "bus": 20,
    "sim_cct_s": 0.586,
    "sim_capped": false,
@@ -156,6 +273,32 @@
    "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
    "t_enter_post_s": 1.708221435546875,
    "seconds": 86.5
+  },
+  {
+   "bus": 22,
+   "sim_cct_s": 0.5630000000000001,
+   "sim_capped": false,
+   "proved_cct_s": 0.5634765625,
+   "first_unproved_s": 0.564453125,
+   "ratio": 1.000846469804618,
+   "e16_cert_s": 0.127,
+   "e16_ratio": 0.2255772646536412,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 2.035736083984375,
+   "seconds": null
+  },
+  {
+   "bus": 23,
+   "sim_cct_s": 0.683,
+   "sim_capped": false,
+   "proved_cct_s": 0.6826171875,
+   "first_unproved_s": 0.68359375,
+   "ratio": 0.9994395131771595,
+   "e16_cert_s": 0.137,
+   "e16_ratio": 0.2005856515373353,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 2.238067626953125,
+   "seconds": null
   },
   {
    "bus": 24,
@@ -249,6 +392,19 @@
    "seconds": 45.2
   },
   {
+   "bus": 31,
+   "sim_cct_s": 0.447,
+   "sim_capped": false,
+   "proved_cct_s": 0.447265625,
+   "first_unproved_s": 0.4482421875,
+   "ratio": 1.0005942393736018,
+   "e16_cert_s": 0.18,
+   "e16_ratio": 0.40268456375838924,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.89483642578125,
+   "seconds": null
+  },
+  {
    "bus": 32,
    "sim_cct_s": 0.508,
    "sim_capped": false,
@@ -260,6 +416,19 @@
    "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
    "t_enter_post_s": 2.070770263671875,
    "seconds": 544.3
+  },
+  {
+   "bus": 33,
+   "sim_cct_s": 0.462,
+   "sim_capped": false,
+   "proved_cct_s": 0.4619140625,
+   "first_unproved_s": 0.462890625,
+   "ratio": 0.999813988095238,
+   "e16_cert_s": 0.15,
+   "e16_ratio": 0.3246753246753247,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.97857666015625,
+   "seconds": null
   },
   {
    "bus": 34,
@@ -325,15 +494,28 @@
    "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
    "t_enter_post_s": 2.32305908203125,
    "seconds": 500.2
+  },
+  {
+   "bus": 39,
+   "sim_cct_s": 1.0,
+   "sim_capped": true,
+   "proved_cct_s": 1.0,
+   "first_unproved_s": null,
+   "ratio": 1.0,
+   "e16_cert_s": 0.297,
+   "e16_ratio": 0.297,
+   "cert_used": "adapt_P_b0.1_d0.7_w0.6_aw.npy",
+   "t_enter_post_s": 1.0961761474609375,
+   "seconds": null
   }
  ],
  "summary": {
-  "n_buses": 25,
-  "n_uncapped": 16,
-  "median_ratio_uncapped": 1.0003528914777138,
+  "n_buses": 39,
+  "n_uncapped": 23,
+  "median_ratio_uncapped": 1.0002162629757787,
   "min_ratio_uncapped": 0.9993696921443737,
-  "median_e16_ratio_uncapped": 0.2941236691236691,
+  "median_e16_ratio_uncapped": 0.2747440273037543,
   "median_ratio_all": 1.0,
-  "n_capped_proved_to_1s": 9
+  "n_capped_proved_to_1s": 16
  }
 }

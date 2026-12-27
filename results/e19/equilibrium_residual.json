@@ -1,0 +1,6 @@
+{
+ "max_abs_Mi_wdot_upper": 5.5851089057094814e-14,
+ "max_abs_ddot_upper": 1.0102641481763723e-13,
+ "om0": 1.6078853301079257e-14,
+ "note": "delta' = 2 pi om0 is the common drift; e coordinates remove it"
+}

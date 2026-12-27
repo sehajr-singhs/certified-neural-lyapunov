@@ -1,0 +1,28 @@
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+{"bus": 3, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 4, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 5, "proved_cct_s": 0.578125, "stable_at_proved": true, "sim_cct_e16_s": 0.578, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.578857421875, "ratio_to_fine_sim": 0.9987347110923661}
+{"bus": 6, "proved_cct_s": 0.4970703125, "stable_at_proved": true, "sim_cct_e16_s": 0.497, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.4979248046875, "ratio_to_fine_sim": 0.9982838931110566}
+{"bus": 7, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 11, "proved_cct_s": 0.7216796875, "stable_at_proved": true, "sim_cct_e16_s": 0.721, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.72186279296875, "ratio_to_fine_sim": 0.9997463431132155}
+{"bus": 12, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 13, "proved_cct_s": 0.7392578125, "stable_at_proved": true, "sim_cct_e16_s": 0.739, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.7398681640625, "ratio_to_fine_sim": 0.9991750536215146}
+{"bus": 14, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 15, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 20, "proved_cct_s": 0.5859375, "stable_at_proved": true, "sim_cct_e16_s": 0.586, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.58660888671875, "ratio_to_fine_sim": 0.9988554780980127}
+{"bus": 21, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 24, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 25, "proved_cct_s": 0.5068359375, "stable_at_proved": true, "sim_cct_e16_s": 0.507, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.50775146484375, "ratio_to_fine_sim": 0.998196898665705}
+{"bus": 26, "proved_cct_s": 0.4443359375, "stable_at_proved": true, "sim_cct_e16_s": 0.444, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.4449462890625, "ratio_to_fine_sim": 0.9986282578875172}
+{"bus": 27, "proved_cct_s": 0.9853515625, "stable_at_proved": true, "sim_cct_e16_s": 0.985, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.98565673828125, "ratio_to_fine_sim": 0.9996903833054678}
+{"bus": 28, "proved_cct_s": 0.486328125, "stable_at_proved": true, "sim_cct_e16_s": 0.486, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.48663330078125, "ratio_to_fine_sim": 0.9993728834817509}
+{"bus": 29, "proved_cct_s": 0.3515625, "stable_at_proved": true, "sim_cct_e16_s": 0.35100000000000003, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.35186767578125, "ratio_to_fine_sim": 0.9991326973113617}
+{"bus": 30, "proved_cct_s": 1.0, "stable_at_proved": true, "sim_cct_e16_s": 1.0}
+{"bus": 32, "proved_cct_s": 0.5087890625, "stable_at_proved": true, "sim_cct_e16_s": 0.508, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.50885009765625, "ratio_to_fine_sim": 0.9998800527767783}
+{"bus": 34, "proved_cct_s": 0.529296875, "stable_at_proved": true, "sim_cct_e16_s": 0.529, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.52947998046875, "ratio_to_fine_sim": 0.9996541786743516}
+{"bus": 35, "proved_cct_s": 0.5283203125, "stable_at_proved": true, "sim_cct_e16_s": 0.528, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.528564453125, "ratio_to_fine_sim": 0.9995381062355658}
+{"bus": 36, "proved_cct_s": 0.578125, "stable_at_proved": true, "sim_cct_e16_s": 0.578, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.5782470703125, "ratio_to_fine_sim": 0.9997888959256913}
+{"bus": 37, "proved_cct_s": 0.470703125, "stable_at_proved": true, "sim_cct_e16_s": 0.47100000000000003, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.471435546875, "ratio_to_fine_sim": 0.9984464008285863}
+{"bus": 38, "proved_cct_s": 0.333984375, "stable_at_proved": true, "sim_cct_e16_s": 0.334, "stable_at_first_unproved": false, "fine_sim_cct_s": 0.33416748046875, "ratio_to_fine_sim": 0.9994520547945206}

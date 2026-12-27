@@ -1,0 +1,207 @@
+{
+ "logs": [
+  "kaggle_k3_stdout.txt",
+  "kaggle_k4_stdout.txt",
+  "kaggle_k0v2_stdout.txt",
+  "kaggle_k1v2_stdout.txt",
+  "cover_local_log.txt"
+ ],
+ "buses": {
+  "19": {
+   "t_in_s": 0.1171875,
+   "covered_to_s": 0.44720458984375,
+   "n_windows": 1370,
+   "n_proved": 705,
+   "min_window_s": 6.103515625e-05
+  },
+  "33": {
+   "t_in_s": 0.1484375,
+   "covered_to_s": 0.4066162109375,
+   "n_windows": 1150,
+   "n_proved": 590,
+   "min_window_s": 6.103515625e-05
+  },
+  "31": {
+   "t_in_s": 0.1796875,
+   "covered_to_s": 0.443115234375,
+   "n_windows": 766,
+   "n_proved": 397,
+   "min_window_s": 6.103515625e-05
+  },
+  "10": {
+   "t_in_s": 0.140625,
+   "covered_to_s": 0.509765625,
+   "n_windows": 1473,
+   "n_proved": 759,
+   "min_window_s": 6.103515625e-05
+  },
+  "22": {
+   "t_in_s": 0.125,
+   "covered_to_s": 0.369873046875,
+   "n_windows": 879,
+   "n_proved": 454,
+   "min_window_s": 6.103515625e-05
+  },
+  "23": {
+   "t_in_s": 0.1328125,
+   "covered_to_s": 0.42578125,
+   "n_windows": 473,
+   "n_proved": 254,
+   "min_window_s": 0.000244140625
+  },
+  "16": {
+   "t_in_s": 0.0859375,
+   "covered_to_s": 0.2392578125,
+   "n_windows": 121,
+   "n_proved": 69,
+   "min_window_s": 0.000244140625
+  },
+  "2": {
+   "t_in_s": 0.1484375,
+   "covered_to_s": 0.591796875,
+   "n_windows": 1329,
+   "n_proved": 691,
+   "min_window_s": 0.000244140625
+  },
+  "8": {
+   "t_in_s": 0.1640625,
+   "covered_to_s": 0.28125,
+   "n_windows": 1541,
+   "n_proved": 811,
+   "min_window_s": 0.000244140625
+  },
+  "9": {
+   "t_in_s": 0.5078125,
+   "covered_to_s": 1.0,
+   "n_windows": 125,
+   "n_proved": 94,
+   "min_window_s": 0.0009765625
+  },
+  "1": {
+   "t_in_s": 0.6484375,
+   "covered_to_s": 0.7890625,
+   "n_windows": 44,
+   "n_proved": 44,
+   "min_window_s": 0.0078125
+  },
+  "18": {
+   "t_in_s": 0.1328125,
+   "covered_to_s": 0.4326171875,
+   "n_windows": 1453,
+   "n_proved": 753,
+   "min_window_s": 0.0001220703125
+  },
+  "17": {
+   "t_in_s": 0.1015625,
+   "covered_to_s": 0.50634765625,
+   "n_windows": 1392,
+   "n_proved": 720,
+   "min_window_s": 0.0001220703125
+  },
+  "21": {
+   "t_in_s": 0.125,
+   "covered_to_s": 0.49853515625,
+   "n_windows": 1534,
+   "n_proved": 794,
+   "min_window_s": 0.000244140625
+  },
+  "3": {
+   "t_in_s": 0.1328125,
+   "covered_to_s": 0.5673828125,
+   "n_windows": 1352,
+   "n_proved": 702,
+   "min_window_s": 0.0001220703125
+  },
+  "27": {
+   "t_in_s": 0.1484375,
+   "covered_to_s": 0.62548828125,
+   "n_windows": 1495,
+   "n_proved": 781,
+   "min_window_s": 0.0001220703125
+  },
+  "12": {
+   "t_in_s": 0.4609375,
+   "covered_to_s": 1.0,
+   "n_windows": 105,
+   "n_proved": 87,
+   "min_window_s": 0.0009765625
+  },
+  "20": {
+   "t_in_s": 0.15625,
+   "covered_to_s": 0.5848388671875,
+   "n_windows": 925,
+   "n_proved": 488,
+   "min_window_s": 6.103515625e-05
+  },
+  "34": {
+   "t_in_s": 0.1796875,
+   "covered_to_s": 0.527191162109375,
+   "n_windows": 636,
+   "n_proved": 338,
+   "min_window_s": 9.1552734375e-05
+  },
+  "25": {
+   "t_in_s": 0.125,
+   "covered_to_s": 0.357421875,
+   "n_windows": 161,
+   "n_proved": 95,
+   "min_window_s": 0.00048828125
+  },
+  "4": {
+   "t_in_s": 0.1328125,
+   "covered_to_s": 0.44384765625,
+   "n_windows": 1690,
+   "n_proved": 875,
+   "min_window_s": 0.000244140625
+  },
+  "14": {
+   "t_in_s": 0.1328125,
+   "covered_to_s": 0.51220703125,
+   "n_windows": 1568,
+   "n_proved": 817,
+   "min_window_s": 0.0001220703125
+  },
+  "13": {
+   "t_in_s": 0.15625,
+   "covered_to_s": 0.46875,
+   "n_windows": 1712,
+   "n_proved": 885,
+   "min_window_s": 6.103515625e-05
+  },
+  "24": {
+   "t_in_s": 0.125,
+   "covered_to_s": 0.568115234375,
+   "n_windows": 1693,
+   "n_proved": 874,
+   "min_window_s": 0.0001220703125
+  },
+  "11": {
+   "t_in_s": 0.140625,
+   "covered_to_s": 0.47900390625,
+   "n_windows": 567,
+   "n_proved": 304,
+   "min_window_s": 0.000244140625
+  },
+  "15": {
+   "t_in_s": 0.125,
+   "covered_to_s": 0.40625,
+   "n_windows": 580,
+   "n_proved": 308,
+   "min_window_s": 0.000244140625
+  },
+  "7": {
+   "t_in_s": 0.1640625,
+   "covered_to_s": 0.63232421875,
+   "n_windows": 581,
+   "n_proved": 320,
+   "min_window_s": 0.00048828125
+  },
+  "30": {
+   "t_in_s": 0.3203125,
+   "covered_to_s": 0.73193359375,
+   "n_windows": 493,
+   "n_proved": 272,
+   "min_window_s": 0.00048828125
+  }
+ }
+}

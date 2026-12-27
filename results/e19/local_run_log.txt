@@ -1,0 +1,66 @@
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  z = fsolve(res, np.concatenate([x0[1:n], [x0[n:].mean()]]), xtol=1e-15)
+33 {"proved": false, "reason": "diverged", "t": 3.987548828125, "steps": 1250, "max_width": 0.004875029487817959, "m": 478, "t_clear": 0.466796875, "width_at_clearing": 2.19877339621791e-08, "sec": 316.4}
+25 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.1954421997070312, "steps": 1049, "max_width": 0.05099161161929396, "m": 524, "t_clear": 0.51171875, "width_at_clearing": 3.858997999515381e-08, "sec": 359.3}
+22 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.783294677734375, "steps": 1731, "max_width": 0.05090556698972414, "m": 581, "t_clear": 0.5673828125, "width_at_clearing": 3.81226526025564e-08, "sec": 370.1}
+33 {"proved": true, "t_enter": 0.3716888427734375, "cert": 0, "v": [0.9876630904624696, 3.25655416040486], "steps": 410, "max_width": 8.727812664766859e-08, "m": 315, "t_clear": 0.3076171875, "width_at_clearing": 1.5675584316716012e-08, "sec": 56.7}
+10 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.4219818115234375, "steps": 1992, "max_width": 0.05026605719184114, "m": 571, "t_clear": 0.5576171875, "width_at_clearing": 2.0658632663099993e-08, "sec": 384.8}
+25 {"proved": true, "t_enter": 0.6722946166992188, "cert": 0, "v": [0.9964489144481035, 3.8446286869393735], "steps": 284, "max_width": 2.8479583500494026e-07, "m": 326, "t_clear": 0.318359375, "width_at_clearing": 1.9312978969302436e-08, "sec": 35.1}
+19 {"proved": false, "reason": "enclosure width > 0.05", "t": 4.21075439453125, "steps": 2017, "max_width": 0.05152859349594467, "m": 524, "t_clear": 0.51171875, "width_at_clearing": 4.172106079274269e-08, "sec": 394.0}
+22 {"proved": true, "t_enter": 0.7734832763671875, "cert": 0, "v": [0.9971776727678525, 4.0181789618551225], "steps": 370, "max_width": 4.465759800065588e-07, "m": 354, "t_clear": 0.345703125, "width_at_clearing": 2.5986233439826996e-08, "sec": 45.2}
+10 {"proved": true, "t_enter": 0.7932281494140625, "cert": 0, "v": [0.9943725043004761, 4.116843278220051], "steps": 359, "max_width": 1.3024397852245787e-07, "m": 357, "t_clear": 0.3486328125, "width_at_clearing": 1.556108177640707e-08, "sec": 59.7}
+19 {"proved": true, "t_enter": 0.62091064453125, "cert": 0, "v": [0.9981915744265613, 3.70884637682887], "steps": 367, "max_width": 1.9412389314604723e-07, "m": 322, "t_clear": 0.314453125, "width_at_clearing": 2.6940359032526952e-08, "sec": 56.4}
+33 {"proved": true, "t_enter": 0.8406829833984375, "cert": 0, "v": [0.9993494348395812, 3.9149880641477837], "steps": 593, "max_width": 2.9607923082795157e-07, "m": 396, "t_clear": 0.38671875, "width_at_clearing": 1.8566767567486245e-08, "sec": 79.0}
+25 {"proved": true, "t_enter": 1.1291961669921875, "cert": 0, "v": [0.9742326376635112, 3.923335103056324], "steps": 638, "max_width": 1.255498692596613e-06, "m": 425, "t_clear": 0.4150390625, "width_at_clearing": 2.6855990658743088e-08, "sec": 86.4}
+22 {"proved": true, "t_enter": 1.19573974609375, "cert": 0, "v": [0.9995961191531268, 4.0248185576325985], "steps": 606, "max_width": 5.502991135581877e-07, "m": 467, "t_clear": 0.4560546875, "width_at_clearing": 4.066448362650123e-08, "sec": 73.0}
+10 {"proved": true, "t_enter": 1.1478118896484375, "cert": 0, "v": [0.9937993063486832, 3.999158773738324], "steps": 453, "max_width": 2.841314808379587e-07, "m": 464, "t_clear": 0.453125, "width_at_clearing": 1.80498093341479e-08, "sec": 53.7}
+19 {"proved": true, "t_enter": 1.15814208984375, "cert": 0, "v": [0.9992183546959624, 4.088985433927916], "steps": 727, "max_width": 5.609855069871748e-07, "m": 423, "t_clear": 0.4130859375, "width_at_clearing": 4.044417824854472e-08, "sec": 110.9}
+33 {"proved": true, "t_enter": 1.14703369140625, "cert": 0, "v": [0.9989986578669207, 4.105254339616102], "steps": 729, "max_width": 4.925978773271948e-07, "m": 437, "t_clear": 0.4267578125, "width_at_clearing": 2.0244245583593463e-08, "sec": 110.3}
+31 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.4071807861328125, "steps": 2973, "max_width": 0.050044501844264344, "m": 462, "t_clear": 0.451171875, "width_at_clearing": 3.54869401146946e-08, "sec": 568.2}
+25 {"proved": true, "t_enter": 1.3036346435546875, "cert": 0, "v": [0.9992973892388739, 3.7946832300280007], "steps": 596, "max_width": 1.2610158847318982e-06, "m": 474, "t_clear": 0.462890625, "width_at_clearing": 3.266346305935239e-08, "sec": 101.8}
+31 {"proved": true, "t_enter": 0.3688507080078125, "cert": 0, "v": [0.996054481167907, 2.9787543023991905], "steps": 216, "max_width": 4.670155217893309e-08, "m": 323, "t_clear": 0.3154296875, "width_at_clearing": 2.1337348737584934e-08, "sec": 38.4}
+22 {"proved": true, "t_enter": 1.4273681640625, "cert": 0, "v": [0.9954467232673636, 3.8342161006712603], "steps": 705, "max_width": 7.539459141832338e-07, "m": 524, "t_clear": 0.51171875, "width_at_clearing": 4.236846264666854e-08, "sec": 133.7}
+10 {"proved": true, "t_enter": 1.3768157958984375, "cert": 0, "v": [0.9970289365150982, 3.8682645720166], "steps": 857, "max_width": 3.1726982218726747e-07, "m": 517, "t_clear": 0.5048828125, "width_at_clearing": 1.8620668015822928e-08, "sec": 165.2}
+25 {"proved": true, "t_enter": 1.4375686645507812, "cert": 0, "v": [0.9981009373888526, 3.7853678585326938], "steps": 728, "max_width": 2.4149014361978322e-06, "m": 499, "t_clear": 0.4873046875, "width_at_clearing": 3.56269729003373e-08, "sec": 132.0}
+31 {"proved": true, "t_enter": 0.6905670166015625, "cert": 0, "v": [0.9909387567251596, 3.4520759091137316], "steps": 575, "max_width": 1.7778737500970193e-07, "m": 392, "t_clear": 0.3828125, "width_at_clearing": 2.835993872546321e-08, "sec": 104.9}
+33 {"proved": true, "t_enter": 1.384185791015625, "cert": 0, "v": [0.9983643803559177, 4.0774415687453], "steps": 887, "max_width": 8.09974161227227e-07, "m": 457, "t_clear": 0.4462890625, "width_at_clearing": 2.1098436640995844e-08, "sec": 170.5}
+19 {"proved": true, "t_enter": 1.4020843505859375, "cert": 0, "v": [0.9994315887033606, 3.9601136701310784], "steps": 1132, "max_width": 7.048064238776698e-07, "m": 473, "t_clear": 0.4619140625, "width_at_clearing": 4.3218024760235196e-08, "sec": 191.1}
+25 {"proved": true, "t_enter": 1.5685195922851562, "cert": 0, "v": [0.9972727996994246, 3.7505732762707873], "steps": 862, "max_width": 7.762677735303655e-06, "m": 511, "t_clear": 0.4990234375, "width_at_clearing": 3.7049223536171615e-08, "sec": 152.5}
+31 {"proved": true, "t_enter": 0.9566802978515625, "cert": 0, "v": [0.9989614353407983, 3.7956285048040073], "steps": 1011, "max_width": 3.7969312962073285e-07, "m": 427, "t_clear": 0.4169921875, "width_at_clearing": 3.19236486749148e-08, "sec": 177.3}
+22 {"proved": true, "t_enter": 1.606048583984375, "cert": 0, "v": [0.9997058932681488, 3.7245711663145458], "steps": 1483, "max_width": 8.834164781844818e-07, "m": 552, "t_clear": 0.5390625, "width_at_clearing": 4.1158071932990946e-08, "sec": 267.9}
+33 {"proved": true, "t_enter": 1.6109619140625, "cert": 0, "v": [0.9954310691782957, 3.9618803587305105], "steps": 1254, "max_width": 1.4679287152327607e-06, "m": 467, "t_clear": 0.4560546875, "width_at_clearing": 2.152545347065504e-08, "sec": 240.6}
+10 {"proved": true, "t_enter": 1.5246734619140625, "cert": 0, "v": [0.9967432352107302, 3.7767536329588745], "steps": 1875, "max_width": 6.070126216050891e-07, "m": 544, "t_clear": 0.53125, "width_at_clearing": 1.9335578734763842e-08, "sec": 320.3}
+25 {"proved": true, "t_enter": 1.6583328247070312, "cert": 0, "v": [0.9903054465802944, 3.756187511836545], "steps": 985, "max_width": 3.387816072783198e-05, "m": 517, "t_clear": 0.5048828125, "width_at_clearing": 3.776036411111473e-08, "sec": 171.0}
+19 {"proved": true, "t_enter": 1.5961761474609375, "cert": 0, "v": [0.9982016511075045, 3.8392944866040555], "steps": 1642, "max_width": 9.777803236330795e-07, "m": 498, "t_clear": 0.486328125, "width_at_clearing": 4.313450871540178e-08, "sec": 288.4}
+31 {"proved": true, "t_enter": 1.1777191162109375, "cert": 0, "v": [0.9949570589358333, 3.8545966434187675], "steps": 1552, "max_width": 6.266314524485221e-07, "m": 444, "t_clear": 0.43359375, "width_at_clearing": 3.3654466981674195e-08, "sec": 221.2}
+22 {"proved": true, "t_enter": 1.7505035400390625, "cert": 0, "v": [0.9976271991893177, 3.663053983759828], "steps": 1824, "max_width": 1.6911997394470432e-06, "m": 566, "t_clear": 0.552734375, "width_at_clearing": 3.992698695586291e-08, "sec": 236.8}
+25 {"proved": false, "reason": "enclosure width > 0.05", "t": 2.4462814331054688, "steps": 1340, "max_width": 0.05017603307355081, "m": 520, "t_clear": 0.5078125, "width_at_clearing": 3.811591239224326e-08, "sec": 113.6}
+10 {"proved": true, "t_enter": 1.622406005859375, "cert": 0, "v": [0.9995235271773157, 3.7901038980008073], "steps": 1944, "max_width": 1.83429320534979e-06, "m": 557, "t_clear": 0.5439453125, "width_at_clearing": 1.9972615319250122e-08, "sec": 179.6}
+19 {"proved": true, "t_enter": 1.76397705078125, "cert": 0, "v": [0.9990611250495859, 3.762395563879383], "steps": 1856, "max_width": 1.6020837753190286e-06, "m": 511, "t_clear": 0.4990234375, "width_at_clearing": 4.2615384438779416e-08, "sec": 141.6}
+25 {"proved": true, "t_enter": 1.7017898559570312, "cert": 0, "v": [0.990144487448635, 3.7781801726887263], "steps": 1180, "max_width": 2.568154129324274e-05, "m": 518, "t_clear": 0.505859375, "width_at_clearing": 3.7878879971796555e-08, "sec": 66.9}
+33 {"proved": true, "t_enter": 1.8505706787109375, "cert": 0, "v": [0.9999737314194485, 3.92707255980572], "steps": 3357, "max_width": 3.4371315910278805e-06, "m": 472, "t_clear": 0.4609375, "width_at_clearing": 2.1736898367326874e-08, "sec": 261.1}
+22 {"proved": true, "t_enter": 1.871337890625, "cert": 0, "v": [0.9909034512317797, 3.6506556075204055], "steps": 2170, "max_width": 1.1800479767072103e-05, "m": 573, "t_clear": 0.5595703125, "width_at_clearing": 3.914720037249762e-08, "sec": 119.4}
+10 {"proved": true, "t_enter": 1.6719970703125, "cert": 0, "v": [0.9967519114814949, 3.982929681141746], "steps": 1507, "max_width": 3.4254265439684946e-06, "m": 564, "t_clear": 0.55078125, "width_at_clearing": 2.0315585997825635e-08, "sec": 83.9}
+31 {"proved": true, "t_enter": 1.418365478515625, "cert": 0, "v": [0.9860572462800659, 3.743870194675686], "steps": 2716, "max_width": 1.0988374650706201e-06, "m": 453, "t_clear": 0.4423828125, "width_at_clearing": 3.457071013705974e-08, "sec": 150.9}
+25 {"proved": true, "t_enter": 1.7284088134765625, "cert": 0, "v": [0.9975433557104357, 3.8865957344098763], "steps": 1273, "max_width": 6.806444106089643e-05, "m": 519, "t_clear": 0.5068359375, "width_at_clearing": 3.7997396065918896e-08, "sec": 74.1}
+19 {"proved": true, "t_enter": 1.910552978515625, "cert": 0, "v": [0.9993742499746688, 3.834635303391536], "steps": 2545, "max_width": 4.713022931284553e-06, "m": 517, "t_clear": 0.5048828125, "width_at_clearing": 4.2248048309045686e-08, "sec": 143.1}
+33 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.6325225830078125, "steps": 2024, "max_width": 0.050396935968457464, "m": 475, "t_clear": 0.4638671875, "width_at_clearing": 2.186276947278743e-08, "sec": 117.9}
+10 {"proved": false, "reason": "enclosure width > 0.05", "t": 3.564910888671875, "steps": 1778, "max_width": 0.0516031083882049, "m": 567, "t_clear": 0.5537109375, "width_at_clearing": 2.046263433254336e-08, "sec": 104.7}
+22 {"proved": true, "t_enter": 2.033782958984375, "cert": 0, "v": [0.9937221402210735, 3.921967802063439], "steps": 2844, "max_width": 1.3968450396889537e-05, "m": 577, "t_clear": 0.5634765625, "width_at_clearing": 3.86523858525697e-08, "sec": 310.3}
+31 {"proved": true, "t_enter": 1.6800689697265625, "cert": 0, "v": [0.9863256020507459, 3.337177760307123], "steps": 2705, "max_width": 3.7787561624556547e-06, "m": 457, "t_clear": 0.4462890625, "width_at_clearing": 3.4977934507015006e-08, "sec": 297.1}

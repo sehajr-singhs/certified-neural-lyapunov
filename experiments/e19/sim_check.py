@@ -38,15 +38,21 @@ def stable(bus, tc, fo):
 
 
 if __name__ == "__main__":
-    out = []
+    # optional: python sim_check.py <bus,bus,...> nofine  -> merge into the existing json, skip the fine bisection
+    sel = [int(x) for x in sys.argv[1].split(",")] if len(sys.argv) > 1 else None
+    fine = not (len(sys.argv) > 2 and sys.argv[2] == "nofine")
+    fnj = os.path.join(ROOT, "results", "e19", "sim_check.json")
+    out = [r for r in json.load(open(fnj)) if sel is None or r["bus"] not in sel] if (sel and os.path.exists(fnj)) else []
     bd = os.path.join(ROOT, "results", "e19", "bus")
     for fn in sorted(os.listdir(bd)):
         o = json.load(open(os.path.join(bd, fn))); b = o["bus"]
+        if sel is not None and b not in sel: continue
         fo = CT.build({"kind": "bus_fault", "bus": b})["fault_on"]
         tp = o["proved_cct_s"]; tu = o["first_unproved_s"]
         rec = dict(bus=b, proved_cct_s=tp, stable_at_proved=stable(b, tp, fo), sim_cct_e16_s=o["sim_cct_s"])
         if tu is not None:
             rec["stable_at_first_unproved"] = stable(b, tu, fo)
+        if tu is not None and fine:
             lo, hi = tp, None
             # fine bisection of the simulated CCT: start from an unstable time above
             for cand in (tu, o["sim_cct_s"] + 0.002, o["sim_cct_s"] + 0.01, o["sim_cct_s"] + 0.05):
@@ -59,4 +65,5 @@ if __name__ == "__main__":
                     else: hi = mid
                 rec["fine_sim_cct_s"] = lo; rec["ratio_to_fine_sim"] = tp / lo
         out.append(rec); print(json.dumps(rec), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "results", "e19", "sim_check.json"), "w"), indent=1)
+    out.sort(key=lambda r: r["bus"])
+    json.dump(out, open(fnj, "w"), indent=1)

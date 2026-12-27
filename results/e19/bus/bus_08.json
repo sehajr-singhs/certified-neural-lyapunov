@@ -1,0 +1,42 @@
+{
+ "bus": 8,
+ "sim_cct_s": 1.0,
+ "sim_capped": true,
+ "proved_cct_s": 1.0,
+ "first_unproved_s": null,
+ "ratio": 1.0,
+ "best": {
+  "proved": true,
+  "t_enter": 1.502410888671875,
+  "cert": 0,
+  "v": [
+   0.9924718723811533,
+   3.6743271439215834
+  ],
+  "steps": 246,
+  "max_width": 9.404729363847534e-07,
+  "m": 1024,
+  "t_clear": 1.0,
+  "width_at_clearing": 8.764223547791599e-08,
+  "sec": 10.7
+ },
+ "attempts": [
+  {
+   "proved": true,
+   "t_enter": 1.502410888671875,
+   "cert": 0,
+   "v": [
+    0.9924718723811533,
+    3.6743271439215834
+   ],
+   "steps": 246,
+   "max_width": 9.404729363847534e-07,
+   "m": 1024,
+   "t_clear": 1.0,
+   "width_at_clearing": 8.764223547791599e-08,
+   "sec": 10.7
+  }
+ ],
+ "source": "rebuilt from cct19.py stdout (experiments/e19/from_log.py)",
+ "seconds": null
+}
