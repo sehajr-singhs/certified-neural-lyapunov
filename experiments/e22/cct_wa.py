@@ -10,17 +10,30 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, os.path.join(ROOT, "experiments", "e16")); sys.path.insert(0, os.path.join(ROOT, "experiments", "e18"))
 DT = 1e-3; TF = 1.0
 KFILE, PFILE, TAG = sys.argv[1], sys.argv[2], sys.argv[3]
+RESID = sys.argv[4] if len(sys.argv) > 4 else ""          # optional trained residual (.pt from e23/train_residual.py)
+GAMMA = float(os.environ.get("E23_GAMMA", "0.5"))
+
+
+def load_residual():
+    if not RESID: return None
+    import torch
+    sd = torch.load(RESID, map_location="cpu", weights_only=False)
+    W = [sd[f"l{i}.weight"].double().numpy() for i in (1, 2, 3)]; b = [sd[f"l{i}.bias"].double().numpy() for i in (1, 2, 3)]
+    lip = float(np.prod([np.linalg.svd(w, compute_uv=False)[0] for w in W]))
+    raw = lambda E: np.tanh(np.tanh(E @ W[0].T + b[0]) @ W[1].T + b[1]) @ W[2].T + b[2]
+    z0 = raw(np.zeros((1, W[0].shape[1])))
+    return (lambda E: GAMMA * (raw(E) - z0) / lip) if lip > 0 else (lambda E: 0.0 * E[:, :W[2].shape[0]])
 
 
 def run(bus):
     import lure_q as L, contingency as CT
-    n = L.n; K = np.load(KFILE)
+    n = L.n; K = np.load(KFILE); phi = load_residual()
     def err(X):
         return np.concatenate([(X[:, 1:n] - X[:, :1]) - (L.d0[1:] - L.d0[0]), X[:, n:] - L.om0], 1)
     def f(X, Pm, F, G):
         d, w = X[:, :n], X[:, n:]; dij = d[:, :, None] - d[:, None, :]
         Pe = (F * np.sin(dij)).sum(-1) + (G * (np.cos(dij) - np.eye(n))).sum(-1)
-        u = np.clip(L.coff * w + err(X) @ K.T, -L.umax, L.umax)
+        E_ = err(X); u = np.clip(L.coff * w + E_ @ K.T + (phi(E_) if phi is not None else 0.0), -L.umax, L.umax)
         return np.concatenate([2 * np.pi * w, (Pm - u - Pe) / L.M], 1)
     def rk4(X, *a):
         k1 = f(X, *a); k2 = f(X + DT / 2 * k1, *a); k3 = f(X + DT / 2 * k2, *a); k4 = f(X + DT * k3, *a)
