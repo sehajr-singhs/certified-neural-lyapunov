@@ -1,6 +1,6 @@
 """Package E24 stages as a Kaggle script kernel: current code + data embedded as a base64 tar (extracted over the
 cnl-e16-code dataset snapshot), andes 2.0.0 from pip, stages run one after another, jsonl copied to /kaggle/working.
-usage: python kaggle_pack.py NAME 'ENV=VAL,ENV=VAL;ENV=VAL,...'     (one ';'-separated group per stage)
+usage: python kaggle_pack.py NAME 'ENV=VAL|ENV=VAL;ENV=VAL|...'     (one ';'-separated group per stage)
 Stages into C:/Users/sehaj/kaggle-stage/cnl-e24/k_NAME (outside the repo)."""
 import base64, io, json, os, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -11,7 +11,7 @@ FILES = ["experiments/e20/build.py", "experiments/e20/sim.py", "experiments/e18/
          "experiments/e24/cosim.py", "experiments/e24/run_e24.py"]
 
 name, spec = sys.argv[1], sys.argv[2]
-stages = [dict(kv.split("=", 1) for kv in grp.split(",")) for grp in spec.split(";")]
+stages = [dict(kv.split("=", 1) for kv in grp.split("|")) for grp in spec.split(";")]
 buf = io.BytesIO()
 with tarfile.open(fileobj=buf, mode="w:gz") as tf:
     for f in FILES:
