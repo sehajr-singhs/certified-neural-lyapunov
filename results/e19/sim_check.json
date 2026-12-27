@@ -1,5 +1,17 @@
 [
  {
+  "bus": 1,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 2,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
   "bus": 3,
   "proved_cct_s": 1.0,
   "stable_at_proved": true,
@@ -34,6 +46,25 @@
   "proved_cct_s": 1.0,
   "stable_at_proved": true,
   "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 8,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 9,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 10,
+  "proved_cct_s": 0.552734375,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.553,
+  "stable_at_first_unproved": false
  },
  {
   "bus": 11,
@@ -72,6 +103,32 @@
   "sim_cct_e16_s": 1.0
  },
  {
+  "bus": 16,
+  "proved_cct_s": 0.7158203125,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.716,
+  "stable_at_first_unproved": false
+ },
+ {
+  "bus": 17,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 18,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 19,
+  "proved_cct_s": 0.5068359375,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.507,
+  "stable_at_first_unproved": false
+ },
+ {
   "bus": 20,
   "proved_cct_s": 0.5859375,
   "stable_at_proved": true,
@@ -85,6 +142,20 @@
   "proved_cct_s": 1.0,
   "stable_at_proved": true,
   "sim_cct_e16_s": 1.0
+ },
+ {
+  "bus": 22,
+  "proved_cct_s": 0.5634765625,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.5630000000000001,
+  "stable_at_first_unproved": false
+ },
+ {
+  "bus": 23,
+  "proved_cct_s": 0.6826171875,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.683,
+  "stable_at_first_unproved": false
  },
  {
   "bus": 24,
@@ -144,6 +215,13 @@
   "sim_cct_e16_s": 1.0
  },
  {
+  "bus": 31,
+  "proved_cct_s": 0.447265625,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.447,
+  "stable_at_first_unproved": false
+ },
+ {
   "bus": 32,
   "proved_cct_s": 0.5087890625,
   "stable_at_proved": true,
@@ -151,6 +229,13 @@
   "stable_at_first_unproved": false,
   "fine_sim_cct_s": 0.50885009765625,
   "ratio_to_fine_sim": 0.9998800527767783
+ },
+ {
+  "bus": 33,
+  "proved_cct_s": 0.4619140625,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 0.462,
+  "stable_at_first_unproved": false
  },
  {
   "bus": 34,
@@ -196,5 +281,11 @@
   "stable_at_first_unproved": false,
   "fine_sim_cct_s": 0.33416748046875,
   "ratio_to_fine_sim": 0.9994520547945206
+ },
+ {
+  "bus": 39,
+  "proved_cct_s": 1.0,
+  "stable_at_proved": true,
+  "sim_cct_e16_s": 1.0
  }
 ]

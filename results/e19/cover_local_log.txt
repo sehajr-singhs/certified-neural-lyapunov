@@ -2306,3 +2306,89 @@ C:\Users\sehaj\cnl-work\experiments\e16\lure_q.py:54: RuntimeWarning: xtol=0.000
 30 {"t_a": 0.7353515625, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05015108612854608}
 11 {"t_a": 0.48095703125, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.006545805121542566}
 7 {"t_a": 0.63671875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05118776949115498}
+15 {"t_a": 0.4111328125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0146484375, "max_width": 0.014111869469947242}
+11 {"t_a": 0.481201171875, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.006342599971330826}
+30 {"t_a": 0.7353515625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.177490234375, "max_width": 0.018536025094034597}
+7 {"t_a": 0.63671875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1083984375, "max_width": 0.006591416782771555}
+15 {"t_a": 0.41162109375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0146484375, "max_width": 0.014517724964242112}
+11 {"t_a": 0.4814453125, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05002563281999231}
+15 {"t_a": 0.412109375, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05212596333050057}
+7 {"t_a": 0.63720703125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1083984375, "max_width": 0.0058940041218338984}
+30 {"t_a": 0.73583984375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1796875, "max_width": 0.018306035954454975}
+15 {"t_a": 0.412109375, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05055425487196628}
+11 {"t_a": 0.4814453125, "d": 0.00048828125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05057622512922929}
+7 {"t_a": 0.6376953125, "d": 0.0009765625, "proved": true, "reason": null, "t_enter": 1.138671875, "max_width": 0.037721353000010505}
+30 {"t_a": 0.736328125, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05192618892942588}
+15 {"t_a": 0.412109375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0146484375, "max_width": 0.013738594012458347}
+11 {"t_a": 0.4814453125, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.005734993975857202}
+7 {"t_a": 0.638671875, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050713476765387275}
+15 {"t_a": 0.41259765625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0224609375, "max_width": 0.021917310548503148}
+30 {"t_a": 0.736328125, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05072707083694721}
+11 {"t_a": 0.481689453125, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.007929870868331901}
+7 {"t_a": 0.638671875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05194930646915449}
+15 {"t_a": 0.4130859375, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05023169345612567}
+30 {"t_a": 0.736328125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.185546875, "max_width": 0.017901165759676266}
+7 {"t_a": 0.638671875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1123046875, "max_width": 0.006436010211790319}
+11 {"t_a": 0.48193359375, "d": 0.00048828125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050266986636669855}
+15 {"t_a": 0.4130859375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0224609375, "max_width": 0.021219777246383065}
+11 {"t_a": 0.48193359375, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.007051944830210633}
+7 {"t_a": 0.63916015625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1123046875, "max_width": 0.005994844128882472}
+30 {"t_a": 0.73681640625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.185546875, "max_width": 0.018190147863550343}
+15 {"t_a": 0.41357421875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0498046875, "max_width": 0.043961918267737925}
+15 {"t_a": 0.4140625, "d": 0.0078125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05219010889390083}
+15 {"t_a": 0.4140625, "d": 0.00390625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05220774880793354}
+7 {"t_a": 0.6396484375, "d": 0.0009765625, "proved": true, "reason": null, "t_enter": 1.134765625, "max_width": 0.03235747538557504}
+11 {"t_a": 0.482177734375, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0849609375, "max_width": 0.0066355306305755845}
+7 {"t_a": 0.640625, "d": 0.0078125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050768730037101695}
+30 {"t_a": 0.7373046875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.0526157551809798}
+15 {"t_a": 0.4140625, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05268799901842469}
+7 {"t_a": 0.640625, "d": 0.00390625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05242216334368063}
+11 {"t_a": 0.482421875, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050341472660847174}
+15 {"t_a": 0.4140625, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05016020164871865}
+7 {"t_a": 0.640625, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05134768884871959}
+30 {"t_a": 0.7373046875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.19287109375, "max_width": 0.02303630535998446}
+11 {"t_a": 0.482421875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050305181264808735}
+15 {"t_a": 0.4140625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.021484375, "max_width": 0.017831990758535154}
+7 {"t_a": 0.640625, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05291789377304835}
+11 {"t_a": 0.482421875, "d": 0.00048828125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.0505372291634275}
+30 {"t_a": 0.73779296875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.18505859375, "max_width": 0.015504883064367689}
+7 {"t_a": 0.640625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1123046875, "max_width": 0.005268754250874661}
+15 {"t_a": 0.41455078125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.029296875, "max_width": 0.01953667241145294}
+30 {"t_a": 0.73828125, "d": 0.00390625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05039945644753491}
+11 {"t_a": 0.482421875, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0888671875, "max_width": 0.005969388708765159}
+7 {"t_a": 0.64111328125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1123046875, "max_width": 0.006469898802245661}
+15 {"t_a": 0.4150390625, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05157634526571195}
+11 {"t_a": 0.482666015625, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0888671875, "max_width": 0.005802310872376894}
+30 {"t_a": 0.73828125, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.052336659907553984}
+7 {"t_a": 0.6416015625, "d": 0.0009765625, "proved": true, "reason": null, "t_enter": 1.134765625, "max_width": 0.029539587909302313}
+15 {"t_a": 0.4150390625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.029296875, "max_width": 0.021002094291616105}
+11 {"t_a": 0.48291015625, "d": 0.00048828125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05049817574548054}
+7 {"t_a": 0.642578125, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.0515841116124759}
+30 {"t_a": 0.73828125, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05127015196420049}
+15 {"t_a": 0.41552734375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.041015625, "max_width": 0.03475372343225873}
+15 {"t_a": 0.416015625, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05246125336077562}
+11 {"t_a": 0.48291015625, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0888671875, "max_width": 0.005138831769404583}
+7 {"t_a": 0.642578125, "d": 0.0009765625, "proved": true, "reason": null, "t_enter": 1.146484375, "max_width": 0.03688577619218396}
+30 {"t_a": 0.73828125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.193115234375, "max_width": 0.021816246995916982}
+15 {"t_a": 0.416015625, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05082116317182078}
+11 {"t_a": 0.483154296875, "d": 0.000244140625, "proved": true, "reason": null, "t_enter": 1.0888671875, "max_width": 0.004791624688498433}
+7 {"t_a": 0.6435546875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05116970678380684}
+15 {"t_a": 0.416015625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0380859375, "max_width": 0.027493675170420655}
+11 {"t_a": 0.4833984375, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05044654413176942}
+30 {"t_a": 0.73876953125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.19384765625, "max_width": 0.01801855585098713}
+7 {"t_a": 0.6435546875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1162109375, "max_width": 0.005904811731578562}
+11 {"t_a": 0.4833984375, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.109375, "max_width": 0.033901672919632794}
+15 {"t_a": 0.41650390625, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0224609375, "max_width": 0.01220125445585076}
+30 {"t_a": 0.7392578125, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05136124131135305}
+7 {"t_a": 0.64404296875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.1142578125, "max_width": 0.0051052543077079755}
+11 {"t_a": 0.48388671875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.10546875, "max_width": 0.029187919894405022}
+15 {"t_a": 0.4169921875, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050295131878716384}
+7 {"t_a": 0.64453125, "d": 0.00390625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050743414731264376}
+11 {"t_a": 0.484375, "d": 0.0078125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.051170074629706165}
+11 {"t_a": 0.484375, "d": 0.00390625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05124769671439673}
+15 {"t_a": 0.4169921875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0224609375, "max_width": 0.012684885298989618}
+7 {"t_a": 0.64453125, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050143610834609866}
+30 {"t_a": 0.7392578125, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.2255859375, "max_width": 0.03900854015902777}
+11 {"t_a": 0.484375, "d": 0.001953125, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.05012063112372506}
+15 {"t_a": 0.41748046875, "d": 0.00048828125, "proved": true, "reason": null, "t_enter": 1.0263671875, "max_width": 0.014999377420812653}
+7 {"t_a": 0.64453125, "d": 0.0009765625, "proved": false, "reason": "enclosure width > 0.05", "t_enter": null, "max_width": 0.050654343067759296}
