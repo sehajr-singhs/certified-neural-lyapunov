@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "e16"))
 import lure_q as L
 n = L.n; DT = 1e-3; HZ = float(os.environ.get("E25_HZ", "50")); P = int(round(1 / HZ / DT))
 ALPHAS = [float(a) for a in os.environ.get("E25_ALPHAS", "1,0.5,0.25,0.1").split(",")]
-TAUS = list(range(0, 201, 2))
+TAUS = list(range(0, int(os.environ.get("E25_TMAX", "200")) + 1, 2))
 # linearization in x = (delta (n), w (n)); e = T x with T mapping to (rel angles, w)
 d0 = L.d0; dij = d0[:, None] - d0[None, :]
 J = L.F * np.cos(dij) - L.G * np.sin(dij); np.fill_diagonal(J, 0)

@@ -61,6 +61,10 @@ def solve(dm, Wv, eps=1e-7):
     cons = [0.5 * (Lm + Lm.T) << -eps * np.eye(k + m), t >= 1e-6, Q >> 1e-9 * np.eye(k)]
     if KFIX: cons.append(Y == (ALPHA * np.load(KFIX) @ Si) @ Q)
     else: cons.append(cp.abs(Y) <= KMAX)
+    KN = float(os.environ.get("E22_KNORM", "0"))
+    if KN > 0 and not KFIX:   # gain-norm bound for delay robustness: Q >= q I and Y Q^-1 Y^T <= q KN^2 I  =>  ||K_s|| <= KN
+        qm = float(os.environ.get("E22_QMIN", "0.01"))
+        cons += [Q >> qm * np.eye(k), cp.bmat([[qm * KN ** 2 * np.eye(n), Y], [Y.T, Q]]) >> 0]
     for (cv, mm) in boxes:
         cs_ = Si @ cv; cons.append(cs_ @ Q @ cs_ <= (1 - 1e-5) * mm ** 2)
     for i in range(n):
