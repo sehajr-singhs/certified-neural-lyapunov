@@ -1,0 +1,269 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\input{numbers}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LMI}{\mathcal{L}}
+
+\title{Breaking the Dimensionality Barrier in Formal Verification of Neural Controllers: Sector Cones and Interval Certificates for High-Dimensional Nonlinear Systems}
+
+\author{Sehaj Randhir Singh}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Formal safety guarantees for learned controllers are often limited by the geometry of the verifier rather than by the plant. CROWN, beta-CROWN, SMT, and branch-and-bound methods bound a neural policy or Lyapunov function by subdividing an input region, so their cell count grows exponentially with state dimension. We present a general alternative for continuous-time control-affine systems whose nonlinear channels have rigorous scalar sector bounds. A Lur'e S-procedure, written in a convex inverse-Lyapunov form, produces a certificate by maximizing $\log\det Q$; a directed interval Cholesky check then removes trust in the floating-point solver. The same program can synthesize a linear controller through the change of variables $Y=KQ$, and can certify a Lipschitz-bounded learned residual inside a cone.
+
+The only full instance in this paper is the \NState-state lossy New England \NBus-bus grid, used as a flagship case study rather than as a domain restriction. The adaptive sector certificate covers a median \NCoverage\% of a simulated boundary over \NDirs{} directions, proves bus-fault clearing intervals from \NCctMin{} to \NCctMax{} ms, and encloses a residual with gain $\gamma=\NGamma$ after an interval check with \NGammaPivots{} pivots. Adding a spectral-normalized residual changes clearing times by only \NResidualGainMin{} to \NResidualGainMax{} ms where it helps, and never shortens them in the comparison. The cone is conservative, and the linear controller already saturates the actuators. A \NROASixDim-D to \NROATenDim-D neural-verification ladder is reported as diagnosis: its sampling and projected-gradient results are estimates, while the quadratic and sector results are the formal certificates. A non-grid benchmark is proposed but explicitly not run.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Formal verification, neural control, nonlinear systems, sector bounds, Lur'e systems, interval arithmetic, Lyapunov methods.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Learned controllers are attractive because they can represent state-dependent decisions that are difficult to tune by hand. Their safety argument is less attractive. A deployment claim needs more than a successful rollout: it needs a statement that every trajectory from a specified set stays safe, including trajectories that were not sampled during training. Neural Lyapunov methods, robust neural-network verification, and control-aware training have made this problem more tractable \cite{chang2019neural,yang2024lyapunov,shi2024certified}.
+
+The remaining barrier is dimensional. A verifier that tiles a box into three local regions per coordinate faces a worst-case cell count proportional to $\NBranchBase^d$, where $d$ is the state dimension. CROWN and beta-CROWN reduce the constant and use learned split constraints, but their branch-and-bound search still inherits the input dimension \cite{zhang2018crown,wang2021betacrown,shi2024genbab}. In practice, the neural certificate families used for nonlinear control often become fragile around \NVerifierLow{} to \NVerifierHigh{} dimensions. This is a mismatch with physical AI systems, where the plant state can include many coupled positions, velocities, actuator states, and network variables.
+
+This paper develops a complementary route. It does not ask a neural verifier to discover the geometry of the entire certificate. Instead, it asks the modeler to expose scalar nonlinearities that are physically meaningful on boxes. Sinusoidal couplings, saturating actuators, droop-like frequency channels, and other monotone or bounded nonlinearities are represented by sector constraints. A single semidefinite program searches for a quadratic certificate, while interval arithmetic checks the resulting inequality with outward rounding. The method is therefore a general certificate pipeline for a continuous-time system, not a power-grid-specific Lyapunov function.
+
+The contributions are:
+
+\begin{itemize}
+  \item a reusable algorithm for $\dot{x}=f(x)+g(x)u$ with sector-bounded nonlinearities and saturated neural residual control;
+  \item a Q-form Lur'e S-procedure that keeps certificate synthesis convex and supports certificate-in-the-loop controller synthesis through $Y=KQ$;
+  \item an interval Cholesky proof of the negated LMI, with box adaptation and a clear accounting of proof pivots;
+  \item a cone construction for Lipschitz-bounded learned residuals, using spectral normalization and the same LMI;
+  \item a flagship \NState-state case study, without a robotics benchmark result, and an honest report of where neural certificate families failed in the E13 to E16 ladder.
+\end{itemize}
+
+The paper is organized as follows. Section~II defines the system class. Section~III gives the algorithm and exact conditions. Section~IV presents the only fully run instance. Section~V explains the neural-verification ladder. Section~VI gives a checklist and a proposed, not-run evaluation in a new domain. Sections~VII and VIII discuss related work and limitations.
+
+\section{Problem Statement and General System Class}
+
+Consider a continuous-time control-affine system
+\begin{equation}
+  \dot{x}=f(x)+g(x)u, \qquad x\in\R^n,
+  \label{eq:general}
+\end{equation}
+with a controller
+\begin{equation}
+  u=\sat(Kx+\phi(x)).
+  \label{eq:controller}
+\end{equation}
+Here $\sat$ may act componentwise or through a known diagonal actuator model. The matrix $K$ is the linear part and $\phi$ is a learned residual. We seek a region $\mathcal{X}$ and a certificate $V(x)=x^\top P x$ such that the closed-loop vector field points inward on the certificate boundary and the trajectories remain in the model's valid operating region.
+
+The method applies when $f$ can be represented locally by a linear part plus scalar nonlinear channels. On a box $\mathcal{B}$, write
+\begin{equation}
+  \dot{x}=A_0x+\mathsf{B}\eta(\mathsf{C}x)+\mathsf{G}u,
+  \label{eq:lure}
+\end{equation}
+where $\eta$ is a vector of scalar channels. A channel $\eta_i$ is sector bounded on its scalar interval when
+\begin{equation}
+  \alpha_i z_i^2\leq z_i\eta_i(z_i)\leq\beta_i z_i^2.
+  \label{eq:sector}
+\end{equation}
+The interval may cross the origin; the bound is on the graph, not on a sampled training set. The sector can contain a trigonometric coupling, a rate limiter, a saturating actuator, a dead-zone approximation, or a droop channel. A droop is simply frequency feedback whose gain is reduced when the actuator reaches its power limit.
+
+The residual is required to remain inside a norm cone,
+\begin{equation}
+  \|\phi(x)\|_2\leq\gamma\|x\|_2,
+  \label{eq:cone}
+\end{equation}
+for all $x$ in the certificate. This condition is weaker than requiring a globally small network: it only has to hold on the certified region. It can be enforced by spectral normalization and verified by the product of layer norms. The result is a robust stability statement for a family of learned residuals, not only for the weights seen during simulation.
+
+\section{Method}
+
+Figure~\ref{fig:flow} summarizes the pipeline. The input is a control-affine model, a collection of boxes, actuator limits, and a chosen residual architecture. The output is a guarded certificate and a report of the intervals that were proved.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{figs/method_flow}
+  \caption{General certificate pipeline. Sector decomposition exposes scalar nonlinearities, one convex program searches for the certificate and optional linear controller, and interval Cholesky verifies the solved matrix inequality.}
+  \label{fig:flow}
+\end{figure*}
+
+\subsection{Sector decomposition on boxes}
+
+The first step is a rigorous scalar overapproximation. For each channel, choose an interval for its input on a state box. Compute the extrema of $\eta_i(z_i)/z_i$ or of the corresponding incremental slope, including the limit at the origin. Interval evaluation of the derivative can certify monotonicity; otherwise an interval subdivision is used only in this scalar preprocessing step. For a sinusoidal coupling, the derivative is bounded directly. For a saturation, the extrema occur at a breakpoint or at the interval endpoint. The resulting $[\alpha_i,\beta_i]$ contains the true sector on the whole box.
+
+Set $\psi_i=\eta_i-\alpha_i z_i$ and $k_i=\beta_i-\alpha_i$. Then
+\begin{equation}
+  \psi_i(\psi_i-k_i z_i)\leq 0.
+  \label{eq:shifted-sector}
+\end{equation}
+This transformation makes the plant a Lur'e system with a sector $[0,k_i]$. Saturating inputs stay in the model: their chord slope is included in the sector rather than being excluded by an unsaturation assumption.
+
+\subsection{Q-form Lur'e S-procedure}
+
+For a fixed controller, let
+\begin{equation}
+  A=A_0+\mathsf{B}\diag(\alpha)\mathsf{C}+\mathsf{G}K,
+  \qquad \mathcal{K}=\diag(k).
+  \label{eq:shifted-linear}
+\end{equation}
+With $V=x^\top P x$, the S-procedure condition for $\dot V+\beta V\leq 0$ is
+\begin{equation}
+  \begin{bmatrix}
+  A^\top P+PA+\beta P & P\mathsf{B}+\mathsf{C}^\top\mathcal{K}\Lambda\\
+  \star & -2\Lambda
+  \end{bmatrix}\preceq 0,
+  \label{eq:pform}
+\end{equation}
+where $\Lambda\succ0$ is diagonal. The inverse variables $Q=P^{-1}$ and $T=\Lambda^{-1}$ give the Q-form
+\begin{equation}
+  \begin{bmatrix}
+  AQ+QA^\top+\beta Q & \mathsf{B}T+Q\mathsf{C}^\top\mathcal{K}\\
+  \star & -2T
+  \end{bmatrix}\preceq0.
+  \label{eq:qform}
+\end{equation}
+
+This form is affine in $Q$ and $T$ when $K$ is fixed. It supports box adaptation because the sector endpoints are recomputed after a box changes. The optimization is
+\begin{equation}
+  \max_{Q\succ0,T\succ0}\ \log\det Q
+  \quad\text{subject to}\quad \eqref{eq:qform},
+  \label{eq:logdet}
+\end{equation}
+with a small strictness margin retained for the interval check. The log determinant is a volume proxy, not a claim that the certificate is the true region of attraction.
+
+\subsection{Interval proof and box adaptation}
+
+The floating-point solver is not the proof. After solving, evaluate the negated LMI, $-\LMI$, with \NIntervalDigits-digit directed intervals. An interval Cholesky factorization is accepted only when every pivot has a strictly positive lower endpoint. The same check is applied to $P$ and to the quadratic containment constraints. This proves a matrix inequality containing the solver's rounded output, so a solver status of optimal is not used as evidence by itself.
+
+The certificate sublevel set is contained in a box by a linear condition in $Q$. If the $i$th box face is $|c_i^\top x|\leq h_i$, then
+\begin{equation}
+  c_i^\top Qc_i\leq h_i^2
+  \label{eq:containment}
+\end{equation}
+is sufficient for $\{x:x^\top Px\leq 1\}$ to stay inside that face pair. After a proof succeeds, inactive boxes can be tightened to their realized extent and active boxes can be widened. A proposed update is kept only when the interval-proved set grows. In the flagship run, the base adaptive LMI required \NEPivots{} pivots, while the residual-cone check used \NGammaPivots{} pivots.
+
+\subsection{Certificate-in-the-loop synthesis}
+
+When the linear controller is also a design variable, use $Y=KQ$. The upper-left block in \eqref{eq:qform} becomes
+\begin{equation}
+  A_0Q+QA_0^\top+\mathsf{G}Y+Y^\top\mathsf{G}^\top+\beta Q,
+  \label{eq:synthesis}
+\end{equation}
+which is affine in $Q$ and $Y$. The controller and certificate are therefore obtained from one convex program. The recovered controller is $K=YQ^{-1}$ and is checked again with the actuator sectors used during synthesis. This is important for physical AI: the optimizer cannot trade a larger certificate for a controller that is outside the actuator model.
+
+\subsection{Certified cone for a learned residual}
+
+Suppose a network $N$ has layer spectral norms $s_\ell$. Use
+\begin{equation}
+  \phi(x)=\gamma\frac{N(x)-N(0)}{\prod_\ell s_\ell}.
+  \label{eq:spectral}
+\end{equation}
+Then $\|\phi(x)\|_2\leq\gamma\|x\|_2$ for a one-Lipschitz activation. To find the largest admissible residual gain, append the norm-bounded channel to the same LMI and bisect on $\gamma$. Every bisection candidate is accepted only when the interval Cholesky check succeeds. In the case study, the proved value is \NGamma{} at $\beta=\NGammaBeta{}$ after \NGammaSteps{} bisection solves.
+
+\subsection{Validated integration and clearing guards}
+
+The certificate proves post-event invariance. To turn that into a critical clearing time, integrate the fault-on trajectory with a validated Lohner/Taylor enclosure of order \NIntegrOrder{}. The integration step computes a set enclosure, not a point estimate. The critical clearing guard is the first time the fault-on enclosure exits the post-fault certificate. At a saturation kink, the vector field changes formula. We use the Alekseev variation-of-constants formula to carry the enclosure across the switching event and to avoid silently treating the kink as smooth. A clearing time is reported only if the interval trajectory is inside the guard before clearing and the post-fault certificate applies after clearing.
+
+\subsection{Algorithm and complexity}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{figs/case_study}
+  \caption{Case-study view of the interval-proved residual cone and the two headline checks. The coverage bar is the median ratio of certified to simulated boundary distance. The residual bar is the largest positive change in simulated clearing time after adding the cone-bounded residual.}
+  \label{fig:case}
+\end{figure}
+
+\noindent\fbox{\begin{minipage}{0.96\columnwidth}
+\textbf{Input:} a control-affine model, a set of state boxes, scalar channel descriptions, actuator limits, and a residual architecture.
+
+\textbf{Repeat:} compute rigorous sector endpoints on each box; solve the Q-form program, optionally with $Y=KQ$; recover $P$ and $K$; run interval Cholesky on the negated LMI, $P$, and containment constraints; adapt boxes only after a successful proof.
+
+\textbf{Residual:} add the norm-bounded residual channel, bisect on $\gamma$, and accept the largest interval-proved cone.
+
+\textbf{Guard:} use validated fault-on integration and the saturation-aware clearing test when a transient event must be certified.
+
+\textbf{Output:} a certificate, controller, cone gain, pivot report, box extents, and event guards.
+\end{minipage}}
+
+The algorithm avoids a neural branch-and-bound tree whose cells grow like $\NBranchBase^d$. Its main search cost is one convex program per box update and one interval proof per accepted candidate. The interval Cholesky cost grows with the LMI dimension and with the number of pivots. That cost is visible and auditable: the flagship base certificate has \NEPivots{} pivots and the cone check has \NGammaPivots{}.
+
+\section{Case Study: The Only Full Instance}
+
+The flagship instance is the classical lossy New England NE39 grid. NE39 is a standard \NBus-bus benchmark with \NMachine{} synchronous machines. A lossy grid retains line conductances, so the transfer terms are not forced to be lossless. The model has \NState{} coordinates after removing the uniform angle reference. A droop is local frequency feedback: a frequency deviation changes the commanded power. Every droop actuator is saturated inside the certificate, including the flat portions of the limiter.
+
+The certificate uses adaptive angle and frequency boxes, the sector LMI at $\beta=\NEBeta$, and interval Cholesky. Over \NDirs{} directions, the median certified distance to the simulated boundary is \NCoverage\%, with a range of \NCoverageMin\% to \NCoverageMax\%. This is a directional boundary comparison, not a volume claim. The formal certificate itself is the invariant set; the simulation only provides context for its scale.
+
+For a bolted bus fault, the clearing time is the time at which the fault-on trajectory first exits the post-fault invariant set. The adaptive certificate produces proved clearing intervals for all \NBus{} bus faults, from \NCctMin{} to \NCctMax{} ms, with a median certified-to-simulated ratio of \NCctRatio\%. A clearing interval is not the same as a simulated critical clearing time: the former is guaranteed by the certificate and the validated guard, while the latter is a numerical comparison.
+
+The learned residual experiment illustrates the intended use and the limit of the method. The cone proof gives $\|\phi(x)\|\leq\NGamma\|x\|$ with \NGammaPivots{} interval pivots. A spectral-normalized residual with target gain \NResidualGamma{} was compared with the linear controller on the same event set. It improves simulated clearing time on \NResidualChanged{} buses by only \NResidualGainMin{} to \NResidualGainMax{} ms and shortens none. This is an honest result: the cone is conservative and the linear $K$ already saturates the actuators, so the safe residual has little room to improve the case study.
+
+The case study demonstrates the general mechanism rather than a universal grid result. Its transferable ingredients are the scalar sector decomposition, the convex Q-form, the interval proof, and the cone interface. Its non-transferable ingredients are the particular state coordinates, grid data, fault model, and actuator limits.
+
+\section{Why Other Neural Certificate Families Failed at Higher Dimension}
+
+The E13 to E16 ladder is useful because it separates a sound certificate from a promising search result. The ladder uses slices of the same grid to diagnose the neural verification bottleneck. It is not a second full benchmark, and none of its sampling or projected-gradient values should be read as formal guarantees.
+
+E13 supplies the quadratic floor. On the \NROASixDim-D slice, the closed-form certificate has level \NQuadRhoSix{} and reaches \NQuadExtentSixMin\% to \NQuadExtentSixMax\% of the half-width. On the \NROATenDim-D slice, the level is \NQuadRhoTen{} and the extent is \NQuadExtentTenMin\% to \NQuadExtentTenMax\%. These are formal quadratic checks, not neural estimates. The floor is small but sound and gives a valid initialization for a region-of-attraction objective.
+
+E13 also explains why a box-wide neural decrease test fails. Across \NMetricSeeds{} metric-network seeds, the lowest discovered decrease violation lies at \NMetricViolationDistMin\% to \NMetricViolationDistMax\% of the half-width, above the sublevel set permitted by the box. The largest sublevel set found inside the box occupies only \NMetricShareMin\% to \NMetricShareMax\% of the box volume. The unrestricted cui1 variant is different: it has \NCuiViolMin{} to \NCuiViolMax{} confirmed violations, with the lowest found violation at \NCuiDistMin\% to \NCuiDistMax\% of the half-width. The first failure is shape; the second is local.
+
+E14 trains a region-of-attraction neural Lyapunov function from the quadratic floor. In the \NROASixDim-D run, \NROASteps{} training steps and sampling plus projected-gradient search found no decrease violation inside the claimed sublevel set. The claimed box scale was \NROASixBox\%, versus a quadratic geometric scale of \NROASixQuad\%. This is an estimate, not a certificate. The \NROATenDim-D run found a genuine projected-gradient violation with minimum decrease value \NROATenPGD{} inside a \NROATenBox\% box after the same training budget. It therefore fails as a certificate.
+
+E16 changes the proof object rather than asking a neural verifier to tile the full input box. It includes saturation in the sector decomposition, adapts boxes, and verifies the LMI with interval arithmetic. The comparison is instructive: the neural results are useful for diagnosis and initialization, while the sector cone is the object that scales to the full physical state in this paper.
+
+\section{What a New Domain Needs and a Proposed Evaluation}
+
+A new physical-AI domain can use the method if it supplies the following inputs:
+
+\begin{itemize}
+  \item a control-affine or locally control-affine model and an equilibrium or operating tube;
+  \item a decomposition of nonlinear terms into scalar channels with rigorous sector bounds on declared boxes;
+  \item a saturation model, including actuator limits and any rate or dead-zone behavior that is inside the proof;
+  \item a box policy that records why each update was accepted and an interval solver that checks the final matrices;
+  \item a validated event model if the claim concerns a transient guard, including switching or saturation kinks;
+  \item a clear distinction between formal certificates, simulation comparisons, and counterexample searches.
+\end{itemize}
+
+\paragraph{Proposed evaluation, not run.}
+The next evaluation should instantiate the same pipeline on a non-grid physical system, such as a multi-joint manipulator or a coupled multi-drone model. The experiment should define the coordinates, actuator saturations, nonlinear couplings, operating boxes, and safety guards before any controller training. It should compare a neural verifier, a box-wide quadratic certificate, and the adaptive sector-cone certificate at matched precision. No result, benchmark number, or robotics conclusion is claimed here: this evaluation is proposed and was not run in this paper.
+
+The open gaps are clear. Communication latency and delay should be placed inside the certificate with a Lyapunov-Krasovskii functional. Piecewise sectors could reduce conservatism by joining local inequalities without returning to full branch-and-bound. Local CROWN tightening of the actual neural weights could complement the global cone, especially when the spectral product is loose. These are extensions of the interface, not hidden results.
+
+\section{Related Work}
+
+Neural robustness verifiers such as CROWN and its extensions propagate linear bounds through a network, while beta-CROWN and related branch-and-bound methods add learned split constraints \cite{zhang2018crown,xu2020autolirpa,wang2021betacrown,shi2024genbab}. They are effective when the input dimension and the number of active splits are manageable. The method here changes the verification object: it verifies the plant nonlinearities by sectors and treats the learned residual as a norm-bounded uncertainty channel.
+
+Neural Lyapunov control and certified training learn a Lyapunov function or controller jointly with a decrease condition \cite{chang2019neural,yang2024lyapunov,shi2024certified,liu2024lyznet}. Those methods provide a useful foundation for the E13 and E14 ladder. Their verification condition can nevertheless become expensive when it is imposed over a whole high-dimensional box. The sector-cone method is complementary: a neural residual can be certified after synthesis without asking the verifier to resolve every activation region.
+
+Lur'e systems, the S-procedure, and semidefinite Lyapunov inequalities provide the control-theoretic backbone \cite{boyd1994lmi,khalil2002nonlinear}. Sector conditions are classical, but their use here is deliberately physical: each bound is attached to a model channel, saturation is included, and the box is adapted from the proved set. Interval methods and validated integration provide the numerical backbone \cite{lohner1987enclosing,nedialkov1999validated,moore2009interval}. Power-system transient-stability work supplies the flagship model and the language of clearing time \cite{cui2022lyapunov,chiang1989energy}.
+
+\section{Limitations}
+
+The method is not a free theorem for arbitrary neural controllers. Its limitations are:
+
+\begin{itemize}
+  \item Sector bounds can be conservative. If a channel has a wide or non-monotone slope range, the LMI may reject a safe controller or return a small set.
+  \item The interval proof checks the declared model. Unmodeled sensor noise, actuator dynamics, delay, and parameter drift need their own channels or robust margins.
+  \item The cone can be much looser than local bounds on the actual neural weights. The case study shows that a proved residual may add almost no performance when the linear controller already saturates the actuators.
+  \item Validated event integration is more expensive than a floating-point simulation and must account for every vector-field switch. A post-fault invariant set does not by itself prove the fault-on trajectory reaches it.
+  \item The case study is one lossy NE39 instance. It demonstrates a general method but does not establish performance on robotics, aerospace, or other physical systems.
+  \item The E13 and E14 sampling and projected-gradient searches are estimates, not formal certificates. The proposed non-grid evaluation is explicitly not run.
+\end{itemize}
+
+\section*{Reproducibility}
+
+All measured values in this manuscript are generated by \texttt{paper\_p3/make\_numbers.py} from checked-in result files. The source mapping is in \texttt{paper\_p3/numbers\_sources.txt}. The two figures are generated by \texttt{paper\_p3/make\_figures.py}; their backgrounds are transparent and their plotted case-study values are loaded from the same JSON files. The paper reports no robotics benchmark result.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
