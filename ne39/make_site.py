@@ -1,8 +1,8 @@
-"""Builds the minimal NE39 site (site_ne39/index.html) in the Steadfast style.
+"""Builds the minimal NE39 site (ne39/index.html) in the Steadfast style.
 
 Every number comes from the macros in paper_ne39_ieee/numbers.tex (which make_numbers.py writes from result files);
 figures are drawn from results/e16/cct_bus.json and results/e19/cct19.json with black ink on a transparent background.
-Run: python site_ne39/make_site.py
+Run: python ne39/make_site.py
 """
 import json, os, re, shutil
 import numpy as np
@@ -141,4 +141,4 @@ html = f"""<!DOCTYPE html>
 </body></html>
 """
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
-print("wrote site_ne39/index.html and figs")
+print("wrote ne39/index.html and figs")
