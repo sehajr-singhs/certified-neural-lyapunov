@@ -6,7 +6,28 @@ ld = lambda f: json.load(open(os.path.join(R, f))) if os.path.exists(os.path.joi
 S = {}
 ms = lambda v: None if v is None else round(1000 * v, 1)
 
-n1 = ld("n1.json")
+def merge(base, fix, key):
+    """Rows of the sim-only rerun with the washout slow-tail test (results/e27/*_wofix.json) replace the washout
+    controllers' simulation fields; proof fields (certificate info, proved flags) are kept from the first run."""
+    if not base or not fix: return base
+    old = {key(r): r for r in base["rows"]}
+    for r in fix["rows"]:
+        o = old.get(key(r))
+        if o is None: continue
+        if "ladder" in r:
+            ol = {x["step_mw"]: x for x in o["ladder"]}
+            for x in r["ladder"]:
+                for f in ("cert", "proved", "proof_stop"):
+                    if f in ol.get(x["step_mw"], {}): x[f] = ol[x["step_mw"]][f]
+            proved = [x["step_mw"] for x in r["ladder"] if x.get("proved")]; r["max_proved_step_mw"] = max(proved) if proved else 0.0
+        else:
+            r["cert"] = o.get("cert", r.get("cert"))
+        r["rerun"] = "sim-only rerun with the slow-tail test"
+        base["rows"][base["rows"].index(o)] = r
+    return base
+
+
+n1 = merge(ld("n1.json"), ld("n1_wofix.json"), lambda r: (r["index"], r["ctrl"]))
 if n1:
     tab = {}
     for r in n1["rows"]:
@@ -30,9 +51,9 @@ if n1:
             if lat:
                 d2 = [tab[i][c]["sim_100ms_latency_ms"] - tab[i]["droop"]["sim_ms"] for i in tab]
                 agg[c].update(sim100_better=sum(x > 2 for x in d2), sim100_worse=sum(x < -2 for x in d2))
-    S["n1"] = dict(source="results/e27/n1.json", per_contingency=tab, aggregate=agg)
+    S["n1"] = dict(source="results/e27/n1.json (washout rows: n1_wofix.json)", per_contingency=tab, aggregate=agg)
 
-kp = ld("kappa.json")
+kp = merge(ld("kappa.json"), ld("kappa_wofix.json"), lambda r: (r["bus"], r["ctrl"]))
 if kp:
     rows = kp["rows"]; ctrls = kp["ctrls"]; agg = {}
     by = {(r["bus"], r["ctrl"]): r for r in rows}
@@ -50,11 +71,11 @@ if kp:
                 d2 = [by[(b, c)]["sim_cct_s_d100"] - by[(b, "droop")]["sim_cct_s_d0"] for b in range(1, 40) if (b, c) in by and "sim_cct_s_d100" in by[(b, c)]]
                 agg[c].update(sim100_better=sum(x > 0.002 for x in d2), sim100_worse=sum(x < -0.002 for x in d2))
     old = json.load(open(os.path.join(ROOT, "results", "e16", "cct_bus_k0.7.json")))
-    S["kappa0.7"] = dict(source="results/e27/kappa.json", aggregate=agg, per_bus={f"{b}": {c: by.get((b, c)) for c in ctrls} for b in range(1, 40)},
+    S["kappa0.7"] = dict(source="results/e27/kappa.json (washout rows: kappa_wofix.json)", aggregate=agg, per_bus={f"{b}": {c: by.get((b, c)) for c in ctrls} for b in range(1, 40)},
                          e16_droop_k07=dict(source="results/e16/cct_bus_k0.7.json (robust certificate for kappa in [0.7, 1.3])",
                                              worst_sim_ms=ms(min(r["sim_cct_s"] for r in old["rows"])), worst_cert_ms=ms(old["summary"]["robustM_b0.1_k0.7-1.3_P"]["min_cert_s"])))
 
-lo = ld("load.json")
+lo = merge(ld("load.json"), ld("load_wofix.json"), lambda r: (r["bus"], r["ctrl"]))
 if lo:
     agg = {}; per = {}
     for r in lo["rows"]:
@@ -70,7 +91,7 @@ if lo:
     for c in agg:
         mp = [per[b][c]["max_proved_mw"] for b in per if c in per[b]]
         agg[c]["max_proved_step_mw_min_over_buses"] = min(mp); agg[c]["max_proved_step_mw_per_bus"] = {b: per[b][c]["max_proved_mw"] for b in per if c in per[b]}
-    S["load_steps"] = dict(source="results/e27/load.json", note="proved = proof attempted only up to the first unproved step per bus; survives counts are over the 16 buses",
+    S["load_steps"] = dict(source="results/e27/load.json (washout rows: load_wofix.json); proofs attempted for droop, wa_wo, wa_ref only", note="proved = proof attempted only up to the first unproved step per bus; survives counts are over the 16 buses",
                            aggregate=agg, e16_droop=dict(source="results/e16/load_step_droop_b0.1_3-4-...-29.json", max_proved_mw_all_buses=300.0))
 
 g = ld("res_gamma.json"); tr = ld("res27_train.json"); evs = [ld("res27_eval_main.json"), ld("res27_eval_drop.json")]

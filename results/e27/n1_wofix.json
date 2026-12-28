@@ -1,0 +1,309 @@
+{
+ "rows": [
+  {
+   "index": 0,
+   "label": "fault at bus 29, trip 28-29",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.295,
+   "sim_cct_s_d0": 0.40900000000000003,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.361,
+   "capped_d100": false,
+   "seconds": 137.3
+  },
+  {
+   "index": 0,
+   "label": "fault at bus 29, trip 28-29",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.295,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [],
+   "cert_cct_s": null,
+   "seconds": 55.7
+  },
+  {
+   "index": 1,
+   "label": "fault at bus 29, trip 26-29",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.305,
+   "sim_cct_s_d0": 0.41200000000000003,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.364,
+   "capped_d100": false,
+   "seconds": 139.3
+  },
+  {
+   "index": 1,
+   "label": "fault at bus 29, trip 26-29",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.305,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [],
+   "cert_cct_s": null,
+   "seconds": 59.2
+  },
+  {
+   "index": 2,
+   "label": "fault at bus 26, trip 26-29",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.39,
+   "sim_cct_s_d0": 0.522,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.449,
+   "capped_d100": false,
+   "seconds": 145.4
+  },
+  {
+   "index": 2,
+   "label": "fault at bus 26, trip 26-29",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.39,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [],
+   "cert_cct_s": null,
+   "seconds": 59.2
+  },
+  {
+   "index": 3,
+   "label": "fault at bus 28, trip 28-29",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.399,
+   "sim_cct_s_d0": 0.665,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.541,
+   "capped_d100": false,
+   "seconds": 142.0
+  },
+  {
+   "index": 3,
+   "label": "fault at bus 28, trip 28-29",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.399,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [],
+   "cert_cct_s": null,
+   "seconds": 58.1
+  },
+  {
+   "index": 4,
+   "label": "fault at bus 26, trip 26-28",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.403,
+   "sim_cct_s_d0": 0.528,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.455,
+   "capped_d100": false,
+   "seconds": 151.3
+  },
+  {
+   "index": 4,
+   "label": "fault at bus 26, trip 26-28",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.403,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "seconds": 58.1
+  },
+  {
+   "index": 5,
+   "label": "fault at bus 26, trip 25-26",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.418,
+   "sim_cct_s_d0": 0.531,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.098
+   ],
+   "cert_cct_s": 0.098,
+   "sim_cct_s_d100": 0.457,
+   "capped_d100": false,
+   "seconds": 153.1
+  },
+  {
+   "index": 5,
+   "label": "fault at bus 26, trip 25-26",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.418,
+   "sim_cct_s_d0": 0.481,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.074
+   ],
+   "cert_cct_s": 0.074,
+   "seconds": 89.0
+  },
+  {
+   "index": 6,
+   "label": "fault at bus 28, trip 26-28",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.43,
+   "sim_cct_s_d0": 0.678,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "sim_cct_s_d100": 0.554,
+   "capped_d100": false,
+   "seconds": 153.0
+  },
+  {
+   "index": 6,
+   "label": "fault at bus 28, trip 26-28",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.43,
+   "sim_cct_s_d0": 0.0,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "seconds": 59.1
+  },
+  {
+   "index": 7,
+   "label": "fault at bus 26, trip 26-27",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.444,
+   "sim_cct_s_d0": 0.544,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.109
+   ],
+   "cert_cct_s": 0.109,
+   "sim_cct_s_d100": 0.47100000000000003,
+   "capped_d100": false,
+   "seconds": 157.9
+  },
+  {
+   "index": 7,
+   "label": "fault at bus 26, trip 26-27",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.444,
+   "sim_cct_s_d0": 0.598,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "seconds": 89.9
+  },
+  {
+   "index": 8,
+   "label": "fault at bus 6, trip 6-11",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.474,
+   "sim_cct_s_d0": 0.507,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.105
+   ],
+   "cert_cct_s": 0.105,
+   "sim_cct_s_d100": 0.47300000000000003,
+   "capped_d100": false,
+   "seconds": 145.7
+  },
+  {
+   "index": 8,
+   "label": "fault at bus 6, trip 6-11",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.474,
+   "sim_cct_s_d0": 0.521,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    -0.001
+   ],
+   "cert_cct_s": -0.001,
+   "seconds": 80.4
+  },
+  {
+   "index": 9,
+   "label": "fault at bus 25, trip 25-26",
+   "ctrl": "wa_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.495,
+   "sim_cct_s_d0": 0.578,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.11
+   ],
+   "cert_cct_s": 0.11,
+   "sim_cct_s_d100": 0.502,
+   "capped_d100": false,
+   "seconds": 113.1
+  },
+  {
+   "index": 9,
+   "label": "fault at bus 25, trip 25-26",
+   "ctrl": "k60_wo",
+   "cert": "reused from the first run",
+   "e18_droop_sim_cct_s": 0.495,
+   "sim_cct_s_d0": 0.598,
+   "capped_d0": false,
+   "cert_cct_by_beta_s": [
+    0.088
+   ],
+   "cert_cct_s": 0.088,
+   "seconds": 48.7
+  }
+ ],
+ "mode": "n1",
+ "Tw": 5.0,
+ "ctrls": [
+  "wa_wo",
+  "k60_wo"
+ ],
+ "delays_ms": [
+  0.0,
+  100.0
+ ],
+ "K_wa": "/kaggle/working/run/w/results/e27/kn24_kaggle/wn_kn24_q0.02_K.npy",
+ "K_60": "/kaggle/working/run/w/results/e22/wa_k60_d0.5_w4_K.npy",
+ "seconds": 558.5
+}
