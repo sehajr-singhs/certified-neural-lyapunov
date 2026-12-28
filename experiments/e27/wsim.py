@@ -4,9 +4,10 @@ e_m: PMU measurement of e against the PRE-event reference (d_ref, om_ref). Optio
 sampled at PMU_HZ, delivered DELAY_MS later, held. Optional dropout: the measured entries of the dropped machines
 (r_i and w_i; machine 1 only w_1, its angle is the angle reference) are zero. The local droop c w is instantaneous.
 RK4 at 1 ms. Tw = 0 means no washout (u = sat(c w + y)).
-Stability after clearing: simulate HORIZON s on the post-event system; stable if max |e~| < 1e-3 (deviation from the
-post-event equilibrium, E16/E22 criterion), OR if a proved post-event certificate (P over (e~, z~)) is given and the
-final augmented deviation satisfies V <= 1 (inside a proved invariant set that decays to the equilibrium).
+Stability after clearing: simulate on the post-event system; without washout 20 s and max |e~| < 1e-3 (E16/E22
+criterion); with washout 40 s and max |e~| < 1e-2, because the washout leaves a slow mode (about 0.06 /s at Tw = 5 s,
+measured: a 600 MW step reaches |e~| = 1e-3 only after about 40 s). Losses of synchronism blow up, so this is not
+sensitive to the tolerance.
 """
 import os, sys
 import numpy as np
@@ -47,8 +48,9 @@ class Sys:
 
 
 def _f(X, z, y_hold, c, s, ref):
-    d, w = X[:, :n], X[:, n:]; dij = d[:, :, None] - d[:, None, :]
-    Pe = (s.F * np.sin(dij)).sum(-1) + (s.G * (np.cos(dij) - np.eye(n))).sum(-1)
+    d, w = X[:, :n], X[:, n:]; sn, cs = np.sin(d), np.cos(d)
+    # sum_j F_ij sin(d_i - d_j) + G_ij (cos(d_i - d_j) - [i = j]) via the angle-difference identities (exact)
+    Pe = sn * (cs @ s.F.T) - cs * (sn @ s.F.T) + cs * (cs @ s.G.T) + sn * (sn @ s.G.T) - np.diag(s.G)
     y = c.y(err(X, *ref) * c.mask) if y_hold is None else y_hold
     v = L.coff * w + (y - z if c.wash else y)
     u = np.clip(v, -L.umax, L.umax)
@@ -78,23 +80,28 @@ class State:
 
 
 def advance(st, c, s, ref, nsteps, keep=False):
-    """In place; keep=True returns the list of single-element snapshots (only for batch size 1)."""
+    """In place; keep=True returns the list of single-element snapshots (only for batch size 1). The PMU history is
+    a ring buffer here (offset o lives at column (p + o) % HL) and is stored newest-first in the State."""
     out = [st.take([0])] if keep else None
-    b = np.arange(len(st.X))
+    b = np.arange(len(st.X)); p = 0
     for _ in range(nsteps):
         if c.HL:
             j = np.floor((st.kstep - c.delay) / c.ps) * c.ps
             off = np.minimum((st.kstep - j).astype(int), c.HL - 1)
-            y_hold = c.y(st.H[b, off])
+            y_hold = c.y(st.H[b, (p + off) % c.HL])
         else:
             y_hold = None
         st.X, st.z = _rk4(st.X, st.z, y_hold, c, s, ref)
         if not np.isfinite(st.X).all():
             st.X = np.nan_to_num(st.X, nan=1e3, posinf=1e3, neginf=-1e3); st.z = np.nan_to_num(st.z, nan=1e3, posinf=1e3, neginf=-1e3)
         if c.HL:
-            st.H = np.concatenate([(err(st.X, *ref) * c.mask)[:, None], st.H[:, :-1]], 1)
+            p = (p - 1) % c.HL; st.H[:, p] = err(st.X, *ref) * c.mask
         st.kstep = st.kstep + 1
-        if keep: out.append(st.take([0]))
+        if keep:
+            q = st.take([0])
+            if c.HL: q.H = np.roll(q.H, -p, axis=1)
+            out.append(q)
+    if c.HL and p: st.H = np.roll(st.H, -p, axis=1)
     return out
 
 
@@ -106,44 +113,69 @@ def aug_dev(X, z, c, ref, eq, K):
     return np.concatenate([ed, z - zs], 1) if c.wash else ed
 
 
-def stable(st, c, post, ref, eq, horizon=20.0, Pcert=None):
-    st = st.take(np.arange(len(st.X))); advance(st, c, post, ref, int(horizon / DT))
-    ed = err(st.X, eq["delta"], eq["om0"]); ok = np.nan_to_num(np.abs(ed), nan=9).max(1) < 1e-3
-    if Pcert is not None:
-        x = aug_dev(st.X, st.z, c, ref, eq, c.K)
-        if x.shape[1] == Pcert.shape[0]:
-            ok = ok | (np.einsum("bi,ij,bj->b", x, Pcert, x) <= 1.0)
-    return ok
+def stable(st, c, post, ref, eq, horizon=None, tol=None, chunk=500):
+    """Washout loops have a slow mode (about 0.06 /s at Tw = 5 s): 40 s horizon, |e~| < 1e-2. Without washout: 20 s, 1e-3.
+    Early exits (checked every 0.5 s): a case is unstable once a relative angle deviation exceeds 10 rad (pole slip) or
+    the state is non-finite, and stable once max |e~| < tol / 10 (and, with washout, |z~| < tol / 10): both settled."""
+    horizon = (40.0 if c.wash else 20.0) if horizon is None else horizon; tol = (1e-2 if c.wash else 1e-3) if tol is None else tol
+    st = st.take(np.arange(len(st.X))); B = len(st.X); res = np.zeros(B, bool); act = np.arange(B); steps = int(horizon / DT)
+    done = 0
+    while done < steps and len(act):
+        m = min(chunk, steps - done); sub = st.take(act); advance(sub, c, post, ref, m); done += m
+        x = aug_dev(sub.X, sub.z, c, ref, eq, c.K); ed = np.nan_to_num(np.abs(x[:, :k]), nan=99.0)
+        bad = (ed[:, :n - 1].max(1) > 10.0) | ~np.isfinite(sub.X).all(1)
+        good = np.nan_to_num(np.abs(x), nan=99.0).max(1) < tol / 10
+        if done >= steps: good = ed.max(1) < tol
+        res[act[good & ~bad]] = True
+        keep = ~(bad | good)
+        st.X[act], st.z[act] = sub.X, sub.z
+        if st.H is not None: st.H[act] = sub.H
+        st.kstep[act] = sub.kstep
+        act = act[keep]
+    return res
 
 
-def fault_cct(c, fault_sys, post_sys, ref, eq, TF=1.0, Pcert=None, Pcert_proof=None, horizon=20.0):
+def rebase(st, c, ref_old, ref_new):
+    """Reference update (the 'reference-updated' variant): the measured history is re-expressed against ref_new."""
+    if st.H is not None:
+        X0 = np.concatenate([ref_new[0], np.full(n, ref_new[1])])[None]
+        st.H = st.H - (err(X0, *ref_old) * c.mask)[:, None]
+    return st
+
+
+def fault_cct(c, fault_sys, post_sys, ref, eq, TF=1.0, Pcert=None, ref_post=None, keep_traj=False):
     """Simulated CCT (10 ms grid then 1 ms, as cct_wa.py) and the certified CCT = first exit of the fault-on augmented
-    trajectory from {V <= 1} of Pcert_proof (the proved post-event certificate of this controller)."""
+    trajectory from {V <= 1} of Pcert (the proved post-event certificate of this controller). ref_post: measurement
+    reference after clearing (None = keep the pre-event reference, the washout design)."""
+    rp = ref if ref_post is None else ref_post
     X0 = np.concatenate([ref[0], np.full(n, ref[1])])[None]; st = State(X0, np.zeros((1, n)), c, ref)
     snaps = advance(st, c, fault_sys, ref, int(TF / DT), keep=True)
     allX = np.concatenate([q.X for q in snaps]); allz = np.concatenate([q.z for q in snaps])
     allH = None if c.HL == 0 else np.concatenate([q.H for q in snaps]); allk = np.concatenate([q.kstep for q in snaps])
     def batch(idx):
         s_ = State.__new__(State); s_.X, s_.z = allX[idx], allz[idx]; s_.H = None if allH is None else allH[idx]; s_.kstep = allk[idx]
-        return s_
-    idx = np.arange(0, len(allX), 10); ok = stable(batch(idx), c, post_sys, ref, eq, horizon, Pcert)
+        return rebase(s_, c, ref, rp) if ref_post is not None else s_
+    idx = np.arange(0, len(allX), 10); ok = stable(batch(idx), c, post_sys, rp, eq)
     if ok.all(): sim, cap = TF, True
     else:
         fb = int(np.argmax(~ok))
         if fb == 0: sim, cap = 0.0, False
         else:
-            fine = np.arange(idx[fb - 1], idx[fb] + 1); okf = stable(batch(fine), c, post_sys, ref, eq, horizon, Pcert)
+            fine = np.arange(idx[fb - 1], idx[fb] + 1); okf = stable(batch(fine), c, post_sys, rp, eq)
             sim, cap = float((fine[okf].max() if okf.any() else idx[fb - 1]) * DT), False
     cert = None
-    if Pcert_proof is not None:
+    if Pcert is not None:
         x = aug_dev(allX, allz, c, ref, eq, c.K)
-        if x.shape[1] == Pcert_proof.shape[0]:
-            V = np.einsum("ti,ij,tj->t", x, Pcert_proof, x); out = np.nonzero(V > 1)[0]
+        if x.shape[1] == Pcert.shape[0]:
+            V = np.einsum("ti,ij,tj->t", x, Pcert, x); out = np.nonzero(V > 1)[0]
             cert = float((out[0] - 1) * DT) if len(out) else TF
-    return dict(sim_cct_s=sim, sim_capped=cap, cert_cct_s=cert)
+    res = dict(sim_cct_s=sim, sim_capped=cap, cert_cct_s=cert)
+    if keep_traj: res["x_dev"] = aug_dev(allX, allz, c, ref, eq, c.K)      # fault-on deviation from the post-event eq
+    return res
 
 
-def step_survives(c, post_sys, ref, eq, horizon=20.0, Pcert=None):
+def step_survives(c, post_sys, ref, eq, ref_post=None):
     """Load step at t = 0 from the pre-event operating point (state = ref, washout settled z = 0)."""
     X0 = np.concatenate([ref[0], np.full(n, ref[1])])[None]; st = State(X0, np.zeros((1, n)), c, ref)
-    return bool(stable(st, c, post_sys, ref, eq, horizon, Pcert)[0])
+    if ref_post is not None: st = rebase(st, c, ref, ref_post)
+    return bool(stable(st, c, post_sys, ref if ref_post is None else ref_post, eq)[0])
