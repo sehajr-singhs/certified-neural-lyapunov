@@ -1,0 +1,58 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: IEEEtran.bst
+Reallocating 'name_of_file' (item size: 1) to 5 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: refs.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 30 entries,
+            4087 wiz_defined-function locations,
+            987 strings with 12678 characters,
+and the built_in function-call counts, 19984 in all, are:
+= -- 1599
+> -- 480
+< -- 140
++ -- 251
+- -- 88
+* -- 934
+:= -- 3062
+add.period$ -- 61
+call.type$ -- 30
+change.case$ -- 32
+chr.to.int$ -- 309
+cite$ -- 30
+duplicate$ -- 1484
+empty$ -- 1696
+format.name$ -- 113
+if$ -- 4655
+int.to.chr$ -- 0
+int.to.str$ -- 30
+missing$ -- 265
+newline$ -- 113
+num.names$ -- 32
+pop$ -- 635
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 1577
+stack$ -- 0
+substring$ -- 755
+swap$ -- 1127
+text.length$ -- 37
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 30
+warning$ -- 0
+while$ -- 81
+width$ -- 32
+write$ -- 298

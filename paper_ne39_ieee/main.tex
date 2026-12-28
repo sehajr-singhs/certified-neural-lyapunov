@@ -1,0 +1,671 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array,caption,multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url,float}
+\usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\input{numbers}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\pend}{\textbf{pending}}
+
+\title{Proved transient stability of the full lossy New England grid with saturating control, and a wide-area controller designed inside the proof}
+\author{Sehaj Randhir Singh}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Transient-stability guarantees for multi-machine grids with line losses and saturating controllers have been limited to
+small systems or to low-dimensional slices with most machines held fixed. We prove stability of the full
+\NnState-state, \NnMach-machine lossy New England (NE39) system, the setting of learned frequency control
+of Cui and Zhang~\cite{cui2022lyapunov}, with every machine free and every limiter inside the proof. A sector (Lur'e)
+certificate bounds all \NnCoupling{} line couplings and all \NnMach{} saturating droops, and its conditions are checked in
+interval arithmetic, so the floating-point solver is not trusted. It covers a median \NcovB\% of the distance to a
+simulated stability boundary, proves every one of the \Nnbus{} bus faults cleared within \NbusMinB{} ms, the
+\NnLines{} most severe line trips, and a $\pm$30\% inertia range. A \NlsProved{} MW data-center-scale load step is proved
+survivable at all \NlsN{} tested buses. A second method, validated integration, proves each
+fault's critical clearing time (CCT) to within a factor of \NvRatioMin{} to \NvRatioMax{} of simulation. With the
+certificate inside the synthesis (a change of variables keeps the condition convex in the gain), a wide-area controller
+raises the worst-bus simulated CCT from \NdrSimMin{} to \NwaSimMin{} ms and the worst proved CCT from \NdrCertMin{} to
+\NwaCertMin{} ms on the same boxes, and in a full-order ANDES model with exciters and stabilizers it is longer than droop on
+\NanBetter{} buses and shorter on \NanWorse{}. We report the limits as plainly. Communication latency is outside the
+certificate: the full gain loses small-signal stability at \NssWaBad{} ms, and gain-limited redesigns that tolerate
+latency are checked separately: a scaled gain keeps beating droop at 150 ms, while norm-bounded designs that look
+latency-tolerant in a small-signal test lose their damping and do worse than droop under large faults. A learned decentralized controller
+cannot beat droop in this setting, and several routes we tried (energy-like terms, certificate families, a neural
+Lyapunov function, a cone bound for latency) failed; each is reported.
+\end{abstract}
+
+\section{Introduction}
+Large synchronous grids now carry fast inverter-based resources and lose inertia as synchronous units retire
+\cite{milano2018foundations}. Operators still assess transient stability mostly by simulating a list of contingencies, and
+a simulation says nothing about the faults, inertias or clearing times it did not try. A Lyapunov certificate gives a
+statement for a whole set at once: if a function decreases along every trajectory inside a set that it keeps invariant,
+every state in the set returns to the operating point \cite{khalil2002nonlinear}. Direct methods built on the system
+energy are mature for lossless networks \cite{varaiya1985direct,pai1989energy}, but with resistive losses the
+transfer-conductance terms are not the gradient of any scalar and no analytic energy function exists
+\cite{chiang1989energy}. Saturating controllers make this harder, because a proof that ignores the limiter only holds
+where every limiter is linear, and in NE39 one droop saturates after a frequency deviation of only \NsatOne{} Hz.
+
+Several lines of work attack this. Sum-of-squares and LMI methods construct polynomial or quadratic certificates
+\cite{anghel2013algorithmic,boyd1994lmi}, and families of quadratic certificates adapted to a contingency were
+introduced by Vu and Turitsyn \cite{vu2016lff}. Learned (neural) Lyapunov functions verified by bound propagation
+\cite{zhang2018crown,wang2021betacrown} give formal results on systems with a handful of states
+\cite{chang2019neural,yang2024lyapunov,shi2024certified}. Gaussian-process and sampling methods reach the full system with
+probabilistic statements \cite{zhai2019gp}, and compositional certificates combine per-machine pieces
+\cite{liu2024lyznet}. For NE39 specifically, learned frequency control with a Lyapunov regularizer was studied by Cui and
+Zhang \cite{cui2022lyapunov}, and that model and setting are the starting point here.
+
+We ask two questions. First, can stability of the full lossy NE39 system with its saturating controllers be proved, with
+rigor that does not rest on a floating-point solver, for the faults an operator cares about (bolted faults at every bus,
+line trips, uncertain inertia)? Second, can a controller be designed that provably does better than droop, and does the
+improvement survive a full-order machine model and realistic communication?
+
+\paragraph{Contributions.}
+\begin{enumerate}\itemsep1pt
+\item A rebuilt NE39 model from public data (MATPOWER \texttt{case39} and classical machine data) whose Kron reduction
+matches the upstream one to \NmatchRel{} relative error, with fault-on networks for all \Nnbus{} buses and \NnTrippable{}
+non-islanding line trips (Section~\ref{sec:model}).
+\item A monolithic sector certificate for all \NnState{} states, in a Q-form that is a convex program, with boxes
+adapted to the proved set and every condition re-proved in interval arithmetic (Section~\ref{sec:methodA}). It proves
+bus-fault clearing times, N-1 line trips, an inertia range valid for time-varying inertia, and data-center-scale load
+steps (Section~\ref{sec:results}).
+\item Validated integration of the fault-on and post-fault flow that proves each bus fault's CCT itself, within
+\NvRatioMin{} to \NvRatioMax{} of the simulated value (Section~\ref{sec:methodB}).
+\item Certificate-in-the-loop wide-area synthesis ($Y = KQ$): the gain and its interval-proved certificate come from one
+convex problem. It is never worse than droop in simulation at any bus, in the classical model and in ANDES full order, and on the same
+boxes its proved CCT exceeds droop's at \NwaCertBeatUni{} of \Nnbus{} buses (Section~\ref{sec:methodC}, \ref{sec:control}). Extensions give a proved cone for a neural
+residual and a gain-norm bound aimed at latency.
+\item A full accounting of what failed or was wrong, including two bugs we found in our own code (Section~\ref{sec:neg}).
+\end{enumerate}
+
+\paragraph{What is not claimed.}
+The proofs are for the classical second-order machine model with constant EMFs and constant-impedance loads. The
+full-order results are simulations, not proofs. ``Provably beats droop'' means the wide-area controller's proved
+guarantee is larger than droop's: on the same boxes at every bus, and larger than droop's best (adaptive-box) guarantee at
+\NwaCertBeatAdapt{} of \Nnbus{} buses and at the worst bus. It does not mean we prove its true
+CCT exceeds droop's true CCT, which we show only by simulation. The certificate does not yet include communication
+delay. Capped clearing times (stable at the 1 s cap) are lower bounds.
+
+\section{Model}\label{sec:model}
+\subsection{Swing model and coordinates}
+The ten-machine NE39 system after Kron reduction to the internal machine buses is
+\begin{equation}\label{eq:swing}
+\begin{aligned}
+\dot\delta_i &= 2\pi\omega_i,\\
+M_i\dot\omega_i &= P_{m,i} - u_i - \sum_{j\neq i}\big[F_{ij}\sin(\delta_i-\delta_j)\\
+&\qquad + G_{ij}\cos(\delta_i-\delta_j)\big],
+\end{aligned}
+\end{equation}
+with $\omega_i$ the frequency deviation in Hz, $F_{ij} = |E_i||E_j|B_{ij}$ and $G_{ij} = |E_i||E_j|G^{\mathrm{red}}_{ij}$ from the
+reduced admittance, and the self term $|E_i|^2G_{ii}$ folded into $P_{m,i}$ \cite{cui2022lyapunov,nishikawa2015comparative}.
+The transfer conductances $G_{ij}$ are kept exactly. The equilibrium has a small common frequency offset (the lossy
+system is not exactly balanced at nominal frequency), which the coordinates remove: we use
+$e = (\delta_2-\delta_1-r_2^*,\dots,\delta_{10}-\delta_1-r_{10}^*,\ \omega_1-\omega^*,\dots,\omega_{10}-\omega^*) \in \R^{\NnState}$,
+relative angles and frequency deviations. The equilibrium is Newton-refined to a residual of \Neqres{}, and the
+validated integrator below uses a rigorous residual bound of \NvEqRes{}.
+
+\subsection{Rebuilding the network from public data}
+To build fault-on and post-fault networks we rebuilt the reduction from MATPOWER \texttt{case39}
+\cite{zimmerman2011matpower} and the classical machine data of Pai and Athay et al.\ \cite{pai1989energy,athay1979practical}
+as transcribed in the toolbox of Nishikawa and Motter \cite{nishikawa2015comparative}: Newton power flow (mismatch
+\NpfMismatch{} pu in \NpfIters{} iterations), constant-impedance loads at the solved voltages, internal buses behind $x'_d$,
+EMFs frozen, Kron reduction. The rebuilt $F$, $G$, $P_m$ and the intermediate reduced matrices match the upstream
+reduction used in \cite{cui2022lyapunov} entry by entry to \NmatchRel{} relative error, and the inertia and damping data
+match exactly. Every certificate therefore applies to both. Data provenance (file hashes and licenses) is recorded in the
+repository.
+
+\subsection{Saturating droop}
+Each machine has a droop $u_i = \sat(c_i\omega_i,\bar u_i)$, with the gains and limits of \cite{cui2022lyapunov} (gains
+\NdroopGainMin{} to \NdroopGainMax{} pu/Hz). The limits are tight: generator 1 saturates at \NsatOne{} Hz and generator 10 at
+\NsatTen{} Hz, the others at \NsatMin{} to \NsatMax{} Hz. A certificate that requires every droop to stay linear is
+therefore confined to frequency deviations below \NsatOne{} Hz (Section~\ref{sec:region}).
+
+\subsection{Fault models}
+\paragraph{Bus faults.} A bolted three-phase fault at bus $k$ grounds that bus in the full network before reduction,
+giving a fault-on system with its own $(F, G, P_m)$; $P_m$ changes because the folded self terms change. Cleared with no
+topology change, the post-fault system is the pre-fault one, so any invariant set proved for the pre-fault system
+applies directly after clearing. A fault at a generator's internal bus sets $E_k = 0$, so all couplings of machine $k$
+vanish and its folded self term $|E_k|^2G_{kk}$ must be added back to $P_{m,k}$. Our first implementation dropped that
+term, which under-accelerated the faulted machine; every bus-fault number in this paper uses the corrected model
+(Section~\ref{sec:neg}).
+\paragraph{Line trips (N-1).} A fault at one end of a line cleared by tripping the line changes the post-fault network and
+its equilibrium. Of the \NnBranches{} branches, \NnTrippable{} can be tripped with a Newton-converged, small-signal stable
+post-fault equilibrium; the other \NnIslanding{} island generators. Of the \NnLineEnd{} resulting line-end faults,
+\NnLineEndCapped{} are stable at the fault horizon; we certify the \NnLines{} most severe (simulated CCT \NlineTopMin{} to
+\NlineTopMax{} ms).
+\paragraph{Inertia.} $M_i(t) = \kappa(t)M_i$ with $\kappa(t)$ in a range, possibly time-varying, models synchronous units
+being displaced.
+\paragraph{Load steps.} A step of $\Delta P$ MW at bus $b$ adds a constant-impedance load $\Delta P/|V_b|^2$, giving a new
+post-step system and equilibrium; this models a large data-center campus switching on.
+
+\section{Methods}
+Fig.~\ref{fig:pipeline} shows how the pieces fit: one convex program produces a certificate (and, in Method C, a
+controller), an interval-arithmetic proof turns it into a theorem, and the statements that follow are checked against
+simulation and a full-order model that the proof does not cover.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_pipeline.pdf}
+\caption{The method pipeline. Top row: Method A (and C, when the gain is a decision variable). Bottom row: Method B, the
+latency test, and the checks that sit outside the proof.}\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Method A: sector certificate, adaptive boxes, interval proof}\label{sec:methodA}
+\paragraph{Sector form.} In the coordinates $e$, \eqref{eq:swing} is a Lur'e system $\dot e = A_0e + B\phi(Ce)$ with
+\NnChan{} scalar channels: one for each of the \NnCoupling{} ordered machine pairs with a nonzero coupling, whose input is
+the relative angle deviation $D_{ij}$ and whose output is
+$\phi_{ij}(D) = F_{ij}[\sin(d^*_{ij}+D)-\sin d^*_{ij}] + G_{ij}[\cos(d^*_{ij}+D)-\cos d^*_{ij}]$, and one for each droop.
+On a box $|D_{ij}|\le\Delta_{ij}$ each coupling lies in a sector, $a_{ij}D^2 \le \phi_{ij}(D)D \le b_{ij}D^2$, with $a,b$
+computed rigorously (Supplement~\ref{sup:sector}). A droop on $|w|\le W_i$ lies in $[a_i, c_i]$ with $a_i$ the chord slope
+to the saturation level, which is positive, so the limiter enters the proof instead of being excluded by it.
+
+\paragraph{Q-form LMI.} Write $\phi_o = a_oy_o + \psi_o$ with $\psi_o$ in the sector $[0, k_o]$, $k_o = b_o - a_o$, so that
+$\dot e = Ae + B\psi$ with $A = A_0 + B\,\mathrm{diag}(a)\,C$. With $V = e^\top Pe$ and the S-procedure multipliers
+$\Lambda = \mathrm{diag}(\lambda_o) \succ 0$ for $\psi_o(\psi_o - k_oy_o)\le 0$, the decrease $\dot V + \beta V \le 0$ holds
+on the boxes if
+\begin{equation}\label{eq:pform}
+\begin{bmatrix} A^\top P + PA + \beta P & PB + C^\top\mathcal K\Lambda\\ \star & -2\Lambda\end{bmatrix}\preceq 0,\qquad \mathcal K = \mathrm{diag}(k).
+\end{equation}
+The congruence $\mathrm{diag}(Q,T)$ with $Q = P^{-1}$, $T = \Lambda^{-1}$ gives the equivalent condition
+\begin{equation}\label{eq:qform}
+\begin{bmatrix} AQ + QA^\top + \beta Q & BT + QC^\top\mathcal K\\ \star & -2T\end{bmatrix}\preceq 0,
+\end{equation}
+linear in $(Q,T)$. The ellipsoid $\mathcal E = \{e^\top Q^{-1}e \le 1\}$ lies in the slab $|c^\top e|\le m$ if and only if
+$c^\top Qc\le m^2$, also linear. So the largest certified ellipsoid for given boxes is the convex program
+$\max \log\det Q$ subject to \eqref{eq:qform} and one containment constraint per box. Then $\mathcal E$ is forward
+invariant and every trajectory starting in it converges to the equilibrium with $V(e(t))\le e^{-\beta t}V(e(0))$.
+We solve it with Clarabel \cite{goulart2024clarabel} through CVXPY \cite{diamond2016cvxpy}, in coordinates with frequencies
+scaled by $2\pi$ and channels normalized to unit sector width.
+
+\paragraph{Adaptive boxes.} Fixed boxes are the binding constraint: a wide box makes the sector of its channel loose for
+every state, and a narrow one caps the set. Each iteration tightens every box the current ellipsoid does not reach to
+1.02 times its extent, widens every box it touches by a growth factor (1.3, halved after a rejected step), re-solves, and
+accepts the step only if the interval-proved set grows.
+
+\paragraph{Interval proof.} The solver returns floating-point $Q$, $T$ that satisfy \eqref{eq:qform} only to solver
+tolerance. We discard that as evidence: we take the stored $P = Q^{-1}$ and multipliers as exact data, form the P-form
+matrix \eqref{eq:pform} and every containment matrix $m^2P - \dots$ in interval arithmetic (mpmath \cite{mpmath}, 30
+digits), and run an interval Cholesky factorization \cite{moore2009interval} of the negated LMI, of $P$, and of each
+containment matrix. All pivots must have positive lower bounds; for every certificate reported, all \Npivots{} pivots of
+the \Npivots-dimensional LMI pass. A sound proof of a slightly different matrix than the solver's is still a proof.
+
+\begin{theorem}\label{thm:A}
+Let $P\succ0$, multipliers $\Lambda\succ0$ and boxes be such that \eqref{eq:pform} and the containment conditions hold
+exactly (as checked in interval arithmetic). Then $\mathcal E = \{e^\top Pe\le1\}$ lies inside the boxes, it is forward
+invariant for the full nonlinear lossy saturating model \eqref{eq:swing}, and every trajectory starting in it satisfies
+$e(t)^\top Pe(t)\le e^{-\beta t}e(0)^\top Pe(0)$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Multiplying \eqref{eq:pform} by $(e,\psi)$ on both sides gives
+$\dot V + \beta V + 2\sum_o\lambda_o\psi_o(k_oy_o - \psi_o)\le 0$. Inside the boxes every channel is in its sector, so
+$\psi_o(k_oy_o-\psi_o)\ge0$ and $\dot V + \beta V\le0$ on $\mathcal E$; containment keeps trajectories that
+start in $\mathcal E$ inside the boxes until a first exit, which the decrease rules out \cite{khalil2002nonlinear,boyd1994lmi}.
+\end{proof}
+
+\paragraph{Clearing time from a region.} For a bus fault, the region-certified CCT is the first time the fault-on
+trajectory leaves $\mathcal E$: cleared before that, the post-fault state is in a proved invariant set of the post-fault
+(pre-fault) system and recovers. This fault-on trajectory is a floating-point RK4 integration (1 ms step), the standard
+practice in direct methods; Method B removes that step.
+
+\paragraph{Inertia range.} Inertia scales the frequency rows of $B$: $B = B_0/\kappa$. Inertia changes neither the
+equilibrium nor the sectors, so with $\theta = 1/\kappa$ the left side of \eqref{eq:qform} is affine in $\theta$ for fixed
+$(Q,T)$. Imposing it at both ends of the range with the same unknowns proves it for every $\kappa$ in between, and since
+$V$ does not depend on $\kappa$, the decrease holds pointwise in time, so it covers time-varying inertia. Both vertices
+are interval-proved.
+
+\paragraph{Line trips and load steps.} For a line trip the post-fault equilibrium moves, so we build and interval-prove a
+separate certificate for each post-fault network and read its CCT off the fault-on trajectory as above. For a load
+step, survival is proved if the pre-step operating point lies inside an interval-proved invariant set of the post-step
+system.
+
+\subsection{Method B: validated integration for pointwise CCT}\label{sec:methodB}
+For bus $b$ and a dyadic clearing time $t_c = m/1024$ s (so every step and sum is an exact float) we enclose the fault-on
+flow from the equilibrium over $[0,t_c]$, then the post-fault flow from that enclosure, until the rigorous upper bound of
+$e^\top Pe$ over the enclosure falls below 1 for one of the proved sets of Method A. By invariance the system then recovers:
+a proof for $(b, t_c)$. The integrator is a $C^0$ Lohner method \cite{lohner1987enclosing,nedialkov1999validated} with an
+interval Taylor series of order \NvOrder{}: a Picard a-priori enclosure, Taylor coefficients by automatic differentiation
+with first-order sensitivities, a mean-value form with QR re-orthogonalization, and interval rounding throughout. The
+droop kink is handled exactly: on each step every limiter is classified as linear, saturated, or straddling the kink,
+and the straddling ones are bounded with Alekseev's formula. Bisection on $m$ is used only to search; every reported
+value is one $t_c$ that was proved. The integrator was validated against closed forms (a pendulum and a droop-kink case)
+and against a tight reference integrator on \NvNeTest{} NE39 faults (all \NvNeOK{} contained), and the libm sine and
+cosine were tested on \NvLibmN{} arguments (maximum error \NvLibmErr{} against an assumed bound of \NvLibmBound{}).
+
+\subsection{Method C: certificate-in-the-loop wide-area synthesis}\label{sec:methodC}
+\paragraph{Wide-area control.} Each machine gets $u_i = \sat(c_i\omega_i + (Ke)_i, \bar u_i)$: the same droop plus a term
+computed from PMU measurements of all relative angles and frequencies, under the same actuator limits. The saturation
+input becomes $v = (C_0 + K)e$, so the channel matrix depends on $K$. In the Q-form every appearance of a channel row is
+through $CQ = C_0Q + S Y$ with $Y = KQ$ and $S$ the selector of the droop channels. Then
+\begin{equation}\label{eq:wa}
+\begin{gathered}
+AQ = A_0Q + B\,\mathrm{diag}(a)(C_0Q + SY),\\
+\begin{bmatrix} \bar W_i^2 & (C_0Q + SY)_i\\ \star & Q\end{bmatrix}\succeq 0,
+\end{gathered}
+\end{equation}
+and the decrease LMI and the saturation-input boxes $|v_i|\le\bar W_i$ are linear in $(Q,T,Y)$. We maximize $\log\det Q$
+with an elementwise bound $|Y|\le k_{\max}$ (scaled coordinates) as a size knob, recover $K = YQ^{-1}$, and prove the
+result in interval arithmetic exactly as for droop, with the recovered $K$ in the channel matrix. The gain and its proof
+come out of one problem; there is no separate tuning step that the certificate must chase. Droop is the special case
+$Y = 0$, and to compare fairly we solve that case on the same uniform boxes.
+
+\paragraph{A certified cone for a neural residual.} To ask whether a learned term adds anything, we allow
+$u = \sat(c\omega + Ke + \phi(e))$ with any $\phi$ satisfying $\|\phi(e)\|\le\gamma\|e\|$. One more S-procedure term
+$\epsilon(\gamma^2e^\top e - \phi^\top\phi)\ge0$ keeps the program convex, and the largest $\gamma$ is found by bisection,
+each step interval-proved. A network $N$ enters as $\phi(e) = \gamma(N(e) - N(0))/\prod_l\|W_l\|_2$, so its Lipschitz
+constant, and hence $\|\phi(e)\|/\|e\|$, is at most $\gamma$ by construction, whatever the training does.
+
+\paragraph{Gain-norm bound.} Large wide-area gains are fragile to latency. Adding $Q\succeq qI$ and
+$\begin{bmatrix} qk^2I & Y\\ \star & Q\end{bmatrix}\succeq0$ gives $KQK^\top\preceq qk^2I$ and hence $\|K\|_2\le k$ in scaled
+coordinates, still convex. We call these designs \texttt{kn}$k$\texttt{\_q}$q$.
+
+\paragraph{Exact lifted small-signal latency test.} PMUs report at a fixed rate and the data arrive after a latency
+$\tau$; the wide-area term is held between deliveries. We linearize at the equilibrium (where every droop is linear),
+discretize the plant at \NssDt{} ms with a zero-order hold, model sampling, hold and latency as a shift register over one
+reporting period, and take the spectral radius of the lifted map, excluding the common-angle integrator mode. This is
+exact for the linearization under sample-and-hold, so it gives the largest latency at which the operating point stays
+locally stable. It is a necessary condition, not a certificate for large faults.
+
+\section{Results}\label{sec:results}
+Table~\ref{tab:summary} collects the main statements; the per-bus values are in Table~\ref{tab:bus}.
+
+\begin{table*}[!t]\centering\small
+\caption{What is proved for the droop-controlled system (classical model, \Nnbus{} bus faults on the rebuilt network).
+Coverage is the ratio of proved to simulated distance to the stability boundary along \NnDirs{} random directions.}
+\label{tab:summary}
+\begin{tabular}{p{3.6cm}p{5.3cm}p{6.4cm}}\toprule
+statement & method & result\\\midrule
+region of attraction, \NnState-D & sector LMI, adaptive boxes, interval Cholesky & median coverage \NcovB\% ($\beta=0.1$), \NcovA\% ($\beta=1$)\\
+all \Nnbus{} bus faults & first exit of the fault-on path from the proved set & every bus cleared within \NbusMinB{} ms ($\beta=0.1$), \NbusMinA{} ms ($\beta=1$)\\
+\NnLines{} worst line trips & one proved certificate per post-trip network & \NnLinesB{} of \NnLines{} proved at $\beta=0.1$, \NlineMinB{} to \NlineMaxB{} ms\\
+inertia $\kappa\in[0.7,1.3]$ & one certificate at both vertices & at least \NkapMinW{} ms over all bus faults, all tested $\kappa$\\
+each bus fault, pointwise & validated integration, order \NvOrder{} & proved/simulated \NvRatioMin{} to \NvRatioMax{} (\NvNunc{} buses); \NvCappedProved{} proved to the 1 s cap\\
+load step & pre-step state inside a post-step proved set & \NlsProved{} MW proved at all \NlsN{} tested buses; \NlsNext{} MW not proved\\
+\bottomrule\end{tabular}\end{table*}
+
+\subsection{The proved region}\label{sec:region}
+A Taylor-remainder quadratic certificate for the same system is sound but must stay where every droop is linear; its
+level is $\rho = \NrhoE$ and its median coverage is \NcovE\% (Fig.~\ref{fig:region}a). The sector certificate with uniform
+boxes reaches \NcovU\%; with adaptive boxes, \NcovA\% at $\beta=1$ (\NgainA{} times the Taylor certificate) and \NcovB\% at
+$\beta=0.1$ (\NgainB{} times; range \NcovMinB{} to \NcovMaxB\% over directions). The proved sets reach deep into saturation:
+at $\beta=1$ generator 1's frequency extent is \NfrOneA{} Hz, \Nsatx{} times its saturation frequency, and at $\beta=0.1$ the
+relative angles reach \NangMinB{} to \NangMaxB{} rad and the frequencies \NfrMinB{} to \NfrMaxB{} Hz (Fig.~\ref{fig:region}b,c).
+$\beta = 1$ is the decrease rate used by the stability condition of \cite{cui2022lyapunov}; $\beta=0.1$ suffices for a
+region-of-attraction statement and gives a larger set. As a check against the real saturating dynamics rather than the
+sector model, the largest value of $\dot V + \beta V$ at 400,000 sampled states in each set (half on the boundary) is
+\NchkA{} ($\beta=1$) and \NchkB{} ($\beta=0.1$), negative everywhere. Coverage per direction is not volume: in
+\NnState{} dimensions the volume share is roughly coverage to the \NnState{}th power, and we do not claim to prove most of the
+true region.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_region.pdf}
+\caption{The proved region. \textbf{a}, median coverage (bar) and range over directions (whiskers) for each certificate;
+L-P: Lur'e-Postnikov; family: union of \NfamN{} certificates on held-out directions (median and maximum only).
+\textbf{b, c}, half-width of each proved ellipsoid's shadow on each coordinate. Dashes in c: frequency at which each droop
+saturates.}\label{fig:region}
+\end{figure*}
+
+\subsection{Bus faults, line trips and inertia}
+For a bolted fault at each of the \Nnbus{} buses (Fig.~\ref{fig:cct}), the simulated CCT ranges from \NbusSimMin{} to
+\NbusSimMax{} ms on \NnbusUnc{} buses, and the other \NnbusCapped{} are stable for any fault shorter than the 1 s cap. The
+$\beta=0.1$ certificate proves every bus fault for clearing within \NbusMinB{} ms (\NbusCyclesB{} cycles), up to
+\NbusMaxB{} ms at the best bus, a median \NbusRatioB\% of the simulated CCT on uncapped buses; at $\beta=1$ the minimum is
+\NbusMinA{} ms. The Taylor certificate proves at most \NbusTaylorMax{} ms.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_cct.pdf}
+\caption{Droop, classical model: simulated CCT and proved CCT for a bolted fault at each bus. Open bars: first exit from
+the $\beta=0.1$ region certificate. Dashes: the CCT proved pointwise by validated integration (Method B), which sits on
+top of the simulated value at every uncapped bus.}\label{fig:cct}
+\end{figure*}
+
+For the \NnLines{} most severe line-end faults cleared by tripping the line, a certificate was built and interval-proved
+for each post-fault network (all \NlinePivots{} pivots). At $\beta=0.1$ all \NnLinesB{} are proved, with certified CCT
+\NlineMinB{} to \NlineMaxB{} ms, a median \NlineRatioB\% of simulation; at $\beta=1$, \NnLinesA{} of \NnLines{}
+(Supplement Table~\ref{tab:lines}).
+
+For inertia, one certificate valid for every $\kappa\in[0.7,1.3]$, including time-varying $\kappa$, reaches \NrobAngMinW{} to
+\NrobAngMaxW{} rad and \NrobFrMinW{} to \NrobFrMaxW{} Hz, and proves every bus fault cleared within \NkapMinW{} ms at each of
+\NnKappa{} tested inertia levels (Table~\ref{tab:kappa}); for $\kappa\in[0.85,1.15]$ the set is larger (\NrobAngMinN{} to
+\NrobAngMaxN{} rad). The real-dynamics check at random $\kappa$ gives maxima \NrobChkW{} and \NrobChkN{}.
+
+\subsection{Validated integration: the clearing time itself}
+The region certificate is conservative because a fault-on trajectory must stay inside an ellipsoid. Method B proves the
+clearing time pointwise. On the \NvNunc{} buses whose simulated CCT is below the cap, the proved CCT is
+\NvRatioMin{} to \NvRatioMax{} times the simulated one (median \NvRatioMed), against a median \NvRegionMed\% for the region
+certificate (Fig.~\ref{fig:e19}); the remaining \NvCappedProved{} buses are proved to the 1 s cap. Ratios slightly above 1
+are within the 1 ms resolution of the simulated bisection. The resolution is that of the dyadic grid: at bus 38 a clearing
+time of \NvBusEightProved/1024 s is proved and \NvBusEightFirst/1024 s is not, against a simulated \NvBusEightSim{} ms. As
+an independent check, simulating each bus cleared at its proved CCT is stable on \NvSimCheckOK{} of \NvSimCheckN{}. A
+proof of each listed clearing time is not the same as a proof for every shorter one, since stability need not be
+monotone in clearing time. A continuum version, which proves whole intervals of clearing times, has been run on
+\NvCoverN{} buses so far and covers a median \NvCoverMed\% of the proved CCT; it is not finished.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.5\linewidth]{fig_e19.pdf}
+\caption{Proved versus simulated CCT on the \NvNunc{} buses below the 1 s cap. Filled: validated integration. Open: the
+region certificate. Dashed: proved equals simulated.}\label{fig:e19}
+\end{figure*}
+
+\subsection{Controllers}\label{sec:control}
+\paragraph{A learned decentralized controller does not beat droop here.} We tried to certify, and then to train for
+certifiability, the decentralized monotone neural controller of \cite{cui2022lyapunov}, in which each machine's output
+depends only on its own frequency. Such a policy is a nonlinear droop, and with only local frequency as input,
+none of the policies we trained or certified did better than the existing high-gain droop. The policy trained in that setting has zero slope on one side
+of nominal frequency for \NnnZero{} of \NnMach{} generators. A zero response lies inside every sector, and the worst-case
+linearization then has a real part of \NnnEig{} (positive), so no sector certificate with $\beta>0$ exists for it.
+A sign-aware certificate, which treats the two sides of nominal frequency separately, is \NsignStatus{} even at
+$\beta=\NsignBeta$. Training with a sector penalty gives policies that do enter a sector, but their rollout cost is
+\NcaCost{} (one-sided) and \NcaSymCost{} (symmetric), against \NcaDroopCost{} for droop (lower is better), and the
+symmetric policy's slopes (\NcaSymSlopeMin{} to \NcaSymSlopeMax{} pu/Hz) are far below droop's. The certificate LMI for
+it was infeasible from the start. In this setting the information available to the controller, not its function class,
+is the limit.
+
+\paragraph{Wide-area control beats droop, with a proof.} Table~\ref{tab:ctrl} and Fig.~\ref{fig:classical} compare droop and
+the wide-area design $K_{60}$ ($k_{\max} = \NwaKmax$, pair boxes \NwaDpair{} rad) on the same uniform boxes and the same
+actuator limits. The synthesis takes \NwaSolveS{} s and the result is interval-proved (\NwaPivots{} of \NwaPivots{} pivots).
+The worst-bus simulated CCT rises from \NdrSimMin{} to \NwaSimMin{} ms (+\NwaGainWorst\%) and the median from \NdrSimMed{}
+to \NwaSimMed{} ms; the wide-area controller is longer on \NwaBetter{} buses (by \NwaGainLo{} to \NwaGainHi{} ms) and
+shorter on \NwaWorse{}. The worst proved CCT on these boxes rises from \NdrCertMin{} to \NwaCertMin{} ms, \NwaCertX{}
+times; it is longer than droop's proved CCT on the same boxes at \NwaCertBeatUni{} of \Nnbus{} buses, and longer than droop's
+best certificate (adaptive boxes, worst bus \NdrCertAdaptMin{} ms) at \NwaCertBeatAdapt{} (not at bus \NwaCertLoseAdapt); the proved ellipsoid's
+geometric-mean semi-axis is \NwaVolX{} times droop's. A smaller gain bound ($K_{20}$) gives \NwaTSimMin{} ms worst-bus
+and \NwaTCertMin{} ms proved, so most of the gain comes early.
+
+\begin{table*}[!t]\centering\small
+\caption{Droop and wide-area designs, classical model, \Nnbus{} bus faults. Proved CCT on each design's own certificate;
+all designs on uniform boxes. $K_{60}'$: the same synthesis on wider pair boxes (\NwaWDpair{} rad). $\alpha K_{60}'$:
+fixed scaled gain, re-certified. Latency margin: exact lifted small-signal test, PMU at \NpmuHz{} Hz.
+Medians count capped buses at 1 s.}\label{tab:ctrl}
+\begin{tabular}{lcccccc}\toprule
+ & droop & $K_{20}$ & $K_{60}$ & $K_{60}'$ & $0.5K_{60}'$ & $0.2K_{60}'$\\\midrule
+simulated CCT, worst bus (ms) & \NdrSimMin & \NwaTSimMin & \NwaSimMin & \NwaWSimMin & \NwrFiveSimMin & \NwrTwoSimMin\\
+simulated CCT, median (ms) & \NdrSimMed & \NwaTSimMed & \NwaSimMed & \NwaWSimMed & \NwrFiveSimMed & \NwrTwoSimMed\\
+proved CCT, worst bus (ms) & \NdrCertMin & \NwaTCertMin & \NwaCertMin & \NwaWCertMin & \NwrFiveCertMin & \NwrTwoCertMin\\
+$\log\det P^{-1}$ & \NdrLogdet & \NwaTLogdet & \NwaLogdet & \NwaWLogdet & \NwrFiveLogdet & \NwrTwoLogdet\\
+$\|K\|_2$ & 0 & \NwaTKnorm & \NwaKnorm & \NwaWKnorm & \NwrFiveKnorm & \NwrTwoKnorm\\
+largest stable latency (ms) & n/a & \NssWaT & \NssWa & \NssWaW & \NssWrFive & \NssWrTwo\\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_classical.pdf}
+\caption{Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for
+droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes.}\label{fig:classical}
+\end{figure*}
+
+\paragraph{Neural residual.} For the $K_{20}$ design, the certificate holds for every residual with
+$\|\phi(e)\|\le\gamma\|e\|$ up to $\gamma = \NgammaProved$, interval-proved (\NgammaPivots{} pivots, \NgammaSteps{} bisection
+steps). A Lipschitz-normalized network inside the cone ($\gamma = \NresGamma$, \NresLayers{} layers of width \NresHidden,
+\NresEpochs{} epochs on the fault set) lengthens the simulated CCT on \NresLonger{} of \Nnbus{} buses by only \NresLo{} to
+\NresHi{} ms and shortens none. The certified cone makes a learned term safe to add, but here it buys almost nothing; the
+wide-area measurement is what wins, not the network.
+
+\subsection{Full-order check in ANDES}\label{sec:andes}
+The proofs are for the classical model, so we tested both controllers in ANDES \cite{cui2021andes} on MATPOWER
+\texttt{case39} with GENROU machines, IEEEX1 exciters and IEEEST stabilizers, our saturating droop in place of the shipped
+governors (through TGOV1N with a 5 ms lag and the same limits), and the wide-area term applied each step from GENROU
+rotor angles and speeds (zero-order hold at the 1/120 s ANDES step). The stability test (no solver failure, rotor angle
+spread below 180 degrees, relative speeds settled) was fixed before any result was seen.
+
+\paragraph{Subtransient data.} The shipped GENROU data have $x''_d < x_l$ on \NxdLow{} of \NnGen{} machines, and with them
+the faulted machine decelerates during its own terminal fault on all \NtfShipDec{} of \NtfN{} buses we checked, which is
+not physical. We therefore set $x''_d = x''_q = 0.75\,x'_d$, our choice, under which none of the \NtfN{} decelerates.
+This choice matters, and we report both.
+
+\paragraph{Droop.} With $x''_d = 0.75\,x'_d$, clearing each bus fault at its proved CCT is stable in full order at all
+\NfdrSafe{} of \NfdrN{} tested buses with our droop, and at all \NfxSafeB{} of \NfxN{} buses with the shipped governors; the
+full-order CCT exceeds the proved one by a factor \NfdrOverMin{} to \NfdrOverMax{}. With the shipped data, \NfsSafeB{} of
+\NfxN{} are stable at the $\beta=0.1$ proved CCT; buses \NfsFailB{} fail, and the run at bus \NfsSpurB{} is flagged as a
+possible spurious solver solution at clearing. With $x''_d = 0.6\,x'_d$, \NfsixSafe{} of \NfsixN{} are stable. Clearing at
+the classical \emph{simulated} CCT is unsafe in full order: stable at only \NfxSim{} of \NfxN{} buses
+($x''_d = 0.75\,x'_d$) or \NfsSim{} of \NfxN{} (shipped data), because the full-order CCT is \NfxRatioMin{} to \NfxRatioMax{}
+of the classical one (median \NfxRatioMed). A classical-model simulation limit is not a safe operating limit; the proof's
+margin is what carries over.
+
+\paragraph{Resolution of the shipped-data failures, and one marginal bus.} The four failures with the shipped data, at
+buses \NfsFailB, are a time-step artifact: at a 1/240\,s and 1/480\,s step, or with a more stable integrator, all
+\NxdResN{} pass at the proved CCT (bus 30 full-order CCT \NxdBaseThirty{} to \NxdFinThirty\,ms, bus 33 \NxdBaseThirtyThree{}
+to \NxdFinThirtyThree, bus 34 \NxdBaseThirtyFour{} to \NxdFinThirtyFour, bus 38 \NxdBaseThirtyEight{} to \NxdFinThirtyEight).
+One case is marginal rather than numerical. At bus \NanWorstBus{} the droop proved CCT is \NxdProof\,ms; the true
+full-order limit is \NxdMin{} to \NxdMax\,ms across the subtransient reactance fractions tested (\NxdFine\,ms at the finest
+step), so at the lowest value the proof sits 1.5\,ms above the true limit. We report it as a marginal bus.
+
+\paragraph{Wide-area.} In ANDES full order the wide-area controller raises the worst-bus CCT from \NanDrMin{} to \NanWaMin{}
+ms (bus \NanWorstBus{} both times, +\NanGainWorst\%, against +\NclGainWorst\% in the classical model) and the median from
+\NanDrMed{} to \NanWaMed{} ms. It is longer on \NanBetter{} buses, shorter on \NanWorse{}, and within the 2 ms bisection
+tolerance on \NanTol{} (Fig.~\ref{fig:andes}a). All \NanSafe{} of \NanSafeN{} faults cleared at the wide-area proved CCT are
+stable, with full-order CCT \NanOverCertMin{} to \NanOverCertMax{} times the proved one (median \NanOverCertMed;
+Fig.~\ref{fig:andes}b). Full order costs the wide-area controller about as much as it costs droop (median full-order over
+classical ratio \NanRatioWaMed{} against \NanRatioDrMed). Two implementation checks: with $K = 0$ the co-simulation
+reproduces the droop runs exactly on all \NanKzeroN{} buses (largest difference \NanKzeroDiff{} ms), and on a GENCLS
+replica of our classical model it runs \NanRepLo{} to \NanRepHi\% short of our own classical simulator on \NanRepN{} buses,
+mostly from the 1/120 s hold of a high-gain term (at bus 38, \NanRepEight{} ms at 120 Hz and between \NanFastStable{} and
+\NanFastUnstable{} ms at 600 Hz). So the full-order wide-area results are slightly pessimistic for the controller.
+
+\paragraph{Step refinement.} Refining the ANDES step to 1/240\,s and 1/480\,s on the \NdtBusesN{} worst buses changes droop's
+CCT by at most \NdtDropMax\,ms and the wide-area CCT by \NdtKSixtyMin{} to \NdtKSixtyMax\,ms. At bus \NanWorstBus{} the
+wide-area CCT is \NdtKSixtyCoarse\,ms at 1/120\,s and \NdtKSixtyFine\,ms at 1/480\,s, against droop \NdtDropFine\,ms; every fault
+on those buses is stable at its proved CCT at both finer steps.
+
+\paragraph{Latency in full order.} The norm-bounded design \texttt{kn24\_q0.02} was also run in ANDES behind a 50\,Hz PMU
+model with sample-and-hold. Its worst-bus CCT is \NknZero, \NknFifty, \NknHundred{} and \NknOneFifty\,ms at 0, 50, 100 and
+150\,ms latency, against droop's \NknDrWorst\,ms. It is longer than droop on \NknBetterZero, \NknBetterFifty, \NknBetterHundred{}
+and \NknBetterOneFifty{} buses and shorter on \NknWorseZero, \NknWorseFifty, \NknWorseHundred{} and \NknWorseOneFifty, and
+it is stable at its proved CCT on all \NknSafeZero{} of \NknSafeNZero{} buses at every latency. So the design that loses margin
+in the classical model is still better than droop in full order at realistic latency; what it loses is damping, which the
+next section shows.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_andes.pdf}
+\caption{ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf{a}, wide-area versus droop CCT at
+all \Nnbus{} buses; capped buses sit at 1000 ms. \textbf{b}, full-order CCT against the classical-model proved CCT; every point
+above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($\Nnbus$ buses). Open: droop
+with its $\beta=0.1$ certificate (\NfdrN{} buses).}\label{fig:andes}
+\end{figure*}
+
+\subsection{Communication latency}\label{sec:latency}
+PMU data arrive late, and wide-area links run at tens to a few hundred milliseconds
+\cite{phadke2008synchronized,chaudhuri2004wide,wu2004evaluation}. The certificate assumes the wide-area term is instantaneous,
+so latency has to be handled separately, and so far it is (Fig.~\ref{fig:delay}).
+
+\paragraph{The full gain fails at small latency.} With PMU reporting at \NpmuHz{} Hz and sample-and-hold, $K_{60}$ keeps a
+worst-bus CCT of \NdWaZero{} ms with no latency, but at 50 ms latency its simulated CCT is \NdWaFifty{} ms at every bus:
+the operating point itself is unstable. The exact lifted small-signal test agrees: the largest stable latency is \NssWa{} ms
+(unstable at \NssWaBad). For $K_{20}$ it is \NssWaT{} ms and for $K_{60}'$, \NssWaW{} ms.
+
+\paragraph{Scaled gains.} Scaling the gain trades margin for latency tolerance (Fig.~\ref{fig:delay}b). The scaled gains
+$\alpha K_{60}'$ were re-certified as fixed gains (all \NwrTwoPivots{} pivots). At 150 ms latency, $0.2K_{60}'$ still keeps
+every bus at least as good as droop: worst-bus CCT \NdWrTwoOneFifty{} ms against droop's \NdrSimMin, longer on
+\NwrTwoDBetter{} buses and shorter on \NwrTwoDWorse. $0.3K_{60}'$ is shorter than droop on \NwrThreeDWorse{} buses
+(\NwrThreeDWorseBuses) at 150 ms, and $0.5K_{60}'$ (small-signal margin \NssWrFive{} ms) is stable at 100 ms but loses
+stability at 150 ms, as predicted. The cost is the proof: the re-certified region of $0.2K_{60}'$ shrinks to log-volume
+\NwrTwoLogdet{} and its worst proved CCT to \NwrTwoCertMin{} ms, close to droop's on the same boxes. Scaling helps latency but
+gives back the proved advantage.
+
+\paragraph{Norm-bounded synthesis.} Bounding the gain norm inside the synthesis does better, because the program can
+choose the direction of $K$ as well as its size. The design \texttt{kn24\_q0.02} ($k=24$, $q=0.02$) keeps a solver-certificate
+log-volume of \NknMainLogdet{} (unbounded gain on the same boxes \NwaWLogdet, scaled gain \NwrTwoLogdet) and is small-signal
+stable to the end of the latency grid (\NssKnMain{} ms) with $\|K\|_2 = \NknMainNorm$, while $0.5K_{60}'$, of similar norm
+(\NwrFiveKnorm), loses stability at \NssWrFiveBad{} ms. The direction of the gain, not only its size, sets the latency
+tolerance (Supplement Table~\ref{tab:kn}).
+\ifnum\NhaveWN=1
+Re-synthesized and interval-proved, the design \NwnName{} has log-volume \NwnLogdet{} and worst proved CCT \NwnCertMin{} ms;
+its worst-bus simulated CCT is \NwnDZero, \NwnDHundred, \NwnDOneFifty{} and \NwnDTwoFifty{} ms at 0, 100, 150 and 250 ms
+latency, longer than droop on \NwnDBetter{} buses and shorter on \NwnDWorse{} at 150 ms (Table~\ref{tab:wn}).
+So the larger proved region does not survive latency in the nonlinear fault response, although the design passes the
+small-signal test. The reason is damping. The exact lifted map gives the slowest decay time constant of the closed loop:
+for \texttt{kn24\_q0.02} it grows from \NdcKnZero{} s with no latency to \NdcKnOneFifty{} s at 150 ms and \NdcKnTwoFifty{} s at
+250 ms (stable, but far too slow to settle within the 20 s test), while $0.2K_{60}'$ keeps \NdcWrOneFifty{} s at 150 ms
+(\NdcWrZero{} s with none). Latency removes damping long before it removes stability, so a latency-tolerant design has to
+keep a decay rate under delay, which is what a delay-dependent certificate with $\beta>0$ would enforce. Among the designs
+tested, the scaled gain $0.2K_{60}'$ is the one that beats droop at realistic latency; the norm-bounded designs give the
+larger proved region without latency.
+\else
+\textbf{Pending:} the interval proofs of the norm-bounded designs and their clearing times at 0, 100, 150 and 250 ms
+latency are running; Table~\ref{tab:wn} and Fig.~\ref{fig:delay}a will pick them up when the result files appear.
+\fi
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_delay.pdf}
+\caption{Latency, classical model, PMU at \NpmuHz{} Hz with sample-and-hold. \textbf{a}, worst-bus simulated CCT against
+latency; a value of 0 means the operating point is unstable. \textbf{b}, largest stable latency from the exact lifted
+small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha$ from 0.1 to 1) and the norm-bounded
+syntheses; arrows mark designs stable to the end of the latency grid.}\label{fig:delay}
+\end{figure*}
+
+\subsection{Data-center load step}
+A sudden large load at one bus, such as a data-center campus switching on, moves the equilibrium to a lower common
+frequency. With droop, a \NlsProved{} MW step is proved survivable at all \NlsN{} tested buses (the pre-step state lies inside a
+proved invariant set of the post-step system, at $V\le\NlsVpreMax$). A \NlsNext{} MW step is survivable in simulation at all
+\NlsNextSurvive{} buses but is not proved. The wide-area version has not been run.
+
+\section{Negative results and corrections}\label{sec:neg}
+Many routes did not work, and several earlier numbers were wrong. Table~\ref{tab:neg} lists each attempt and each error with its
+outcome. The negative results fall into two groups. The first tried to enlarge the proved region by changing the shape of
+the Lyapunov function: energy-like (Popov) terms, a family of certificates, a neural Lyapunov function trained on a
+six-dimensional slice, and a learned decentralized controller. Each passes or trains, and none beats the sector boxes:
+the optimizer keeps only \NetaNonzeroB{} integral weights nonzero, and the boxes, not the shape of $V$, bind. The second
+group tried to extend the framework to communication delay and to larger steps: the cone bound for latency is vacuous
+because the bound on how fast $Ke$ can change inside the set is too crude, and the \NlsNext{} MW load step survives in
+simulation but is not proved.
+
+The corrections matter as much as the failures. Two bugs in our own code, the band mask of the controller port and the
+dropped self term in the internal-bus fault model, changed earlier numbers; both are fixed here, and an earlier workshop
+note that used the old port needs a correction. Two full-order findings are less flattering than a first pass suggested:
+with the shipped machine data, the four droop failures at the proved CCT are a time-step artifact and vanish at finer
+steps, while at bus 38 the proved CCT sits within 1.5\,ms of the true full-order limit. Both are reported in
+Section~\ref{sec:andes}.
+
+\begin{table*}[!t]\centering\small
+\caption{What did not work, and what was wrong.}\label{tab:neg}
+\begin{tabular}{p{4.2cm}p{11cm}}\toprule
+attempt or error & outcome\\\midrule
+Lur'e-Postnikov (Popov) terms & Integral terms $\sum_o\eta_o\int_0^{y_o}\phi_o$ that carry the sine geometry of the energy function keep the problem
+convex and pass the interval proof, but coverage is \NcovLPB\% against \NcovB\% and the worst bus-fault CCT \NbusMinLP{} ms
+against \NbusMinB. The optimizer keeps only \NetaNonzeroB{} integral weights nonzero at $\beta=0.1$: the boxes bind, not the shape of $V$.\\
+family of certificates & \NfamN{} proved certificates targeted at clusters of directions: union coverage \NfamUnion\% against \NfamSingle\% for one, on held-out directions. Same diagnosis.\\
+neural Lyapunov function, 6-D & Trained in region-of-attraction form on a six-dimensional slice, it appeared by sampling and attack to cover a large box.
+A sound branch and bound with CROWN bounds (\NeSeventeenCells{} cells) proves its decrease only up to level \NeSeventeenLevel{} of the claimed 1
+(a box of \NeSeventeenAlpha\% of the half-width).\\
+learned decentralized controller & No sector certificate exists for the trained policy (Section~\ref{sec:control}); the sign-aware certificate is infeasible;
+certifiable retrained policies cost more than droop.\\
+cone bound for latency & Treating the delayed term as a residual inside the proved cone gives a certified staleness of \NconeMs{} ms. The bound on
+how fast $Ke$ can change inside the set (\NconeDmax{} per second) is far too crude; vacuous.\\
+load step at \NlsNext{} MW & survives in simulation at every tested bus, not proved.\\
+\midrule
+bug: controller port & Our port of the controller of \cite{cui2022lyapunov} used the wrong band mask in the recovery matrix (the whole lower triangle
+instead of the diagonal and first superdiagonal), which broke the policy's monotonicity. Fixed; all controller results here use the fix.
+An earlier workshop note that used the old port needs a correction.\\
+bug: internal-bus fault model & The fault at a generator's internal bus dropped the folded self term $|E_k|^2G_{kk}$, under-accelerating the faulted machine.
+Fixed; every bus-fault number uses the fix.\\
+sensitivity: $x''_d$ & With the shipped ANDES data, \NfsSafeB{} of \NfxN{} faults are stable at the proved CCT instead of \NfxSafeB; the
+full-order safety result depends on a machine-data choice we made and is reported both ways.\\
+\bottomrule\end{tabular}\end{table*}
+
+The pattern is consistent. The lumped sector bound on each nonlinear channel is conservative, so the tightest boxes,
+not the Lyapunov function, decide the proved region, and any change that keeps the same channels gains little. Neither
+of the two corrections changes how the results here are read: every controller number below uses the fixed port, and
+every bus-fault number uses the fixed fault model. The latency cone bound and the unproved load step are left as open
+problems rather than patched.
+
+\section{Discussion and limitations}
+A single proof now covers all ten machines of the lossy NE39 system with their saturating controllers, and it is strong
+enough to prove recovery from a bolted fault at any bus cleared within normal protection times, from the worst line
+trips, and across a wide inertia range. Validated integration closes most of the remaining gap for the clearing time of
+each listed fault. Putting the certificate inside the synthesis turns the proof from an audit into a design tool: the
+wide-area controller it produces is better than droop in simulation at every bus, in both models, and carries a larger
+proved guarantee. The repeated finding across the negative results is that the sector boxes are the binding constraint,
+not the shape of the Lyapunov function; piecewise sectors (several boxes per channel joined by an S-procedure) are the
+natural next step and stay convex.
+
+\paragraph{Limitations.}
+\begin{itemize}\itemsep1pt
+\item \emph{Classical model for proofs.} Constant EMFs, constant-impedance loads, bolted faults. Full order is tested, not
+proved. The four shipped-data failures at droop's proved CCT are a time-step artifact, but one bus (38) is marginal: the
+proved CCT is 1.5\,ms above the true full-order limit at the lowest subtransient reactance tested (Section~\ref{sec:andes}).
+\item \emph{Latency is outside the certificate.} The latency results are an exact small-signal test plus simulation. A
+delay-dependent certificate (a Lyapunov-Krasovskii functional in the same sector framework \cite{fridman2014introduction}) is
+the open problem. Small-signal stability under latency is not enough: damping, not stability, is what latency removes.
+\item \emph{Capped buses.} Clearing times at the 1 s cap are lower bounds and carry no comparison between controllers.
+\item \emph{Idealized actuator in ANDES.} The droop and wide-area power enter through a governor model with a 5 ms lag and
+no turbine, rate limit or valve dynamics, closer to a fast storage or inverter device than to a steam turbine.
+\item \emph{One machine-data variant for wide-area full order.} The wide-area full-order runs use $x''_d = 0.75\,x'_d$ only,
+and the controller was designed on classical EMF angles but fed GENROU rotor angles.
+\item \emph{Region CCT uses a numerical fault-on trajectory.} Method A's clearing times rest on a floating-point fault-on
+integration; Method B removes this for each listed clearing time, and the continuum version is unfinished.
+\item \emph{One system.} Everything here is NE39. The methods are generic, but scaling to larger systems is untested.
+\end{itemize}
+
+\section{Code and data availability}
+All code and every result file are in the project repository (\texttt{cnl-work}, experiments E13 to E25 and
+\texttt{results/}). Every number in this paper is a macro written by \texttt{paper\_ne39/make\_numbers.py} from those result
+files, and every figure is drawn by \texttt{paper\_ne39/make\_figs.py} from the same files; \texttt{numbers\_sources.txt} lists
+the source of each macro. The network rebuild records its data sources with file hashes. Heavy runs used Kaggle CPU
+kernels and Modal.
+
+{\small
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}
+\begin{center}\Large\textbf{Supplementary material}\end{center}
+
+\section{Rigorous sector bounds}\label{sup:sector}
+For each ordered pair $(i,j)$ with a nonzero coupling, $\phi_{ij}(D)/D$ is evaluated on a 40,001-point grid of
+$[-\Delta_{ij},\Delta_{ij}]$ with spacing $h$, and the minimum and maximum are widened by $(|F_{ij}|+|G_{ij}|)h/2$, a bound on
+the grid error because $|\tfrac{d}{dD}(\phi_{ij}/D)|\le(|F_{ij}|+|G_{ij}|)/2$. The resulting $[a_{ij},b_{ij}]$ contains the true
+range. For a droop, or any piecewise-linear controller, $u(w)/w$ is monotone on each linear piece, so its extremes on
+$|w|\le W$ are attained at breakpoints, saturation crossings or the interval ends and are computed exactly. The floating-point
+sector constants are then fixed data for the interval proof; the widening margin is far larger than rounding error.
+
+\section{Simulation settings}
+Classical model: fourth-order Runge-Kutta, 1 ms step for faults and 2 ms for the region estimate; a run converges when every
+relative angle and frequency error is below $10^{-3}$; simulated CCT by bisection (10 ms grid, then 1 ms) with a 20 s
+post-fault horizon and a 1 s fault cap. The \NnDirs{} directions for coverage are uniform in the metric of the Taylor
+certificate, and the simulated boundary along each is found by bisection on scale. PMU latency simulations: the local droop
+term stays instantaneous, the wide-area term uses the latest sample delivered, held until the next delivery, at
+\NpmuHz{} Hz. ANDES: version 2.0.0, fault applied at $t = 1$ s, run to 21 s, CCT bisection on $[0,1]$ s with 2 ms tolerance.
+
+\section{Per-bus results}
+\begin{table*}[!t]\centering\scriptsize
+\caption{Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate.
+Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq$1000: stable at the
+1 s cap.}\label{tab:bus}
+\input{bus_table}
+\end{table*}
+
+\begin{table*}[!t]\centering\small
+\caption{The \NnLines{} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no
+certificate proved for that post-fault network.}\label{tab:lines}
+\input{lines_table}
+\end{table*}
+
+\begin{table*}[!t]\centering\small
+\caption{Smallest proved CCT over the \Nnbus{} bus faults at each tested inertia scale, for the inertia-robust
+certificates.}\label{tab:kappa}
+\input{kappa_table}
+\end{table*}
+
+\begin{table*}[!t]\centering\small
+\caption{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate, and the
+largest stable latency from the exact lifted small-signal test (PMU at \NpmuHz{} Hz; $\geq$: stable to the end of the grid).
+Interval proofs of the re-synthesized designs go in Table~\ref{tab:wn}.}\label{tab:kn}
+\input{kn_table}
+\end{table*}
+
+\begin{table*}[!t]\centering\small
+\caption{Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst
+simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency.}\label{tab:wn}
+\input{wn_table}
+\end{table*}
+
+\end{document}
