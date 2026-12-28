@@ -12,8 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "experiments", "e16")); sys.path.insert(0, os.path.join(ROOT, "experiments", "e18"))
 R27 = os.path.join(ROOT, "results", "e27")
 KWA = os.environ.get("E27_KWA", os.path.join(R27, "kn24_kaggle", "wn_kn24_q0.02_K.npy")); TW = float(os.environ.get("E27_TW", "5"))
-rng = np.random.default_rng(7)
-DROPS = [tuple(sorted(int(j) for j in rng.choice(10, size=s, replace=False))) for s in (1, 1, 2, 2, 3, 3)]
+# dropout sets (0-based machine index; 9 = the large equivalent machine at bus 39): fixed, chosen to mix sizes 1 to 3
+DROPS = [(9,), (5,), (1, 8), (0, 4, 7)]
+PART = os.environ.get("E27_EVAL_PART", "all")      # main (no dropout), drop (dropout only) or all
 
 
 def phi_fn():
@@ -54,9 +55,11 @@ def job(a):
 if __name__ == "__main__":
     t0 = time.time(); jobs = []
     for v in ("K", "K+phi"):
-        jobs += [("bus", b, v, ()) for b in range(1, 40)] + [("kappa", b, v, ()) for b in range(1, 40)] + [("n1", ci, v, ()) for ci in range(10)]
-        jobs += [("load", (b, dP), v, ()) for b in (3, 4, 7, 8, 15, 16, 18, 20, 21, 23, 24, 25, 26, 27, 28, 29) for dP in (1000.0, 1500.0, 2000.0, 3000.0)]
-        jobs += [("bus", b, v, d) for d in DROPS for b in range(1, 40)]
+        if PART in ("main", "all"):
+            jobs += [("bus", b, v, ()) for b in range(1, 40)] + [("kappa", b, v, ()) for b in range(1, 40)] + [("n1", ci, v, ()) for ci in range(10)]
+            jobs += [("load", (b, dP), v, ()) for b in (3, 4, 7, 8, 15, 16, 18, 20, 21, 23, 24, 25, 26, 27, 28, 29) for dP in (1000.0, 1500.0, 2000.0, 3000.0)]
+        if PART in ("drop", "all"):
+            jobs += [("bus", b, v, d) for d in DROPS for b in range(1, 40)]
     with Pool(int(os.environ.get("E27_PROCS", "4")), maxtasksperchild=8) as pool:
         rows = pool.map(job, jobs, chunksize=1)
     K = np.load(KWA); norms = {}
@@ -67,5 +70,5 @@ if __name__ == "__main__":
             if j > 0: Dm[j - 1] = 0
         norms[str(d)] = float(np.linalg.norm(K @ np.diag(Dm - 1), 2))
     json.dump(dict(drops=[list(d) for d in DROPS], dropout_gain_needed=norms, rows=rows, seconds=round(time.time() - t0, 1)),
-              open(os.path.join(R27, "res27_eval.json"), "w"), indent=1, default=float)
+              open(os.path.join(R27, f"res27_eval_{PART}.json"), "w"), indent=1, default=float)
     print("DONE", round(time.time() - t0, 1))
