@@ -1,0 +1,449 @@
+{
+ "method": "union of cover_partial, prior cover files, and resumable cover19b checkpoints",
+ "rows": [
+  {
+   "bus": 1,
+   "covered_to_s": 1.0,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 1.0,
+   "finished": true,
+   "source": "cover/bus_01.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_01.json"
+   ]
+  },
+  {
+   "bus": 2,
+   "covered_to_s": 0.843994140625,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.843994140625,
+   "finished": false,
+   "source": "cover/bus_02.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_02.json"
+   ]
+  },
+  {
+   "bus": 3,
+   "covered_to_s": 0.5673828125,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.5673828125,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 4,
+   "covered_to_s": 0.44384765625,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.44384765625,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 5,
+   "covered_to_s": 0.3076171875,
+   "pointwise_cct_s": 0.578125,
+   "coverage_ratio": 0.5320945945945946,
+   "finished": false,
+   "source": "cover19b/bus_05.json",
+   "all_sources": [
+    "cover19b/bus_05.json"
+   ]
+  },
+  {
+   "bus": 6,
+   "covered_to_s": 0.3017578125,
+   "pointwise_cct_s": 0.4970703125,
+   "coverage_ratio": 0.6070726915520629,
+   "finished": false,
+   "source": "cover19b/bus_06.json",
+   "all_sources": [
+    "cover19b/bus_06.json"
+   ]
+  },
+  {
+   "bus": 7,
+   "covered_to_s": 0.64453125,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.64453125,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 8,
+   "covered_to_s": 1.0,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 1.0,
+   "finished": true,
+   "source": "cover/bus_08.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_08.json"
+   ]
+  },
+  {
+   "bus": 9,
+   "covered_to_s": 1.0,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 1.0,
+   "finished": true,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_09.json"
+   ]
+  },
+  {
+   "bus": 10,
+   "covered_to_s": 0.509765625,
+   "pointwise_cct_s": 0.552734375,
+   "coverage_ratio": 0.9222614840989399,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 11,
+   "covered_to_s": 0.484375,
+   "pointwise_cct_s": 0.7216796875,
+   "coverage_ratio": 0.6711772665764547,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 12,
+   "covered_to_s": 1.0,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 1.0,
+   "finished": true,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 13,
+   "covered_to_s": 0.46875,
+   "pointwise_cct_s": 0.7392578125,
+   "coverage_ratio": 0.6340819022457067,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 14,
+   "covered_to_s": 0.51220703125,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.51220703125,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 15,
+   "covered_to_s": 0.41796875,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.41796875,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 16,
+   "covered_to_s": 0.2392578125,
+   "pointwise_cct_s": 0.7158203125,
+   "coverage_ratio": 0.33424283765347884,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 17,
+   "covered_to_s": 0.73529052734375,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.73529052734375,
+   "finished": false,
+   "source": "cover/bus_17.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_17.json"
+   ]
+  },
+  {
+   "bus": 18,
+   "covered_to_s": 0.86224365234375,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.86224365234375,
+   "finished": false,
+   "source": "cover/bus_18.json",
+   "all_sources": [
+    "cover_partial.json",
+    "cover/bus_18.json"
+   ]
+  },
+  {
+   "bus": 19,
+   "covered_to_s": 0.44720458984375,
+   "pointwise_cct_s": 0.5068359375,
+   "coverage_ratio": 0.8823458574181118,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 20,
+   "covered_to_s": 0.5848388671875,
+   "pointwise_cct_s": 0.5859375,
+   "coverage_ratio": 0.998125,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 21,
+   "covered_to_s": 0.49853515625,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.49853515625,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 22,
+   "covered_to_s": 0.369873046875,
+   "pointwise_cct_s": 0.5634765625,
+   "coverage_ratio": 0.6564124783362218,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 23,
+   "covered_to_s": 0.42578125,
+   "pointwise_cct_s": 0.6826171875,
+   "coverage_ratio": 0.6237482117310443,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 24,
+   "covered_to_s": 0.568115234375,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.568115234375,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 25,
+   "covered_to_s": 0.357421875,
+   "pointwise_cct_s": 0.5068359375,
+   "coverage_ratio": 0.7052023121387283,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 26,
+   "covered_to_s": 0.3046875,
+   "pointwise_cct_s": 0.4443359375,
+   "coverage_ratio": 0.6857142857142857,
+   "finished": false,
+   "source": "cover19b/bus_26.json",
+   "all_sources": [
+    "cover19b/bus_26.json"
+   ]
+  },
+  {
+   "bus": 27,
+   "covered_to_s": 0.62548828125,
+   "pointwise_cct_s": 0.9853515625,
+   "coverage_ratio": 0.634786917740337,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 28,
+   "covered_to_s": 0.375,
+   "pointwise_cct_s": 0.486328125,
+   "coverage_ratio": 0.7710843373493976,
+   "finished": false,
+   "source": "cover19b/bus_28.json",
+   "all_sources": [
+    "cover19b/bus_28.json"
+   ]
+  },
+  {
+   "bus": 29,
+   "covered_to_s": 0.28515625,
+   "pointwise_cct_s": 0.3515625,
+   "coverage_ratio": 0.8111111111111111,
+   "finished": false,
+   "source": "cover19b/bus_29.json",
+   "all_sources": [
+    "cover19b/bus_29.json"
+   ]
+  },
+  {
+   "bus": 30,
+   "covered_to_s": 0.73974609375,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 0.73974609375,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 31,
+   "covered_to_s": 0.443115234375,
+   "pointwise_cct_s": 0.447265625,
+   "coverage_ratio": 0.9907205240174672,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 32,
+   "covered_to_s": 0.37890625,
+   "pointwise_cct_s": 0.5087890625,
+   "coverage_ratio": 0.744721689059501,
+   "finished": false,
+   "source": "cover19b/bus_32.json",
+   "all_sources": [
+    "cover19b/bus_32.json"
+   ]
+  },
+  {
+   "bus": 33,
+   "covered_to_s": 0.4066162109375,
+   "pointwise_cct_s": 0.4619140625,
+   "coverage_ratio": 0.8802854122621564,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 34,
+   "covered_to_s": 0.527191162109375,
+   "pointwise_cct_s": 0.529296875,
+   "coverage_ratio": 0.9960216789667896,
+   "finished": false,
+   "source": "cover_partial.json",
+   "all_sources": [
+    "cover_partial.json"
+   ]
+  },
+  {
+   "bus": 35,
+   "covered_to_s": 0.3828125,
+   "pointwise_cct_s": 0.5283203125,
+   "coverage_ratio": 0.7245841035120147,
+   "finished": false,
+   "source": "cover19b/bus_35.json",
+   "all_sources": [
+    "cover19b/bus_35.json"
+   ]
+  },
+  {
+   "bus": 36,
+   "covered_to_s": 0.447265625,
+   "pointwise_cct_s": 0.578125,
+   "coverage_ratio": 0.7736486486486487,
+   "finished": false,
+   "source": "cover19b/bus_36.json",
+   "all_sources": [
+    "cover19b/bus_36.json"
+   ]
+  },
+  {
+   "bus": 37,
+   "covered_to_s": 0.37890625,
+   "pointwise_cct_s": 0.470703125,
+   "coverage_ratio": 0.8049792531120332,
+   "finished": false,
+   "source": "cover19b/bus_37.json",
+   "all_sources": [
+    "cover19b/bus_37.json"
+   ]
+  },
+  {
+   "bus": 38,
+   "covered_to_s": 0.29296875,
+   "pointwise_cct_s": 0.333984375,
+   "coverage_ratio": 0.8771929824561403,
+   "finished": false,
+   "source": "cover19b/bus_38.json",
+   "all_sources": [
+    "cover19b/bus_38.json"
+   ]
+  },
+  {
+   "bus": 39,
+   "covered_to_s": 1.0,
+   "pointwise_cct_s": 1.0,
+   "coverage_ratio": 1.0,
+   "finished": true,
+   "source": "cover/bus_39.json",
+   "all_sources": [
+    "cover/bus_39.json",
+    "cover19b/bus_39.json"
+   ]
+  }
+ ],
+ "summary": {
+  "n_buses_run": 39,
+  "n_buses_finished": 5,
+  "n_buses_not_finished": 34,
+  "median_coverage_percent": 73.974609375,
+  "worst_ratio": 0.33424283765347884,
+  "worst_coverage_percent": 33.42428376534789
+ }
+}

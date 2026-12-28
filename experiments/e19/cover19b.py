@@ -258,15 +258,21 @@ def cover_bus(bus, t_target, fresh=False, budget=BUDGET):
     os.makedirs(OUTDIR, exist_ok=True)
     fn = os.path.join(OUTDIR, f"bus_{bus:02d}.json")
     t0 = time.time(); B = cct19.Bus(bus)
+    old = json.load(open(fn)) if os.path.exists(fn) else None
     out = dict(bus=bus, t_target=t_target,
                settings=dict(P_ORDER=cct19.P_ORDER, T_POST=cct19.T_POST, W_SPLIT=W_SPLIT, W_FAIL=W_FAIL,
                              MAX_PIECES=MAX_PIECES, SPLIT_GROW=SPLIT_GROW, SPLIT_L=SPLIT_L, H_MAX=H_MAX, GROW_AFTER=GROW_AFTER, D_START=D_START, D_MAX=D_MAX, D_MIN=D_MIN,
                              KINK_NOMINAL=KINK_NOMINAL, budget_s=round(budget), HF=cct19.HF))
-    if os.path.exists(fn):
-        old = json.load(open(fn))
-        if old.get("finished"): return old
+    if old is not None and old.get("finished"): return old
     pr = prior(bus); pc = None if fresh else pr["prior_covered_s"]
     d = D_START
+    prior_seconds = float(old.get("seconds", 0.0)) if old is not None else 0.0
+    windows = list(old.get("windows", [])) if old is not None and not fresh else []
+    if old is not None and not fresh and old.get("covered_to_s", 0.0) > (pc or 0.0):
+        pc = float(old["covered_to_s"])
+        last = [w["d"] for w in windows if w.get("proved")]
+        if last:
+            d = 2.0 ** np.floor(np.log2(last[-1]))
     if pc is not None and pc >= t_target:
         out.update(finished=True, stop="already covered by cover19", prior_covered_s=pc, prior_source=pr["prior_source"],
                    t_in_s=pr["t_in_s"], covered_to_s=pc, n_windows=0, n_proved=0, windows=[], seconds=0.0)
@@ -279,7 +285,7 @@ def cover_bus(bus, t_target, fresh=False, budget=BUDGET):
             out.update(finished=True, covered_to_s=pc, stop="fault-on enclosure failed at t_start"); json.dump(out, open(fn, "w"), indent=1); return out
     else:
         t_start, st = t_in_phase(B, t_target); out.update(prior_covered_s=None, prior_source=None, t_in_s=t_start)
-    ta = t_start; covered = t_start; windows = []; streak = 0; stop = "reached t_target"
+    ta = t_start; covered = t_start; streak = 0; stop = "reached t_target"
     while ta < t_target - 1e-15:
         if time.time() - t0 > budget or time.time() > DEADLINE: stop = "time budget"; break
         dd = min(d, t_target - ta)
@@ -302,9 +308,9 @@ def cover_bus(bus, t_target, fresh=False, budget=BUDGET):
             if d < D_MIN: stop = f"window below D_MIN at t_a = {ta}: {r.get('reason')}"; break
         if len(windows) % 10 == 0:
             out.update(finished=False, covered_to_s=covered, n_windows=len(windows), windows=windows,
-                       seconds=round(time.time() - t0, 1)); json.dump(out, open(fn, "w"), indent=1)
+                       seconds=round(prior_seconds + time.time() - t0, 1)); json.dump(out, open(fn, "w"), indent=1)
     out.update(finished=(stop != "time budget"), stop=stop, covered_to_s=covered, n_windows=len(windows),
-               n_proved=sum(w["proved"] for w in windows), windows=windows, seconds=round(time.time() - t0, 1))
+               n_proved=sum(w["proved"] for w in windows), windows=windows, seconds=round(prior_seconds + time.time() - t0, 1))
     json.dump(out, open(fn, "w"), indent=1)
     return out
 

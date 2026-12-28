@@ -1,0 +1,31 @@
+{
+ "bus": 39,
+ "t_target": 1.0,
+ "settings": {
+  "P_ORDER": 10,
+  "T_POST": 15.0,
+  "W_SPLIT": 0.01,
+  "W_FAIL": 0.05,
+  "MAX_PIECES": 8,
+  "SPLIT_GROW": 0.0,
+  "SPLIT_L": 0.0,
+  "H_MAX": 0.0078125,
+  "GROW_AFTER": 3,
+  "D_START": 0.0078125,
+  "D_MAX": 0.015625,
+  "D_MIN": 9.5367431640625e-07,
+  "KINK_NOMINAL": true,
+  "budget_s": 240,
+  "HF": 0.0078125
+ },
+ "finished": true,
+ "stop": "already covered by cover19",
+ "prior_covered_s": 1.0,
+ "prior_source": "results/e19/cover/bus_39.json",
+ "t_in_s": 0.2890625,
+ "covered_to_s": 1.0,
+ "n_windows": 0,
+ "n_proved": 0,
+ "windows": [],
+ "seconds": 0.0
+}
