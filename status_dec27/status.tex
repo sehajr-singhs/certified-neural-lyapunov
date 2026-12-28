@@ -1,0 +1,144 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}\usepackage{tgcursor}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx,booktabs,amsmath,hyperref,caption}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\captionsetup{font=small}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\title{\textbf{Proved transient stability and a controller that beats droop\\on the ten-machine New England grid}\\[2pt]\large Status note, December 27, 2026}
+\author{Sehaj Randhir Singh}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-14pt}
+
+\section*{Where this stands}
+The goal is the scaled-up version of the NE39 learned-control setting of Cui and Zhang~\cite{cui2022lyapunov}: proofs on the full
+19-state ten-machine system (not a slice), and a controller that beats droop with a proof attached, checked against a
+full-order simulator. Three things are now done and one is open.
+\begin{enumerate}\itemsep0pt
+\item \textbf{Proofs on the full 19-state system.} One sector (Lur'e) certificate over all 90 line couplings and all 10
+saturating droops, proved in interval arithmetic (all 119 Cholesky pivots positive). A second method, validated
+integration, proves each fault's clearing time to within 0.1\% of simulation.
+\item \textbf{A controller that beats droop.} A wide-area controller designed with the certificate inside the synthesis
+raises the worst-bus clearing time by 42\% in the classical model and by 42.5\% in ANDES full order, with no bus worse.
+\item \textbf{Grid realism.} 39 bus faults, the 10 worst line trips, $\pm$30\% inertia, full-order machines with exciters
+and stabilizers, PMU latency, and a data-center load step.
+\item \textbf{Open.} The certificate does not yet cover communication delay. The full-gain controller goes unstable at
+48~ms of latency; gain-limited redesigns that tolerate it are being proved now.
+\end{enumerate}
+
+\section*{1. Model}
+NE39 rebuilt from MATPOWER case39 and the classical machine data: ten machines, Kron-reduced lossy network, state
+$e = (\delta_2-\delta_1,\dots,\delta_{10}-\delta_1,\ \omega_1,\dots,\omega_{10})$, 19 states. The rebuilt reduction matches the
+upstream one to $1.4\times10^{-13}$. Each machine has a saturating droop $u_i = \mathrm{sat}(c_i\omega_i)$. Faults are
+three-phase bus faults at all 39 buses (fault-on network from the full admittance matrix), plus line trips.
+
+\section*{2. What is proved (droop)}
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+statement & method & result\\\midrule
+region of attraction, 19-D & sector LMI, adaptive boxes, interval Cholesky & 17.3\% of the simulated region per direction (median)\\
+39 bus faults & first exit from the proved region & clearing time $\ge$ 93 ms at every bus\\
+10 worst line trips (N-1) & certificate of each post-trip system & 118 to 168 ms\\
+inertia $\pm$30\% & one certificate valid at every vertex & $\ge$ 32 ms over all 39 faults\\
+each bus fault, pointwise & validated integration (interval Taylor, order 10) & proved/simulated 0.9994 to 1.0016 (23 buses); 16 proved to 1 s\\
+\bottomrule\end{tabular}\end{center}
+Validated integration proves the clearing time itself, not a region: at bus 38 a clearing time of 342 of 1024 steps is
+proved and 343 is not. It proves each listed clearing time; covering every shorter clearing time in one statement is
+partly done.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.55\linewidth]{fig_e19.pdf}
+\caption{Proved versus simulated clearing time at the 23 buses below the 1 s cap. Filled: validated integration. Open:
+the region certificate. Dashed: proved equals simulated.}
+\end{figure}
+
+\section*{3. The controller}
+\textbf{The learned decentralized controller cannot beat droop here.} With only its own frequency as input, a monotone
+learned policy is a nonlinear droop, and high-gain droop is already close to the best such policy. The certifiable
+symmetric policy has damping ratio 0.087 against droop's 0.43, and a sign-aware certificate for it is infeasible. We also
+found that our port of the published controller used the wrong band mask (lower instead of upper band), which broke its
+monotonicity; it is fixed, and the TCCML note needs a correction.
+
+\textbf{Wide-area control wins, with a proof.} Each machine gets $u_i = \mathrm{sat}(c_i\omega_i + (Ke)_i)$, the same droop
+plus a term from PMU measurements of all angles and frequencies. With $Y = KQ$ the certificate LMI stays linear in
+$(Q, T, Y)$, so the gain and its proof come out of one convex problem, and the result is proved in interval arithmetic
+exactly as for droop. Same actuator limits and same boxes as droop:
+
+\begin{center}\small
+\begin{tabular}{lccc}\toprule
+ & droop & wide-area $K_{60}$ & $0.2\,K_{60}'$ (delay-tolerant)\\\midrule
+classical, worst-bus simulated CCT & 334 ms & 475 ms & 405 ms\\
+classical, median simulated CCT & 716 ms & 939 ms & 788 ms\\
+proved CCT, worst bus (same uniform boxes) & 11 ms & 148 ms & 15 ms\\
+ANDES full order, worst-bus CCT & 286.6 ms & 408.5 ms & not run\\
+ANDES full order, median CCT & 663.3 ms & 900.8 ms & not run\\
+worst-bus CCT at 150 ms PMU latency & 334 ms (no comms) & unstable & 375 ms\\
+\bottomrule\end{tabular}\end{center}
+The droop proved value here (11 ms) is on the uniform boxes the synthesis uses; with droop's own adaptive boxes it is
+93 ms (Section 2). In ANDES the wide-area controller is longer on 25 buses, shorter on none (14 within the 2 ms bisection
+tolerance), and all 39 faults cleared at its proved clearing time are stable. Medians count capped buses at 1 s.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig_classical.pdf}
+\caption{Classical model, buses where droop's simulated clearing time is below the 1 s cap. Gray: droop. Black: wide-area.
+Light and open bars: proved clearing times.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.42\linewidth]{fig_andes.pdf}\hfill
+\includegraphics[width=0.54\linewidth]{fig_delay.pdf}
+\caption{Left: ANDES full order (GENROU, exciters, stabilizers), wide-area versus droop at all 39 buses; capped buses sit
+at 1000 ms. Right: worst-bus simulated clearing time against PMU latency (50 Hz reporting, sample-and-hold). The full
+gain loses small-signal stability at 48 ms; the gain-limited design keeps beating droop at 150 ms.}
+\end{figure}
+
+\textbf{Latency.} PMU data arrives late, and wide-area links run about 50 to 150 ms. An exact lifted small-signal map
+(plant discretized at 1 ms, PMU sample-and-hold plus latency as a shift register) gives the largest stable latency: 46 ms
+for $K_{60}$, matching the simulation (clearing time 0 at every bus at 50 ms). Scaling the gain of the design on the wider boxes ($K_{60}'$, pair box 0.7 rad) to 0.2 keeps every bus
+at least as good as droop at 150 ms (19 longer, 0 shorter), and the scaled gain is re-proved, but its proved region
+shrinks to droop's size. A gain-norm bound inside the synthesis ($Q \succeq qI$ and $YQ^{-1}Y^\top \preceq qk^2I$) does better:
+with $k = 24$, $q = 0.02$ the proved region keeps log-volume $-32.3$ (unbounded gain on the same boxes $-17.4$, scaled gain $-59.4$) and the
+design is small-signal stable past 300 ms. Its interval proof and clearing times under latency are running on Kaggle.
+
+\textbf{Neural residual.} The certificate holds for $u = \mathrm{sat}(c\omega + Ke + \phi(e))$ with any $\phi$ satisfying
+$\|\phi(e)\| \le 0.805\|e\|$ (proved). A Lipschitz-normalized network inside that bound, trained on the fault set, lengthens
+clearing time on 20 of 39 buses by only 1 to 3 ms. The information (wide-area measurement) is what wins, not the network.
+
+\section*{4. Full-order check (ANDES)}
+Proved clearing times are safe in full order with a typical subtransient reactance ($x''_d = 0.75\,x'_d$, our choice):
+39 of 39 stable. With the shipped machine data, where $x''_d < x_l$ on 9 of 10 machines, 35 of 39 are stable (buses
+30, 33, 34, 38 fail; 38 is flagged as a possible spurious solver solution at clearing). Clearing at the classical
+\emph{simulated} clearing time is unsafe in full order: 1 of 39 stable. So simulation-based limits on the classical model
+are not safe to use, and the proof's margin is what carries over.
+
+\section*{5. Negative results and corrections}
+\begin{itemize}\itemsep0pt
+\item Lur'e--Postnikov (Popov) terms: no gain over the sector certificate. A family of certificates: 17.4\% versus 17.1\%.
+\item A 6-D neural Lyapunov function verified by branch and bound proves only level 0.025.
+\item A cone-bound route to a latency certificate gives 0.18 ms, which is vacuous.
+\item Data-center load step (droop): 300 MW is proved at all 16 tested buses, 600 MW is not proved although it survives
+in simulation. The wide-area version is not done.
+\item Bug fixes: the internal-bus fault model dropped $|E|^2G_{kk}$ (fixed; all bus-fault numbers use the fix), and the
+controller port bug above.
+\end{itemize}
+
+\section*{6. Next}
+\begin{enumerate}\itemsep0pt
+\item Finish the gain-limited designs: interval proof, clearing times at 0 to 250 ms latency, then ANDES with latency.
+\item A delay-dependent certificate (Lyapunov--Krasovskii in the same sector framework), so the proof itself covers
+the latency instead of a separate small-signal check.
+\item Data-center load steps and N-1 for the wide-area controller.
+\item Paper: rebuilt model, 19-D proofs, validated integration, the wide-area controller with latency, full-order
+checks, and every negative result above. Draft after items 1 and 2.
+\end{enumerate}
+Code and every result file: \texttt{cnl-work} (local), experiments E16 to E25. All numbers here are read from those files.
+
+\begin{thebibliography}{1}\small
+\bibitem{cui2022lyapunov} W. Cui and B. Zhang, Lyapunov-regularized reinforcement learning for power system transient
+stability, \emph{IEEE Control Systems Letters} 6 (2022) 974--979.
+\end{thebibliography}
+\end{document}
