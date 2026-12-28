@@ -21,6 +21,7 @@ K60 = os.environ.get("E27_K60", os.path.join(ROOT, "results", "e22", "wa_k60_d0.
 TW = float(os.environ.get("E27_TW", "5")); IT = int(os.environ.get("E27_IT", "8"))
 CTRLS = os.environ.get("E27_CTRLS", "droop,wa_wo,wa_ref,k60_wo,k60_ref").split(",")
 DELAYS = [float(v) for v in os.environ.get("E27_DELAYS", "0,100").split(",")]
+SIMONLY = os.environ.get("E27_SIMONLY", "") == "1"    # rerun simulations only, reuse the proved P files of an earlier run
 MODE = os.environ.get("E27_MODE", "n1"); KAPPA = float(os.environ.get("E27_KAPPA", "0.7"))
 
 
@@ -94,7 +95,11 @@ def job_n1(args):
     z = np.load(os.path.join(ROOT, "results", "e18", "faulton_top10.npz"), allow_pickle=True)
     post = dict(F=z[f"post_F_{ci}"], G=z[f"post_G_{ci}"], Pm=z[f"post_Pm_{ci}"], d0=z[f"post_delta_{ci}"].astype(float), om0=float(z[f"post_om0_{ci}"]))
     eq = dict(delta=post["d0"], om0=post["om0"]); ref = (S.D_BASE, S.OM_BASE)
-    t0 = time.time(); Ps, info = certify(name, post)
+    import glob
+    if SIMONLY:
+        Ps = [np.load(f) for f in sorted(glob.glob(os.path.join(R27, "P", f"n1_{ci}_{name}_b*.npy")))]; info = "reused from the first run"
+    else: Ps, info = certify(name, post)
+    t0 = time.time()
     fs = S.Sys(z[f"fault_Pm_{ci}"], z[f"fault_F_{ci}"], z[f"fault_G_{ci}"]); ps = S.Sys(post["Pm"], post["F"], post["G"])
     rp = None if name.endswith("_wo") or name == "droop" else (eq["delta"], eq["om0"])
     row = dict(index=ci, label=str(z["labels"][ci]), ctrl=name, cert=info, e18_droop_sim_cct_s=float(z["cct_s"][ci]))
@@ -105,7 +110,8 @@ def job_n1(args):
             row["cert_cct_by_beta_s"] = [cert_exit(P, r["x_dev"]) for P in Ps]
             row["cert_cct_s"] = max(row["cert_cct_by_beta_s"]) if Ps else None
     row["seconds"] = round(time.time() - t0, 1); print(json.dumps(row, default=float), flush=True)
-    for P, inf in zip(Ps, [i for i in info if i["ok"]]): np.save(os.path.join(R27, "P", f"n1_{ci}_{name}_b{inf['beta']:g}.npy"), P)
+    if not SIMONLY:
+        for P, inf in zip(Ps, [i for i in info if i["ok"]]): np.save(os.path.join(R27, "P", f"n1_{ci}_{name}_b{inf['beta']:g}.npy"), P)
     return row
 
 
@@ -145,7 +151,7 @@ def job_load(args):
     bus, name = args
     import wsim as S, load_step as LS
     ref = (S.D_BASE, S.OM_BASE); X0 = np.concatenate([ref[0], np.full(S.n, ref[1])])[None]
-    K, Tw, _ = ctrl_spec(name); rows = []; prove = name in PROOF_CTRLS
+    K, Tw, _ = ctrl_spec(name); rows = []; prove = name in PROOF_CTRLS and not SIMONLY
     for dP in STEPS + SIM_ONLY:
         t0 = time.time(); p, eq = LS.post_step(bus, dP); rec = dict(bus=bus, ctrl=name, step_mw=dP)
         if eq is None or not eq["converged"]:
@@ -174,7 +180,7 @@ if __name__ == "__main__":
             jobs = [(ci, c) for ci in idx for c in CTRLS]
             out = dict(rows=pool.map(job_n1, jobs, chunksize=1))
         elif MODE == "kappa":
-            certs = dict(pool.map(job_kappa_cert, CTRLS, chunksize=1))
+            certs = {} if SIMONLY else dict(pool.map(job_kappa_cert, CTRLS, chunksize=1))
             buses = [int(v) for v in os.environ.get("E27_BUSES", ",".join(map(str, range(1, 40)))).split(",")]
             out = dict(kappa=KAPPA, certs=certs, rows=pool.map(job_kappa_bus, [(b, c) for b in buses for c in CTRLS], chunksize=1))
         elif MODE == "load":
