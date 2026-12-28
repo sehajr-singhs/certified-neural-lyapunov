@@ -18,6 +18,9 @@ from lure_q import iv, iv_chol_pd, to_iv, iv_matmul, iv_T
 
 n, k = L.n, L.k
 BETA = float(os.environ.get("E22_B", "0.1")); KMAX = float(os.environ.get("E22_KMAX", "20"))
+# analysis mode: certify a GIVEN gain alpha * K (e.g. a de-tuned wide-area gain for communication delay) instead of
+# synthesizing one; then Y = alpha K Q is a linear equality and only (Q, T) are free.
+KFIX = os.environ.get("E22_KFIX", ""); ALPHA = float(os.environ.get("E22_ALPHA", "1"))
 
 
 def build(dm, Wv):
@@ -55,7 +58,9 @@ def solve(dm, Wv, eps=1e-7):
     top = cp.hstack([AQ + AQ.T + BETA * Q, BT + CQ.T])
     bot = cp.hstack([(BT + CQ.T).T, -2 * cp.diag(t)])
     Lm = cp.vstack([top, bot])
-    cons = [0.5 * (Lm + Lm.T) << -eps * np.eye(k + m), t >= 1e-6, Q >> 1e-9 * np.eye(k), cp.abs(Y) <= KMAX]
+    cons = [0.5 * (Lm + Lm.T) << -eps * np.eye(k + m), t >= 1e-6, Q >> 1e-9 * np.eye(k)]
+    if KFIX: cons.append(Y == (ALPHA * np.load(KFIX) @ Si) @ Q)
+    else: cons.append(cp.abs(Y) <= KMAX)
     for (cv, mm) in boxes:
         cs_ = Si @ cv; cons.append(cs_ @ Q @ cs_ <= (1 - 1e-5) * mm ** 2)
     for i in range(n):
@@ -69,6 +74,7 @@ def solve(dm, Wv, eps=1e-7):
         return None, dict(status="error " + str(ex)[:60])
     if Q.value is None or prob.status not in ("optimal", "optimal_inaccurate"): return None, dict(status=prob.status)
     Qv = 0.5 * (Q.value + Q.value.T); Ks = Y.value @ np.linalg.inv(Qv); Kv = Ks @ S
+    if KFIX: Kv = ALPHA * np.load(KFIX)                     # exact given gain (verify() proves it with this K)
     P = S @ np.linalg.inv(Qv) @ S; P = 0.5 * (P + P.T)
     lam = 1.0 / np.maximum(t.value, 1e-9) / kk ** 2
     # scale (P, lam) so every containment holds with margin (the LMI is homogeneous in them)
@@ -112,7 +118,7 @@ if __name__ == "__main__":
         json.dump(dict(beta=BETA, kmax=KMAX, d0=D0, wv_factor=WV, solve=rec), open(os.path.join(ROOT, 'results', 'e22', f'{tag}.json'), 'w'), indent=1)
         sys.exit(0)
     ver = verify(dm, Wv, sol); print(json.dumps(ver), flush=True)
-    out = dict(beta=BETA, kmax=KMAX, d0=D0, wv_factor=WV, solve=rec, verified=ver, K=sol["K"].tolist(), **L.extents(sol["P"]))
+    out = dict(kfix=KFIX, alpha=ALPHA, beta=BETA, kmax=KMAX, d0=D0, wv_factor=WV, solve=rec, verified=ver, K=sol["K"].tolist(), **L.extents(sol["P"]))
     np.save(os.path.join(ROOT, "results", "e22", f"{tag}_P.npy"), sol["P"]); np.save(os.path.join(ROOT, "results", "e22", f"{tag}_K.npy"), sol["K"])
     json.dump(out, open(os.path.join(ROOT, "results", "e22", f"{tag}.json"), "w"), indent=1)
     print("RESULT", json.dumps({kk_: out[kk_] for kk_ in ("logdet_Pinv", "freq_extent_hz", "rel_angle_extent_rad")}))
