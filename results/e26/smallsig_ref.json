@@ -1,0 +1,140 @@
+[
+ {
+  "K": "results/e22/wn_kn24_q0.02_K.npy",
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "note": "50 Hz sample-and-hold, h in [tau, tau+20ms); grid 2 ms, capped at 300 ms",
+  "const_delay_margin_ms": 515.3108923992404,
+  "const_delay_crossing_w": 4.788417319676695,
+  "crossings": [
+   {
+    "h_ms": 515.3108923992404,
+    "w": 4.788417319676695,
+    "modulus": 1.0000000000000004
+   },
+   {
+    "h_ms": 597.1453743623699,
+    "w": 3.7697528272839147,
+    "modulus": 1.0000000000000007
+   },
+   {
+    "h_ms": 1032.1372545804907,
+    "w": 2.677633975035447,
+    "modulus": 1.0000000000000002
+   },
+   {
+    "h_ms": 1053.5025361951334,
+    "w": 2.602382315924313,
+    "modulus": 0.999999999999998
+   }
+  ],
+  "lifted_1ms_check": null
+ },
+ {
+  "K": "results/e22/wn_kn16_q0.05_K.npy",
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 232,
+  "first_unstable_latency_ms": 234,
+  "note": "50 Hz sample-and-hold, h in [tau, tau+20ms); grid 2 ms, capped at 300 ms",
+  "const_delay_margin_ms": 242.36880444967235,
+  "const_delay_crossing_w": 9.751284739288693,
+  "crossings": [
+   {
+    "h_ms": 242.36880444967235,
+    "w": 9.751284739288693,
+    "modulus": 1.0000000000000024
+   },
+   {
+    "h_ms": 411.40807575444234,
+    "w": 6.984022733332285,
+    "modulus": 1.0000000000000009
+   },
+   {
+    "h_ms": 414.2461519099399,
+    "w": 5.66393796144982,
+    "modulus": 0.9999999999999997
+   },
+   {
+    "h_ms": 550.5669583769211,
+    "w": 4.119248439015465,
+    "modulus": 0.9999999999999997
+   }
+  ],
+  "lifted_1ms_check": {
+   "tau_ms_below": 241,
+   "rho_below": 0.999996715851186,
+   "tau_ms_above": 244,
+   "rho_above": 1.0000077530565656
+  }
+ },
+ {
+  "K": "results/e22/wn_kn32_q0.02_K.npy",
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 164,
+  "first_unstable_latency_ms": 166,
+  "note": "50 Hz sample-and-hold, h in [tau, tau+20ms); grid 2 ms, capped at 300 ms",
+  "const_delay_margin_ms": 174.8145976657027,
+  "const_delay_crossing_w": 11.583661348372083,
+  "crossings": [
+   {
+    "h_ms": 174.8145976657027,
+    "w": 11.583661348372083,
+    "modulus": 0.9999999999999994
+   },
+   {
+    "h_ms": 314.36508313725085,
+    "w": 7.088490114722823,
+    "modulus": 1.0
+   },
+   {
+    "h_ms": 335.32213876645267,
+    "w": 6.523825992258413,
+    "modulus": 0.9999999999999999
+   },
+   {
+    "h_ms": 337.7774795497558,
+    "w": 6.108778149060404,
+    "modulus": 1.0000000000000002
+   },
+   {
+    "h_ms": 534.4030721345246,
+    "w": 4.4928342147130405,
+    "modulus": 1.0
+   },
+   {
+    "h_ms": 811.2020241835065,
+    "w": 3.8353960029966885,
+    "modulus": 0.9999999999999992
+   }
+  ],
+  "lifted_1ms_check": {
+   "tau_ms_below": 173,
+   "rho_below": 0.9999803789932421,
+   "tau_ms_above": 176,
+   "rho_above": 1.000024357322813
+  }
+ },
+ {
+  "K": "results/e22/wr_k60d07_a0.2_K.npy",
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "note": "50 Hz sample-and-hold, h in [tau, tau+20ms); grid 2 ms, capped at 300 ms",
+  "const_delay_margin_ms": 509.04720828791903,
+  "const_delay_crossing_w": 4.293287856699042,
+  "crossings": [
+   {
+    "h_ms": 509.04720828791903,
+    "w": 4.293287856699042,
+    "modulus": 1.0000000000000004
+   },
+   {
+    "h_ms": 1177.443850261804,
+    "w": 2.168760149434096,
+    "modulus": 0.9999999999999997
+   }
+  ],
+  "lifted_1ms_check": null
+ }
+]

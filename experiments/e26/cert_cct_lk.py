@@ -1,14 +1,15 @@
 """E26: certified clearing time from the delay certificate along the delayed fault-on trajectories (39 bus faults).
 Fault-on dynamics with the PMU-delayed wide-area term exactly as experiments/e22/cct_wa_delay.py (50 Hz, latency tau,
 sample-and-hold, history at the equilibrium before t = 0). Clearing at tc is certified when
-  (i)  V_LK(tc) = e(tc)'P e(tc) + int_{tc-hM}^{tc} e'S e ds + hM int_{tc-hM}^{tc} (s - tc + hM) e'(s)' R e'(s) ds < 1, and
+  (i)  V_LK(tc) = e(tc)'P e(tc) + hM int_{tc-hM}^{tc} (s - tc + hM) (K e'(s))' W (K e'(s)) ds < 1 (the functional of
+       lk_delay.py without its weight e^{beta (s - tc)} <= 1, so this is an upper bound on it), and
   (ii) e(s)'P e(s) <= 1 for every s in [tc - hM, tc] (the delayed samples used after tc come from this window),
 and the post-fault delay never exceeds hM (tau + 19 ms on the 1 ms grid <= hM). Then V_LK is nonincreasing after tc and
 the state and every delayed sample stay in the boxes (first-exit argument in RESULT.md). cert_cct_s = last tc before the
 first failure on the 1 ms grid. e' is the fault-on vector field at the grid points (trapezoid rule), so this is a
 numerical evaluation along a simulated trajectory, like the existing cert_cct numbers.
 Also reported, for reference only (NOT a sound certificate under delay): first exit of e'Pe alone.
-Usage: python cert_cct_lk.py <K.npy> <cert stem in results/e26> <hM_s> <tau_ms>[,<tau_ms>...] <tag>
+Usage: python cert_cct_lk.py <unused> <cert stem in results/e26> <hM_s> <tau_ms>[,<tau_ms>...] <tag>
 """
 import json, os, sys, time
 import numpy as np
@@ -24,9 +25,9 @@ P_SAMP = int(round(1.0 / 50.0 / DT))
 def run(args):
     bus, tau = args
     import lure_q as L, contingency as CT
-    n = L.n; K = np.load(KFILE)
-    P = np.load(os.path.join(RD, STEM + "_P.npy")); R = np.load(os.path.join(RD, STEM + "_R.npy"))
-    S = np.load(os.path.join(RD, STEM + "_S.npy")) if os.path.exists(os.path.join(RD, STEM + "_S.npy")) else np.zeros_like(P)
+    n = L.n
+    P = np.load(os.path.join(RD, STEM + "_P.npy")); Wm = np.load(os.path.join(RD, STEM + "_W.npy"))
+    K = np.load(os.path.join(RD, STEM + "_K.npy"))           # the certified gain (same as KFILE up to the alpha scaling)
     MD = tau; HL = MD + P_SAMP + 1
     x_eq = np.concatenate([L.d0, np.full(n, L.om0)])
     err = lambda X: np.concatenate([(X[..., 1:n] - X[..., :1]) - (L.d0[1:] - L.d0[0]), X[..., n:] - L.om0], -1)
@@ -48,13 +49,14 @@ def run(args):
     Xs = H[min(held_offset(len(tr) - 1), HL - 1)]; ed.append(f(X, K @ err(Xs), fo["Pm"], fo["F"], fo["G"]))
     tr = np.array(tr); E = err(tr); Xd = np.array(ed)
     Ed = np.concatenate([Xd[:, 1:n] - Xd[:, :1], Xd[:, n:]], 1)          # time derivative of e
-    Vp = np.einsum("ti,ij,tj->t", E, P, E); Vs = np.einsum("ti,ij,tj->t", E, S, E); Vr = np.einsum("ti,ij,tj->t", Ed, R, Ed)
+    KEd = Ed @ K.T
+    Vp = np.einsum("ti,ij,tj->t", E, P, E); Vr = np.einsum("ti,ij,tj->t", KEd, Wm, KEd)
     nh = int(round(HM / DT))
     def vlk(t):
         lo = t - nh; idx = np.arange(max(lo, 0), t + 1)
         w = (idx - t) * DT + HM                                         # s - tc + hM
         trap = lambda y: float(np.sum(0.5 * (y[1:] + y[:-1])) * DT) if len(y) > 1 else 0.0
-        return float(Vp[t] + trap(Vs[idx]) + HM * trap(w * Vr[idx])), float(Vp[idx].max())
+        return float(Vp[t] + HM * trap(w * Vr[idx])), float(Vp[idx].max())
     cert = TF; vals = None
     for t in range(len(tr)):
         v, hmax = vlk(t)

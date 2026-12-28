@@ -1,0 +1,11 @@
+[
+ {
+  "K": "results/e22/wr_k60d07_a0.2_K.npy",
+  "beta": 0.1,
+  "delay_free_max_real_eig": -1.5531158396276643,
+  "hM_linear_input_form_s": 0.1020361328125,
+  "hM_linear_input_form_beta0_s": 0.1032078125,
+  "hM_linear_fullR_s": 0.1020361328125,
+  "seconds": 176.1
+ }
+]

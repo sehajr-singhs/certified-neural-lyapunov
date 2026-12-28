@@ -1,0 +1,52 @@
+[
+ {
+  "hM_s": 0.005,
+  "c": 0.01,
+  "objective": "logdet",
+  "proved": false,
+  "verify": {
+   "lmi_neg_def": false,
+   "lmi_pivots_ok": 10,
+   "lmi_dim": 157,
+   "P_pos_def": true,
+   "R_pos_def": true,
+   "pair_boxes_ok": true,
+   "sat_boxes_ok": true,
+   "S_pos_def": false,
+   "RX_pos_def": false,
+   "proved": false
+  },
+  "total_seconds": 2667.8,
+  "status": "optimal_inaccurate",
+  "solver": "SCS",
+  "seconds": 2662.4,
+  "rho": 400.0,
+  "lmi_max_eig_float": 397627185.8541437,
+  "logdet_Pinv": -54.71020502873761
+ },
+ {
+  "hM_s": 0.005,
+  "c": 0.1,
+  "objective": "logdet",
+  "proved": false,
+  "verify": {
+   "lmi_neg_def": false,
+   "lmi_pivots_ok": 0,
+   "lmi_dim": 157,
+   "P_pos_def": true,
+   "R_pos_def": true,
+   "pair_boxes_ok": true,
+   "sat_boxes_ok": true,
+   "S_pos_def": false,
+   "RX_pos_def": false,
+   "proved": false
+  },
+  "total_seconds": 2243.0,
+  "status": "optimal_inaccurate",
+  "solver": "SCS",
+  "seconds": 2233.3,
+  "rho": 4000.0,
+  "lmi_max_eig_float": 2626133740.893667,
+  "logdet_Pinv": -64.87380637219009
+ }
+]
