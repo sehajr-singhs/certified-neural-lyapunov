@@ -41,7 +41,8 @@ raises the worst-bus simulated CCT from \NdrSimMin{} to \NwaSimMin{} ms and the 
 \NwaCertMin{} ms on the same boxes, and in a full-order ANDES model with exciters and stabilizers it is longer than droop on
 \NanBetter{} buses and shorter on \NanWorse{}. We report the limits as plainly. Communication latency is outside the
 certificate: the full gain loses small-signal stability at \NssWaBad{} ms, and gain-limited redesigns that tolerate
-latency are checked separately and, for the norm-bounded ones, still being proved. A learned decentralized controller
+latency are checked separately: a scaled gain keeps beating droop at 150 ms, while norm-bounded designs that look
+latency-tolerant in a small-signal test lose their damping and do worse than droop under large faults. A learned decentralized controller
 cannot beat droop in this setting, and several routes we tried (energy-like terms, certificate families, a neural
 Lyapunov function, a cone bound for latency) failed; each is reported.
 \end{abstract}
@@ -467,7 +468,7 @@ gives back the proved advantage.
 
 \paragraph{Norm-bounded synthesis.} Bounding the gain norm inside the synthesis does better, because the program can
 choose the direction of $K$ as well as its size. The design \texttt{kn24\_q0.02} ($k=24$, $q=0.02$) keeps a solver-certificate
-log-volume of \NknMainLogdet{} (unbounded gain on the same boxes \NwaWLogdet, scaled gain \NwrTwoLogdet; its interval proof is pending) and is small-signal
+log-volume of \NknMainLogdet{} (unbounded gain on the same boxes \NwaWLogdet, scaled gain \NwrTwoLogdet) and is small-signal
 stable to the end of the latency grid (\NssKnMain{} ms) with $\|K\|_2 = \NknMainNorm$, while $0.5K_{60}'$, of similar norm
 (\NwrFiveKnorm), loses stability at \NssWrFiveBad{} ms. The direction of the gain, not only its size, sets the latency
 tolerance (Supplement Table~\ref{tab:kn}).
@@ -475,6 +476,14 @@ tolerance (Supplement Table~\ref{tab:kn}).
 Re-synthesized and interval-proved, the design \NwnName{} has log-volume \NwnLogdet{} and worst proved CCT \NwnCertMin{} ms;
 its worst-bus simulated CCT is \NwnDZero, \NwnDHundred, \NwnDOneFifty{} and \NwnDTwoFifty{} ms at 0, 100, 150 and 250 ms
 latency, longer than droop on \NwnDBetter{} buses and shorter on \NwnDWorse{} at 150 ms (Table~\ref{tab:wn}).
+So the larger proved region does not survive latency in the nonlinear fault response, although the design passes the
+small-signal test. The reason is damping. The exact lifted map gives the slowest decay time constant of the closed loop:
+for \texttt{kn24\_q0.02} it grows from \NdcKnZero{} s with no latency to \NdcKnOneFifty{} s at 150 ms and \NdcKnTwoFifty{} s at
+250 ms (stable, but far too slow to settle within the 20 s test), while $0.2K_{60}'$ keeps \NdcWrOneFifty{} s at 150 ms
+(\NdcWrZero{} s with none). Latency removes damping long before it removes stability, so a latency-tolerant design has to
+keep a decay rate under delay, which is what a delay-dependent certificate with $\beta>0$ would enforce. Among the designs
+tested, the scaled gain $0.2K_{60}'$ is the one that beats droop at realistic latency; the norm-bounded designs give the
+larger proved region without latency.
 \else
 \textbf{Pending:} the interval proofs of the norm-bounded designs and their clearing times at 0, 100, 150 and 250 ms
 latency are running; Table~\ref{tab:wn} and Fig.~\ref{fig:delay}a will pick them up when the result files appear.
@@ -537,7 +546,7 @@ natural next step and stay convex.
 proved, and the full-order safety of droop's proved CCT depends on the subtransient data (Section~\ref{sec:andes}).
 \item \emph{Latency is outside the certificate.} The latency results are an exact small-signal test plus simulation. A
 delay-dependent certificate (a Lyapunov-Krasovskii functional in the same sector framework \cite{fridman2014introduction}) is
-the open problem. The norm-bounded designs that tolerate latency are still being interval-proved.
+the open problem. Small-signal stability under latency is not enough: damping, not stability, is what latency removes.
 \item \emph{Capped buses.} Clearing times at the 1 s cap are lower bounds and carry no comparison between controllers.
 \item \emph{Idealized actuator in ANDES.} The droop and wide-area power enter through a governor model with a 5 ms lag and
 no turbine, rate limit or valve dynamics, closer to a fast storage or inverter device than to a steam turbine.
@@ -603,7 +612,7 @@ certificates.}\label{tab:kappa}
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate (not yet interval-proved), and the
+\caption{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate, and the
 largest stable latency from the exact lifted small-signal test (PMU at \NpmuHz{} Hz; $\geq$: stable to the end of the grid).
 Interval proofs of the re-synthesized designs go in Table~\ref{tab:wn}.}\label{tab:kn}
 \input{kn_table}

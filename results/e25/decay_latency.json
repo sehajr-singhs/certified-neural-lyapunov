@@ -1,0 +1,74 @@
+[
+ {
+  "K": "kn24_q0.02",
+  "latency_ms": 0,
+  "rho_per_step": 0.9980079155742062,
+  "decay_tc_s": 0.5014865905390474
+ },
+ {
+  "K": "kn24_q0.02",
+  "latency_ms": 100,
+  "rho_per_step": 0.9980856791382792,
+  "decay_tc_s": 0.5218783088395402
+ },
+ {
+  "K": "kn24_q0.02",
+  "latency_ms": 150,
+  "rho_per_step": 0.9988118491160685,
+  "decay_tc_s": 0.8411438482789556
+ },
+ {
+  "K": "kn24_q0.02",
+  "latency_ms": 200,
+  "rho_per_step": 0.9995641837416962,
+  "decay_tc_s": 2.2940449260212814
+ },
+ {
+  "K": "kn24_q0.02",
+  "latency_ms": 250,
+  "rho_per_step": 0.9998188418990229,
+  "decay_tc_s": 5.519540185183032
+ },
+ {
+  "K": "kn32_q0.02",
+  "latency_ms": 0,
+  "rho_per_step": 0.9982738477821507,
+  "decay_tc_s": 0.5788230406593415
+ },
+ {
+  "K": "kn32_q0.02",
+  "latency_ms": 100,
+  "rho_per_step": 0.9984520930345481,
+  "decay_tc_s": 0.6455335294669056
+ },
+ {
+  "K": "kn32_q0.02",
+  "latency_ms": 150,
+  "rho_per_step": 0.9997288087670221,
+  "decay_tc_s": 3.6869348145017966
+ },
+ {
+  "K": "kn32_q0.02",
+  "latency_ms": 200,
+  "rho_per_step": 1.0003604255713763,
+  "decay_tc_s": Infinity
+ },
+ {
+  "K": "kn32_q0.02",
+  "latency_ms": 250,
+  "rho_per_step": 1.000539342004715,
+  "decay_tc_s": Infinity
+ },
+ {
+  "K": "wr_k60d07_a0.2",
+  "latency_ms": 0,
+  "rho_per_step": 0.9984514005961569,
+  "decay_tc_s": 0.645244662897818
+ },
+ {
+  "K": "wr_k60d07_a0.2",
+  "latency_ms": 150,
+  "rho_per_step": 0.9985127475935602,
+  "decay_tc_s": 0.6718807009531022
+ }
+]
