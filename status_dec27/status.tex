@@ -58,8 +58,8 @@ the region certificate. Dashed: proved equals simulated.}
 
 \section*{3. The controller}
 \textbf{The learned decentralized controller cannot beat droop here.} With only its own frequency as input, a monotone
-learned policy is a nonlinear droop, and high-gain droop is already close to the best such policy. The certifiable
-symmetric policy has damping ratio 0.087 against droop's 0.43, and a sign-aware certificate for it is infeasible. We also
+learned policy is a nonlinear droop, and high-gain droop is already close to the best such policy. In rollouts the certificate-aware learned policies cost 0.871 and 1.018 against droop's 0.723 (lower is better), and a
+sign-aware certificate for the learned policy is infeasible. We also
 found that our port of the published controller used the wrong band mask (lower instead of upper band), which broke its
 monotonicity; it is fixed, and the TCCML note needs a correction.
 
@@ -106,7 +106,7 @@ design is small-signal stable past 300 ms. Its interval proof and clearing times
 
 \textbf{Neural residual.} The certificate holds for $u = \mathrm{sat}(c\omega + Ke + \phi(e))$ with any $\phi$ satisfying
 $\|\phi(e)\| \le 0.805\|e\|$ (proved). A Lipschitz-normalized network inside that bound, trained on the fault set, lengthens
-clearing time on 20 of 39 buses by only 1 to 3 ms. The information (wide-area measurement) is what wins, not the network.
+clearing time on 20 of 39 buses by only 1 to 4 ms. The information (wide-area measurement) is what wins, not the network.
 
 \section*{4. Full-order check (ANDES)}
 Proved clearing times are safe in full order with a typical subtransient reactance ($x''_d = 0.75\,x'_d$, our choice):
