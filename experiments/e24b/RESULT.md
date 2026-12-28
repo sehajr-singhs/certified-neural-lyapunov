@@ -1,6 +1,6 @@
 # E24b: shipped-xd2 failures in ANDES, and the wide-area controller with PMU latency in ANDES full order
 
-Status (Dec 28, 07:30): task 1 pass 1 done (48 jobs); task 1 pass 2 (dt 1/960, 1/1920, backward Euler, dt checks of the
+Status (Dec 28, 07:45): task 1 pass 1 done (48 jobs); task 1 pass 2 (dt 1/960, 1/1920, backward Euler, dt checks of the
 corrected data) running as Kaggle kernel cnl-e24b-x2; task 2 done for the gain-norm-bounded design kn24 (4 latencies,
 39 buses each); wr a0.2 and K60 not run yet (kernels cnl-e24b-wr and cnl-e24b-k60 packed, waiting for a free Kaggle
 session: the account hit Kaggle's 5-session batch CPU limit). Everything below comes from results/e24b/xd2.json and
@@ -83,11 +83,12 @@ such that t_j + tau <= t; the local droop term stays instantaneous. The ANDES st
 start exactly at every sample and delivery instant; max recorded skew 3.6e-15 s. Bisection, cap and criterion as E20/E24.
 Droop reference: E24 K = 0 (results/e24/cct_zero.jsonl): worst 286.6 ms (bus 38), median 663.3 ms, 13 capped.
 
-Controller: the requested results/e22/wn_kn24_q0.02_K.npy does not exist; I used results/e25/kn24_q0.02_K.npy.
-Its "certified CCT" is not available as a cct_wn_*.json, so the safety clearing time is the first exit of the classical
-fault-on trajectory from {e' P e <= 1} with results/e25/kn24_q0.02_P.npy (experiments/e24b/cert_exit.py, the same rule
-as e22 cct_wa.py cert_cct_s; the same code reproduces the e22 cert_cct_s of wr a0.2 and K60 exactly, max diff 0.0). I
-have not checked whether that P is interval-proved, so these are sublevel exit times (42 to 340 ms), not proved CCTs.
+Controller: when these runs were packed, results/e22/wn_kn24_q0.02_K.npy did not exist, so the runs use
+results/e25/kn24_q0.02_K.npy. The interval-proved version (results/e22/wn_kn24_q0.02_K.npy / _P.npy, 119/119) has since
+appeared; its K differs from the e25 K by at most 9.9e-4 per entry (solver noise), and results/e22/cct_wn_kn24_q0.02.json
+cert_cct_s is identical on all 39 buses to the clearing times used here (computed by experiments/e24b/cert_exit.py with
+the e22 cct_wa.py rule from the e25 P; the same code reproduces the e22 cert_cct_s of wr a0.2 and K60 exactly). So the
+safety runs below are at the proved certified CCTs (42 to 340 ms), with K from the e25 file.
 
 kn24 q0.02 (39 buses per latency; 16 capped at 1 s for every latency):
 
@@ -114,8 +115,11 @@ wr a0.2 and K60 with latency: not run yet (see Status).
 - Task 1 shipped-data CCTs are not converged in step size; pass 2 is required before quoting any of them. The corrected
   data were run at dt 1/120 only in pass 1.
 - "ra = 0" and the xd2 fractions are my choices, not data from any source.
-- kn24 exit times are sublevel-set exit times with an unverified P, not proved CCTs. The safety result (39/39 at 150 ms) is
-  an empirical check in one full-order model.
+- kn24 runs use the e25 K (max entry difference 9.9e-4 from the proved e22 K). The safety result (39/39 at 150 ms) is an
+  empirical check in one full-order model.
+- The E20/E24 headline numbers are all at dt 1/120. A step-refinement check (droop and K60, dt 1/240 and 1/480, buses 38,
+  29, 33, 31, 16, 19, 25, with the safety run at the K60 cert_cct_s; experiments/e24b/run_dt.py, kernel cnl-e24b-dt) is
+  queued; until it is in, 286.6 -> 408.5 ms and 39/39 are only known at 1/120.
 - Same actuator idealisation as E24 (5 ms lag TGOV1N, no turbine), GENROU rotor angles as the PMU signal (a real PMU
   measures bus voltage phasors), no packet loss or jitter, the 1 s cap gives lower bounds for 16 buses.
 - E24 found that a 1/120 s hold already costs 2 to 4% of CCT in the classical check; the 50 Hz hold here is coarser.

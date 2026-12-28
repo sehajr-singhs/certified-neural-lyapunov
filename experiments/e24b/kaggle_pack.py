@@ -13,7 +13,7 @@ FILES = ["experiments/e20/build.py", "experiments/e20/sim.py", "experiments/e18/
          "results/e22/wr_k60d07_a0.2_K.npy", "results/e22/cct_wr_k60d07_a0.2.json",
          "results/e25/kn24_q0.02_K.npy", "results/e24b/cert_exit.json", "results/e24/cct_zero.jsonl",
          "experiments/e24b/cosim.py", "experiments/e24b/cosim_pmu.py", "experiments/e24b/run_pmu.py",
-         "experiments/e24b/xd2_check.py"]
+         "experiments/e24b/xd2_check.py", "experiments/e24b/run_dt.py"]
 
 name, spec = sys.argv[1], sys.argv[2]
 stages = [dict(kv.split("=", 1) for kv in grp.split("|")) for grp in spec.split(";")]
