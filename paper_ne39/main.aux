@@ -93,31 +93,35 @@
 \newlabel{sec:andes}{{4.5}{9}{Full-order check in ANDES}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {paragraph}{Subtransient data.}{9}{section*.28}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Droop.}{9}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Wide-area.}{9}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Resolution of the shipped-data failures, and one marginal bus.}{9}{section*.30}\protected@file@percent }
 \citation{phadke2008synchronized,chaudhuri2004wide,wu2004evaluation}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes.}}{10}{figure.caption.26}\protected@file@percent }
 \newlabel{fig:classical}{{5}{10}{Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{Wide-area.}{10}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Step refinement.}{10}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Latency in full order.}{10}{section*.33}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Communication latency}{10}{subsection.4.6}\protected@file@percent }
 \newlabel{sec:latency}{{4.6}{10}{Communication latency}{subsection.4.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{The full gain fails at small latency.}{10}{section*.32}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Scaled gains.}{10}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Norm-bounded synthesis.}{10}{section*.34}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf  {a}, wide-area versus droop CCT at all 39{} buses; capped buses sit at 1000 ms. \textbf  {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($39$ buses). Open: droop with its $\beta =0.1$ certificate (23{} buses).}}{11}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:andes}{{6}{11}{ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf {a}, wide-area versus droop CCT at all \Nnbus {} buses; capped buses sit at 1000 ms. \textbf {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($\Nnbus $ buses). Open: droop with its $\beta =0.1$ certificate (\NfdrN {} buses)}{figure.caption.34}{}}
+\@writefile{toc}{\contentsline {paragraph}{The full gain fails at small latency.}{11}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scaled gains.}{11}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Norm-bounded synthesis.}{11}{section*.37}\protected@file@percent }
 \citation{cui2022lyapunov}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Latency, classical model, PMU at 50{} Hz with sample-and-hold. \textbf  {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf  {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid.}}{12}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:delay}{{7}{12}{Latency, classical model, PMU at \NpmuHz {} Hz with sample-and-hold. \textbf {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid}{figure.caption.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Data-center load step}{12}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Negative results and corrections}{12}{section.5}\protected@file@percent }
+\newlabel{sec:neg}{{5}{12}{Negative results and corrections}{section.5}{}}
 \citation{fridman2014introduction}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf  {a}, wide-area versus droop CCT at all 39{} buses; capped buses sit at 1000 ms. \textbf  {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($39$ buses). Open: droop with its $\beta =0.1$ certificate (23{} buses).}}{11}{figure.caption.31}\protected@file@percent }
-\newlabel{fig:andes}{{6}{11}{ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf {a}, wide-area versus droop CCT at all \Nnbus {} buses; capped buses sit at 1000 ms. \textbf {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($\Nnbus $ buses). Open: droop with its $\beta =0.1$ certificate (\NfdrN {} buses)}{figure.caption.31}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Data-center load step}{11}{subsection.4.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Negative results and corrections}{11}{section.5}\protected@file@percent }
-\newlabel{sec:neg}{{5}{11}{Negative results and corrections}{section.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and limitations}{11}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Limitations.}{11}{section*.37}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces What did not work, and what was wrong.}}{13}{table.caption.39}\protected@file@percent }
+\newlabel{tab:neg}{{3}{13}{What did not work, and what was wrong}{table.caption.39}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and limitations}{13}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{13}{section*.40}\protected@file@percent }
 \bibstyle{unsrtnat}
 \bibdata{refs}
 \bibcite{cui2022lyapunov}{{1}{2022}{{Cui and Zhang}}{{}}}
 \bibcite{milano2018foundations}{{2}{2018}{{Milano et~al.}}{{Milano, D{\"o}rfler, Hug, Hill, and Verbi{\v {c}}}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Latency, classical model, PMU at 50{} Hz with sample-and-hold. \textbf  {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf  {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid.}}{12}{figure.caption.35}\protected@file@percent }
-\newlabel{fig:delay}{{7}{12}{Latency, classical model, PMU at \NpmuHz {} Hz with sample-and-hold. \textbf {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid}{figure.caption.35}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Code and data availability}{12}{section.7}\protected@file@percent }
 \bibcite{khalil2002nonlinear}{{3}{2002}{{Khalil}}{{}}}
 \bibcite{varaiya1985direct}{{4}{1985}{{Varaiya et~al.}}{{Varaiya, Wu, and Chen}}}
 \bibcite{pai1989energy}{{5}{1989}{{Pai}}{{}}}
@@ -128,9 +132,8 @@
 \bibcite{zhang2018crown}{{10}{2018}{{Zhang et~al.}}{{Zhang, Weng, Chen, Hsieh, and Daniel}}}
 \bibcite{wang2021betacrown}{{11}{2021}{{Wang et~al.}}{{Wang, Zhang, Xu, Lin, Jana, Hsieh, and Kolter}}}
 \bibcite{chang2019neural}{{12}{2019}{{Chang et~al.}}{{Chang, Roohi, and Gao}}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces What did not work, and what was wrong.}}{13}{table.caption.36}\protected@file@percent }
-\newlabel{tab:neg}{{3}{13}{What did not work, and what was wrong}{table.caption.36}{}}
 \bibcite{yang2024lyapunov}{{13}{2024}{{Yang et~al.}}{{Yang, Dai, Shi, Hsieh, Tedrake, and Zhang}}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Code and data availability}{14}{section.7}\protected@file@percent }
 \bibcite{shi2024certified}{{14}{2024}{{Shi et~al.}}{{Shi, Li, Hsieh, and Zhang}}}
 \bibcite{zhai2019gp}{{15}{2019}{{Zhai and Nguyen}}{{}}}
 \bibcite{liu2024lyznet}{{16}{2024}{{Liu et~al.}}{{Liu, Meng, Fitzsimmons, and Zhou}}}
@@ -148,18 +151,18 @@
 \bibcite{chaudhuri2004wide}{{28}{2004}{{Chaudhuri et~al.}}{{Chaudhuri, Majumder, and Pal}}}
 \bibcite{wu2004evaluation}{{29}{2004}{{Wu et~al.}}{{Wu, Tsakalis, and Heydt}}}
 \bibcite{fridman2014introduction}{{30}{2014}{{Fridman}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {S1}Rigorous sector bounds}{15}{appendix.A}\protected@file@percent }
-\newlabel{sup:sector}{{S1}{15}{Rigorous sector bounds}{appendix.A}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {S2}Simulation settings}{15}{appendix.B}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {S3}Per-bus results}{16}{appendix.C}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap.}}{16}{table.caption.39}\protected@file@percent }
-\newlabel{tab:bus}{{S1}{16}{Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap}{table.caption.39}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces The 10{} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network.}}{16}{table.caption.40}\protected@file@percent }
-\newlabel{tab:lines}{{S2}{16}{The \NnLines {} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network}{table.caption.40}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Smallest proved CCT over the 39{} bus faults at each tested inertia scale, for the inertia-robust certificates.}}{17}{table.caption.41}\protected@file@percent }
-\newlabel{tab:kappa}{{S3}{17}{Smallest proved CCT over the \Nnbus {} bus faults at each tested inertia scale, for the inertia-robust certificates}{table.caption.41}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate (not yet interval-proved), and the largest stable latency from the exact lifted small-signal test (PMU at 50{} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}.}}{17}{table.caption.42}\protected@file@percent }
-\newlabel{tab:kn}{{S4}{17}{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate (not yet interval-proved), and the largest stable latency from the exact lifted small-signal test (PMU at \NpmuHz {} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}}{table.caption.42}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency.}}{17}{table.caption.43}\protected@file@percent }
-\newlabel{tab:wn}{{S5}{17}{Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency}{table.caption.43}{}}
-\gdef \@abspage@last{17}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Rigorous sector bounds}{16}{appendix.A}\protected@file@percent }
+\newlabel{sup:sector}{{S1}{16}{Rigorous sector bounds}{appendix.A}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Simulation settings}{16}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Per-bus results}{17}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap.}}{17}{table.caption.42}\protected@file@percent }
+\newlabel{tab:bus}{{S1}{17}{Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap}{table.caption.42}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces The 10{} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network.}}{17}{table.caption.43}\protected@file@percent }
+\newlabel{tab:lines}{{S2}{17}{The \NnLines {} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network}{table.caption.43}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Smallest proved CCT over the 39{} bus faults at each tested inertia scale, for the inertia-robust certificates.}}{18}{table.caption.44}\protected@file@percent }
+\newlabel{tab:kappa}{{S3}{18}{Smallest proved CCT over the \Nnbus {} bus faults at each tested inertia scale, for the inertia-robust certificates}{table.caption.44}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate, and the largest stable latency from the exact lifted small-signal test (PMU at 50{} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}.}}{18}{table.caption.45}\protected@file@percent }
+\newlabel{tab:kn}{{S4}{18}{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate, and the largest stable latency from the exact lifted small-signal test (PMU at \NpmuHz {} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}}{table.caption.45}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency.}}{18}{table.caption.46}\protected@file@percent }
+\newlabel{tab:wn}{{S5}{18}{Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency}{table.caption.46}{}}
+\gdef \@abspage@last{18}

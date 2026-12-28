@@ -272,6 +272,33 @@ put("anFastStable", ms(max(r["tcl"] for r in fast if r["stable"])), "{:.0f}", "r
 put("anFastUnstable", ms(min(r["tcl"] for r in fast if not r["stable"])), "{:.0f}", "results/e24/classical_dt_check.jsonl")
 put("anRepEight", ms([r for r in rc if r["bus"] == 38][0]["andes_classical_wa_cct_s"]), "{:.1f}", S)
 
+# ==== E24b: full-order latency of the norm-bounded design, step refinement, shipped-data resolution
+S = "results/e24b/summary.json"; e24b = J("e24b", "summary.json")
+put("knDrWorst", ms(e24b["_droop_e24"]["worst_cct_s"]), "{:.0f}", S)
+for tag, key in (("Zero", "kn24_tau0"), ("Fifty", "kn24_tau50"), ("Hundred", "kn24_tau100"), ("OneFifty", "kn24_tau150")):
+    d = e24b[key]
+    put("kn" + tag, ms(d["worst_cct_s"]), "{:.0f}", S); put("knMed" + tag, ms(d["median_cct_s"]), "{:.0f}", S)
+    put("knBetter" + tag, d["n_better_than_droop"], "{:d}", S); put("knWorse" + tag, d["n_worse_than_droop"], "{:d}", S)
+    put("knSafe" + tag, d["safety_at_cert_n_stable"], "{:d}", S); put("knSafeN" + tag, d["safety_at_cert_n"], "{:d}", S)
+d = e24b["_dt_check_e24_headline"]
+put("dtBusesN", len(d["buses"]), "{:d}", S)
+put("dtDropMax", d["droop_max_abs_change_ms"], "{:.1f}", S)
+put("dtKSixtyMin", d["k60_change_ms_min"], "{:.1f}", S); put("dtKSixtyMax", d["k60_change_ms_max"], "{:.1f}", S)
+b38 = d["worst_bus_38"]
+put("dtDropFine", ms(b38["droop"]["480"]), "{:.1f}", S); put("dtKSixtyFine", ms(b38["k60"]["480"]), "{:.1f}", S)
+put("dtKSixtyCoarse", ms(b38["k60"]["120"]), "{:.1f}", S)
+S2 = "results/e24b/xd2.json"; xd = J("e24b", "xd2.json")
+nc = xd["numerical_checks"]
+for b, tag in ((30, "Thirty"), (33, "ThirtyThree"), (34, "ThirtyFour"), (38, "ThirtyEight")):
+    put("xdBase" + tag, ms(nc[str(b)]["base"]["cct_s"]), "{:.0f}", S2)
+    put("xdFin" + tag, ms(nc[str(b)]["dt480"]["cct_s"]), "{:.0f}", S2)
+put("xdResN", sum(1 for b in nc if nc[b]["dt480"]["stable_at_cert_b0p1"] and not nc[b]["base"]["stable_at_cert_b0p1"]), "{:d}", S2)
+t38 = xd["table"]["38"]
+put("xdMin", ms(t38["xd2_0.5"]["andes_cct_s"]), "{:.1f}", S2)
+put("xdMax", ms(t38["xd2_0.9"]["andes_cct_s"]), "{:.1f}", S2)
+put("xdFine", ms(t38["dt960"]["andes_cct_s"]), "{:.1f}", S2)
+put("xdProof", ms(t38["base"]["cert_sector_adaptive_b0.1"]["tcl"]), "{:.0f}", S2)
+
 # ==== E20 ANDES droop
 S = "results/e20/summary.json"; e20 = J("e20", "summary.json")
 fx, fs, fsix, fdr, fcl = e20["full_xd2"], e20["full"], e20["full_xd2_06"], e20["droop"], e20["classical"]
