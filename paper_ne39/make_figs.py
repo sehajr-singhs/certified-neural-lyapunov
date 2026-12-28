@@ -30,14 +30,14 @@ def label(ax, s):
     ax.text(-0.12, 1.04, s, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom")
 
 
-# ---------------------------------------------------------------- 0. method pipeline (block diagram)
+# ==== 0. method pipeline (block diagram)
 fig, ax = plt.subplots(figsize=(7.2, 2.75)); ax.set_xlim(0, 100); ax.set_ylim(0, 40); ax.axis("off")
 
 
 def box(x, y, w, h, title, body, fill="white", lw=0.8):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc=fill, ec=K0, lw=lw))
-    ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top", fontsize=7.6, fontweight="bold", color=K0)
-    ax.text(x + w / 2, y + h - 5.0, body, ha="center", va="top", fontsize=6.6, color=K0, linespacing=1.25)
+    ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top", fontsize=7.2, fontweight="bold", color=K0)
+    ax.text(x + w / 2, y + h - (5.0 + 3.0 * title.count("\n")), body, ha="center", va="top", fontsize=6.6, color=K0, linespacing=1.25)
 
 
 def arrow(x0, y0, x1, y1, ls="-"):
@@ -49,7 +49,7 @@ box(21, 21, 18, 17, "Sector bounds", "every line coupling and\nevery limiter bou
 box(42.5, 21, 18, 17, "Convex synthesis", "Q-form LMI, linear in\n(Q, T, Y), Y = KQ;\nmax log det Q;\noptional gain-norm\nbound and cone")
 box(64, 21, 16, 17, "Interval proof", "float certificate taken\nas exact data; interval\nCholesky of every\nLMI and box matrix")
 box(83, 21, 16.5, 17, "Statements", "invariant region;\nproved CCT at each\nbus fault; N-1;\ninertia range;\nload steps")
-box(21, 1.5, 18, 14.5, "Validated\nintegration", "Lohner/Taylor enclosure\nof the fault-on and\npost-fault flow until it\nenters the proved set")
+box(21, 1.5, 18, 14.5, "Validated integration", "Lohner/Taylor enclosure\nof the fault-on and\npost-fault flow until it\nenters the proved set")
 box(42.5, 1.5, 18, 14.5, "Latency test", "exact lifted small-signal\nmap of PMU sampling,\nhold and latency;\nsimulated CCT")
 box(64, 1.5, 35.5, 14.5, "Checks outside the proof", "full-order ANDES (GENROU, exciters,\nstabilizers): clear each fault at its proved\nCCT and test; sampling of the real\nsaturating dynamics; simulated region")
 arrow(18.2, 29.5, 20.6, 29.5); arrow(39.6, 29.5, 42.1, 29.5); arrow(61.1, 29.5, 63.6, 29.5); arrow(80.6, 29.5, 82.6, 29.5)
@@ -57,7 +57,7 @@ arrow(70, 20.6, 70, 16.6); arrow(30, 16.5, 30, 20.6); arrow(51.5, 20.6, 51.5, 16
 ax.text(51.5, 39.4, "certificate in the loop: the controller gain K and its proof come out of one problem", ha="center", fontsize=6.8, color=K1, style="italic")
 save(fig, "fig_pipeline")
 
-# ---------------------------------------------------------------- 1. proved region: coverage and per-coordinate extent
+# ==== 1. proved region: coverage and per-coordinate extent
 roa = J("e15", "true_roa_full.json"); uni = J("e16", "check.json")
 c1 = J("e16", "check_adapt_P_b1_d0.5_w0.1_aw.json"); c01 = J("e16", "check_adapt_P_b0.1_d0.7_w0.6_aw.json")
 pop = J("e16", "popov_summary.json")["beta_0.1"]["eval"]; fam = J("e16", "fam_eval.json")["family_union"]
@@ -96,7 +96,7 @@ hh, ll = axs[2].get_legend_handles_labels(); fig.legend(hh, ll, frameon=False, f
 label(axs[1], "b"); label(axs[2], "c")
 fig.tight_layout(w_pad=1.0, rect=(0, 0.11, 1, 1)); save(fig, "fig_region")
 
-# ---------------------------------------------------------------- 2. droop: per-bus simulated and proved CCT (39 faults)
+# ==== 2. droop: per-bus simulated and proved CCT (39 faults)
 cb = J("e16", "cct_bus.json"); e19 = rows(J("e19", "cct19.json")); hz = cb["fault_horizon_s"]
 br = cb["rows"]; b = np.array([r["bus"] for r in br])
 fig, ax = plt.subplots(figsize=(7.2, 2.7))
@@ -108,7 +108,7 @@ ax.set_xlabel("faulted bus"); ax.set_ylabel("critical clearing time (ms)"); ax.s
 ax.legend(frameon=False, ncol=2, loc="upper center", fontsize=6.8)
 fig.tight_layout(); save(fig, "fig_cct")
 
-# ---------------------------------------------------------------- 3. validated integration vs simulation
+# ==== 3. validated integration vs simulation
 e19r = J("e19", "cct19.json")["rows"]; unc = [r for r in e19r if not r["sim_capped"]]
 fig, ax = plt.subplots(figsize=(3.5, 3.0))
 ax.scatter([ms * r["sim_cct_s"] for r in unc], [ms * r["proved_cct_s"] for r in unc], s=14, color=K0, label="validated integration", zorder=3)
@@ -117,7 +117,7 @@ mx = max(ms * r["sim_cct_s"] for r in unc); ax.plot([0, mx * 1.03], [0, mx * 1.0
 ax.set_xlabel("simulated CCT (ms)"); ax.set_ylabel("proved CCT (ms)"); ax.legend(frameon=False, loc="upper left"); ax.set_xlim(0); ax.set_ylim(0)
 fig.tight_layout(); save(fig, "fig_e19")
 
-# ---------------------------------------------------------------- 4. classical model: droop vs wide-area per bus
+# ==== 4. classical model: droop vs wide-area per bus
 drr = rows(J("e22", "cct_wa_k0_d0.5_w4.json")); war = rows(J("e22", "cct_wa_k60_d0.5_w4.json"))
 bus = sorted([x for x in drr if not drr[x]["sim_capped"]], key=lambda x: drr[x]["sim_cct_s"])
 x = np.arange(len(bus)); w = 0.2
@@ -130,8 +130,8 @@ ax.set_xticks(x); ax.set_xticklabels([str(q) for q in bus], fontsize=7); ax.set_
 ax.set_ylabel("critical clearing time (ms)"); ax.set_ylim(0, 1180); ax.legend(frameon=False, ncol=4, loc="upper left")
 fig.tight_layout(); save(fig, "fig_classical")
 
-# ---------------------------------------------------------------- 5. ANDES full order
-e24 = J("e24", "summary.json")["cct_table"]; e20 = J("e20", "summary.json")["full_xd2"]["cct_table"]
+# ==== 5. ANDES full order
+e24 = J("e24", "summary.json")["cct_table"]; e20 = J("e20", "summary.json")["droop"]["cct_table"]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
 ax = axs[0]
 xs = [ms * r["andes_droop_cct_s"] for r in e24]; ys = [ms * r["andes_wa_cct_s"] for r in e24]
@@ -146,7 +146,7 @@ ax.set_xlabel("proved CCT, classical model (ms)"); ax.set_ylabel("CCT in ANDES f
 ax.legend(frameon=False, loc="lower right"); label(ax, "b")
 fig.tight_layout(); save(fig, "fig_andes")
 
-# ---------------------------------------------------------------- 6. latency: simulated worst-bus CCT and exact small-signal margin
+# ==== 6. latency: simulated worst-bus CCT and exact small-signal margin
 def summ(f): return J("e22", f)["summary"]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
 ax = axs[0]

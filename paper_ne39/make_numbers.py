@@ -25,14 +25,14 @@ def put(k, v, fmt="{:.3g}", source=""):
 
 
 def sci(x, d=1):
-    e = int(np.floor(np.log10(abs(x)))); return ("%." + str(d) + "f\\times10^{%d}") % (x / 10 ** e, e)
+    e = int(np.floor(np.log10(abs(x)))); return ("\\ensuremath{%." + str(d) + "f\\times10^{%d}}") % (x / 10 ** e, e)
 
 
 ms = lambda s: 1000.0 * s
 med = lambda v: float(np.median(v))
 rows = lambda d: {r["bus"]: r for r in d["rows"]}
 
-# ------------------------------------------------------------------ E18: rebuilt network
+# ==== E18: rebuilt network
 S = "results/e18/match.json"; mt = J("e18", "match.json")
 put("pfMismatch", sci(mt["power_flow"]["max_mismatch_pu"]), source=S)
 put("pfIters", mt["power_flow"]["newton_iters"], "{:d}", S)
@@ -46,7 +46,7 @@ put("nLineEnd", cl["n_contingencies"], "{:d}", S); put("nLineEndCapped", cl["n_c
 put("lineTopMin", ms(min(r["sim_cct_s"] for r in cl["top10"])), "{:.0f}", S)
 put("lineTopMax", ms(max(r["sim_cct_s"] for r in cl["top10"])), "{:.0f}", S)
 
-# ------------------------------------------------------------------ droop data: saturation frequencies
+# ==== droop data: saturation frequencies
 S = "results/e16/nnctrl_analysis.json (droop_gain) and src/data.py (MAX_ACTION)"
 nnA = J("e16", "nnctrl_analysis.json")
 cgain = np.array(nnA["rnn_lyap_fixed_seed0.pt"]["droop_gain"])
@@ -56,7 +56,7 @@ wsat = umax / cgain
 put("satOne", wsat[0], "{:.4f}", S); put("satTen", wsat[9], "{:.3f}", S)
 put("satMin", np.min(wsat[1:9]), "{:.2f}", S); put("satMax", np.max(wsat[1:9]), "{:.2f}", S)
 
-# ------------------------------------------------------------------ E13/E15/E16: certificate size and checks
+# ==== E13/E15/E16: certificate size and checks
 q13 = J("e13", "quad_cert_full.json")["final"]; roa = J("e15", "true_roa_full.json")
 uni = J("e16", "check.json")
 a1 = J("e16", "adapt_b1_d0.5_w0.1_aw.json"); a01 = J("e16", "adapt_b0.1_d0.7_w0.6_aw.json")
@@ -83,10 +83,14 @@ for tag, a, s in (("A", a1, "adapt_b1_d0.5_w0.1_aw.json"), ("B", a01, "adapt_b0.
     S = "results/e16/" + s; ang, fr = a["rel_angle_extent_rad"], a["freq_extent_hz"]
     put("angMin" + tag, min(ang), "{:.2f}", S); put("angMax" + tag, max(ang), "{:.2f}", S)
     put("frMin" + tag, min(fr), "{:.2f}", S); put("frMax" + tag, max(fr), "{:.2f}", S); put("frOne" + tag, fr[0], "{:.2f}", S)
+S = "results/e16/adapt_b0.1_d0.7_w0.6_aw.json, results/e16/lure_q.json"
+nst = len(a01["rel_angle_extent_rad"]) + len(a01["freq_extent_hz"]); ng = len(a01["freq_extent_hz"])
+put("nState", nst, "{:d}", S); put("nMach", ng, "{:d}", S); put("nChan", eq["best"]["lmi_pivots_ok"] - nst, "{:d}", S)
+put("nCoupling", eq["best"]["lmi_pivots_ok"] - nst - ng, "{:d}", S)
 put("satx", a1["freq_extent_hz"][0] / wsat[0], "{:.0f}", "results/e16/adapt_b1_d0.5_w0.1_aw.json with the saturation frequency above")
 put("satxB", a01["freq_extent_hz"][0] / wsat[0], "{:.0f}", "results/e16/adapt_b0.1_d0.7_w0.6_aw.json with the saturation frequency above")
 
-# ------------------------------------------------------------------ E16k: 39 bus faults (rebuilt network, droop)
+# ==== E16k: 39 bus faults (rebuilt network, droop)
 S = "results/e16/cct_bus.json"
 cb = J("e16", "cct_bus.json"); brows = cb["rows"]; unc = [r for r in brows if not r["sim_capped"]]
 put("nbus", len(brows), "{:d}", S)
@@ -101,7 +105,7 @@ put("busTaylorMax", ms(max(r["cert_taylor_quad"] for r in brows)), "{:.0f}", S)
 put("busCyclesB", 60 * min(r["cert_sector_adaptive_b0.1"] for r in brows), "{:.1f}", S)
 put("faultHorizon", ms(cb["fault_horizon_s"]), "{:.0f}", S)
 
-# ------------------------------------------------------------------ N-1 line trips
+# ==== N-1 line trips
 lines = []
 for fn in sorted(glob.glob(os.path.join(R, "e16", "cct_lines_b*.json"))):
     d = json.load(open(fn))
@@ -123,7 +127,7 @@ with open(os.path.join(HERE, "lines_table.tex"), "w") as f:
         f.write("%d & %s & %.0f & %s & %s \\\\\n" % (i + 1, any_["label"].replace("-", "--"), ms(any_["sim_cct_s"]), g(1.0), g(0.1)))
     f.write("\\bottomrule\\end{tabular}\n")
 
-# ------------------------------------------------------------------ inertia robustness
+# ==== inertia robustness
 rob = {}
 for nm in ("robustM_b0.1_k0.7-1.3", "robustM_b0.1_k0.85-1.15"):
     S = "results/e16/" + nm + ".json"; d = J("e16", nm + ".json"); rob[nm] = d
@@ -145,7 +149,7 @@ with open(os.path.join(HERE, "kappa_table.tex"), "w") as f:
 w = [mn for kap, nm, mn in krows if "0.7-1.3" in nm]
 put("kapMinW", ms(min(w)), "{:.0f}", S); put("nKappa", len(set(k for k, _, _ in krows)), "{:d}", S)
 
-# ------------------------------------------------------------------ E19: validated integration
+# ==== E19: validated integration
 S = "results/e19/cct19.json"; e19 = J("e19", "cct19.json"); r19 = rows(e19); u19 = [r for r in e19["rows"] if not r["sim_capped"]]
 put("vNunc", len(u19), "{:d}", S)
 put("vRatioMin", min(r["ratio"] for r in u19), "{:.4f}", S); put("vRatioMax", max(r["ratio"] for r in u19), "{:.4f}", S)
@@ -170,7 +174,7 @@ put("vCoverN", len(cov), "{:d}", S)
 gap = [v["covered_to_s"] / r19[int(b)]["proved_cct_s"] for b, v in cov.items() if r19[int(b)]["proved_cct_s"] < 1]
 put("vCoverMed", 100 * med(gap), "{:.0f}", S)
 
-# ------------------------------------------------------------------ E21 learned decentralized controller, E16 sign-aware
+# ==== E21 learned decentralized controller, E16 sign-aware
 S = "results/e16/nnctrl_analysis.json"; nn = nnA["rnn_lyap_fixed_seed0.pt"]
 put("nnZero", sum(1 for a, b in zip(nn["slope_left"], nn["slope_right"]) if min(a, b) < 1e-6), "{:d}", S)
 put("nnEig", sci(nn["max_real_eig_lower_sector"]), source=S)
@@ -183,7 +187,7 @@ put("caDroopCost", ca["eval_cost_droop"], "{:.3f}", S)
 put("caSymSlopeMax", max(cs["b"]), "{:.1f}", S); put("caSymSlopeMin", min(cs["a"]), "{:.1f}", S)
 put("droopGainMin", min(cgain), "{:.1f}", "results/e16/nnctrl_analysis.json"); put("droopGainMax", max(cgain), "{:.1f}", "results/e16/nnctrl_analysis.json")
 
-# ------------------------------------------------------------------ E22: wide-area synthesis
+# ==== E22: wide-area synthesis
 def design(tag, stem, cctf, d0src=None):
     S = "results/e22/%s.json, %s.json" % (stem, cctf)
     d = J("e22", stem + ".json"); c = J("e22", cctf + ".json")["summary"]
@@ -222,7 +226,7 @@ def vs_droop(f, tag, tol=0.0015):
 vs_droop("cct_wa_k60_d0.5_w4", "wa")
 put("drCertAdaptMin", m["busMinB"], source="results/e16/cct_bus.json")
 
-# ------------------------------------------------------------------ E23 residual
+# ==== E23 residual
 S = "results/e22/wa_k20_d0.5_w4_gamma.json"; gm = J("e22", "wa_k20_d0.5_w4_gamma.json")
 put("gammaProved", gm["gamma_proved"], "{:.3f}", S); put("gammaLogdet", gm["logdet_Pinv"], "{:.1f}", S)
 put("gammaPivots", max(x["verify"]["pivots"] for x in gm["log"] if x.get("proved")), "{:d}", S)
@@ -237,7 +241,7 @@ put("resLonger", sum(x > 0.5 for x in dd), "{:d}", S); put("resShorter", sum(x <
 put("resLo", min(x for x in dd if x > 0.5), "{:.0f}", S); put("resHi", max(dd), "{:.0f}", S)
 put("resSimMin", ms(J("e22", "cct_wa_k20_resid_g0.5.json")["summary"]["min_sim_s"]), "{:.0f}", "results/e22/cct_wa_k20_resid_g0.5.json")
 
-# ------------------------------------------------------------------ E24 ANDES wide-area
+# ==== E24 ANDES wide-area
 S = "results/e24/summary.json"; e24 = J("e24", "summary.json")
 put("anDrMin", ms(e24["andes_droop"]["min"]), "{:.1f}", S); put("anDrMed", ms(e24["andes_droop"]["median"]), "{:.1f}", S)
 put("anWaMin", ms(e24["andes_wa"]["min"]), "{:.1f}", S); put("anWaMed", ms(e24["andes_wa"]["median"]), "{:.1f}", S)
@@ -263,7 +267,7 @@ put("anFastStable", ms(max(r["tcl"] for r in fast if r["stable"])), "{:.0f}", "r
 put("anFastUnstable", ms(min(r["tcl"] for r in fast if not r["stable"])), "{:.0f}", "results/e24/classical_dt_check.jsonl")
 put("anRepEight", ms([r for r in rc if r["bus"] == 38][0]["andes_classical_wa_cct_s"]), "{:.1f}", S)
 
-# ------------------------------------------------------------------ E20 ANDES droop
+# ==== E20 ANDES droop
 S = "results/e20/summary.json"; e20 = J("e20", "summary.json")
 fx, fs, fsix, fdr, fcl = e20["full_xd2"], e20["full"], e20["full_xd2_06"], e20["droop"], e20["classical"]
 put("fxN", fx["n_buses"], "{:d}", S)
@@ -281,6 +285,8 @@ put("fsixN", fsix["n_buses"], "{:d}", S); put("fsixSafe", fsix["clear_at_cert_se
 put("fdrN", fdr["n_buses"], "{:d}", S); put("fdrSafe", fdr["clear_at_cert_sector_adaptive_b0.1"]["n_stable"], "{:d}", S)
 put("fdrSim", fdr["clear_at_classical_sim_cct"]["n_stable"], "{:d}", S)
 put("fdrRatioMin", fdr["ratio_full_over_classical_both_uncapped"]["min"], "{:.2f}", S); put("fdrRatioMax", fdr["ratio_full_over_classical_both_uncapped"]["max"], "{:.2f}", S)
+ov = [r["andes_over_proved_b0p1"] for r in fdr["cct_table"]]
+put("fdrOverMin", min(ov), "{:.1f}", S); put("fdrOverMax", max(ov), "{:.1f}", S)
 put("fclN", fcl["n_buses"], "{:d}", S)
 within = sum(abs(r["ratio"] - 1) <= 0.01 for r in fcl["cct_table"]); put("fclWithin", within, "{:d}", S)
 S = "results/e20/andes_models.json"; gen = J("e20", "andes_models.json")["full_dynamic_sheets"]["GENROU"]
@@ -292,7 +298,7 @@ put("tfN", sum(x["kind"] == "full" for x in tf), "{:d}", S)
 tr = e20["classical_trajectory_check"]
 put("trajErrMax", max(x["max_relangle_err_deg"] for x in tr), "{:.1f}", "results/e20/summary.json")
 
-# ------------------------------------------------------------------ E25: latency
+# ==== E25: latency
 S = "results/e25/delay_margin_wa_k20_d0.5_w4.json"; dm = J("e25", "delay_margin_wa_k20_d0.5_w4.json")
 put("coneMs", dm["certified_staleness_ms"], "{:.2f}", S); put("coneDmax", dm["Dmax"], "{:.0f}", S)
 # SMALLSIG: results/e25/delay_smallsig_hz50.json was overwritten by the E25c run (norm-bounded K files only). The E25b
@@ -350,7 +356,7 @@ vs_droop("cctdelay_wr_k60d07_a0.3_tau150", "wrThreeD")
 vs_droop("cctdelay_wr_k60d07_a0.5_tau100", "wrFiveD")
 put("pmuHz", dsum("cctdelay_k60_tau50_pmu50")["pmu_hz"], "{:.0f}", "results/e22/cctdelay_k60_tau50_pmu50.json")
 
-# ------------------------------------------------------------------ pending: norm-bounded designs re-synthesized on Kaggle
+# ==== pending: norm-bounded designs re-synthesized on Kaggle
 wn = sorted(glob.glob(os.path.join(R, "e22", "wn_kn*_q*.json")))
 wn = [f for f in wn if re.fullmatch(r"wn_kn\d+_q[\d.]+\.json", os.path.basename(f))]
 stems = [os.path.basename(f)[:-5] for f in wn]
@@ -389,7 +395,7 @@ with open(os.path.join(HERE, "wn_table.tex"), "w") as f:
                 cell(None if sm is None else ms(sm), "%.0f"), " & ".join(cell(None if v is None else ms(v), "%.0f") for v in ds)))
     f.write("\\bottomrule\\end{tabular}\n")
 
-# ------------------------------------------------------------------ load step (droop)
+# ==== load step (droop)
 S = "results/e16/load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json"
 ls = J("e16", "load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json")
 put("lsN", len(ls["rows"]), "{:d}", S)
@@ -401,14 +407,14 @@ put("lsNextSurvive", sum(l["sim_survives"] for l in nxt), "{:d}", S)
 put("lsVpreMax", max(l["V_pre"] for r in ls["rows"] for l in r["ladder"] if l.get("proved")), "{:.2f}", S)
 put("lsFreq", max(abs(l["post_om0_hz"]) for r in ls["rows"] for l in r["ladder"] if l.get("proved")) * 1000, "{:.0f}", S)
 
-# ------------------------------------------------------------------ E17
+# ==== E17
 S = "results/e17/e17_kaggle_summary.json"; e17 = J("e17", "e17_kaggle_summary.json")["summary_lines"]
 lvl = [l for l in e17 if "c_excl" in l][0]
 put("eSeventeenLevel", float(lvl.split("c_excl=")[1].split(",")[0]), "{:.3f}", S)
 put("eSeventeenAlpha", 100 * float(lvl.split("alpha_excl=")[1].split()[0]), "{:.1f}", S)
 put("eSeventeenCells", int([l for l in e17 if l.startswith("[main]")][0].split("cells=")[1].split(",")[0]), "{:,d}", S)
 
-# ------------------------------------------------------------------ per-bus appendix table
+# ==== per-bus appendix table
 an = {r["bus"]: r for r in e24["cct_table"]}; W60 = rows(J("e22", "cct_wa_k60_d0.5_w4.json"))
 with open(os.path.join(HERE, "bus_table.tex"), "w") as f:
     f.write("\\begin{tabular}{r|cccc|cc|cc}\\toprule\n & \\multicolumn{4}{c|}{droop, classical} & \\multicolumn{2}{c|}{wide-area $K_{60}$, classical} & \\multicolumn{2}{c}{ANDES full order}\\\\\n"

@@ -2,51 +2,164 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{cui2022lyapunov}
+\citation{milano2018foundations}
+\citation{khalil2002nonlinear}
+\citation{varaiya1985direct,pai1989energy}
 \citation{chiang1989energy}
+\citation{anghel2013algorithmic,boyd1994lmi}
+\citation{vu2016lff}
 \citation{zhang2018crown,wang2021betacrown}
-\citation{yang2024lyapunov,shi2024certified}
+\citation{chang2019neural,yang2024lyapunov,shi2024certified}
 \citation{zhai2019gp}
 \citation{liu2024lyznet}
-\citation{vu2016lff}
+\citation{cui2022lyapunov}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{cui2022lyapunov,nishikawa2015comparative}
+\citation{zimmerman2011matpower}
+\citation{pai1989energy,athay1979practical}
+\citation{nishikawa2015comparative}
 \citation{cui2022lyapunov}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is not claimed.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Model}{2}{section.2}\protected@file@percent }
+\newlabel{sec:model}{{2}{2}{Model}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Swing model and coordinates}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:swing}{{1}{2}{Swing model and coordinates}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Rebuilding the network from public data}{2}{subsection.2.2}\protected@file@percent }
 \citation{cui2022lyapunov}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Results}{2}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}System and what is proved}{2}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Saturation inside the certificate}{2}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}How much of the true region is proved}{2}{subsection.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Largest deviation of each coordinate inside the proved sets (half-width of each ellipsoid's shadow on that axis). Dashed blue: the certificate valid for inertia $\pm $30\%. Dashed gray: the frequency at which generator 1's droop saturates.}}{3}{figure.1}\protected@file@percent }
-\newlabel{fig:extent}{{1}{3}{Largest deviation of each coordinate inside the proved sets (half-width of each ellipsoid's shadow on that axis). Dashed blue: the certificate valid for inertia $\pm $30\%. Dashed gray: the frequency at which generator 1's droop saturates}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Faults at every bus of a rebuilt network}{3}{subsection.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Uncertain and time-varying inertia}{3}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Saturating droop}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Fault models}{3}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bus faults.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Line trips (N-1).}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Inertia.}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Load steps.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methods}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Method A: sector certificate, adaptive boxes, interval proof}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:methodA}{{3.1}{3}{Method A: sector certificate, adaptive boxes, interval proof}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sector form.}{3}{section*.8}\protected@file@percent }
+\citation{goulart2024clarabel}
+\citation{diamond2016cvxpy}
+\citation{mpmath}
+\citation{moore2009interval}
+\citation{khalil2002nonlinear,boyd1994lmi}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The method pipeline. Top row: Method A (and C, when the gain is a decision variable). Bottom row: Method B, the latency test, and the checks that sit outside the proof.}}{4}{figure.caption.7}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{4}{The method pipeline. Top row: Method A (and C, when the gain is a decision variable). Bottom row: Method B, the latency test, and the checks that sit outside the proof}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Q-form LMI.}{4}{section*.9}\protected@file@percent }
+\newlabel{eq:pform}{{2}{4}{Q-form LMI}{equation.2}{}}
+\newlabel{eq:qform}{{3}{4}{Q-form LMI}{equation.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Adaptive boxes.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Interval proof.}{4}{section*.11}\protected@file@percent }
+\newlabel{thm:A}{{1}{4}{}{theorem.1}{}}
+\citation{lohner1987enclosing,nedialkov1999validated}
+\@writefile{toc}{\contentsline {paragraph}{Clearing time from a region.}{5}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Inertia range.}{5}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Line trips and load steps.}{5}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Method B: validated integration for pointwise CCT}{5}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:methodB}{{3.2}{5}{Method B: validated integration for pointwise CCT}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Method C: certificate-in-the-loop wide-area synthesis}{5}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:methodC}{{3.3}{5}{Method C: certificate-in-the-loop wide-area synthesis}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Wide-area control.}{5}{section*.15}\protected@file@percent }
+\newlabel{eq:wa}{{4}{5}{Wide-area control}{equation.4}{}}
 \citation{cui2022lyapunov}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Simulated and proved critical clearing times for a bolted fault at each bus. The shaded band is the 50 to 100 ms range in which primary protection normally clears.}}{4}{figure.2}\protected@file@percent }
-\newlabel{fig:cct}{{2}{4}{Simulated and proved critical clearing times for a bolted fault at each bus. The shaded band is the 50 to 100 ms range in which primary protection normally clears}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}What did not work}{4}{subsection.2.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Energy-like terms.}{4}{section*.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Neural Lyapunov function at 6-D.}{4}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{A learned controller.}{4}{section*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Discussion}{5}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Methods}{5}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Sector bounds.}{5}{section*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Convex program.}{5}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Box adaptation.}{5}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Interval proof.}{5}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Network rebuild and contingencies.}{5}{section*.8}\protected@file@percent }
-\bibstyle{plainnat}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces What is proved for the droop-controlled system (classical model, 39{} bus faults on the rebuilt network). Coverage is the ratio of proved to simulated distance to the stability boundary along 500{} random directions.}}{6}{table.caption.19}\protected@file@percent }
+\newlabel{tab:summary}{{1}{6}{What is proved for the droop-controlled system (classical model, \Nnbus {} bus faults on the rebuilt network). Coverage is the ratio of proved to simulated distance to the stability boundary along \NnDirs {} random directions}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{A certified cone for a neural residual.}{6}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Gain-norm bound.}{6}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Exact lifted small-signal latency test.}{6}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{6}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{6}{Results}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}The proved region}{6}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:region}{{4.1}{6}{The proved region}{subsection.4.1}{}}
+\citation{cui2022lyapunov}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The proved region. \textbf  {a}, median coverage (bar) and range over directions (whiskers) for each certificate; L-P: Lur'e-Postnikov; family: union of 16{} certificates on held-out directions (median and maximum only). \textbf  {b, c}, half-width of each proved ellipsoid's shadow on each coordinate. Dashes in c: frequency at which each droop saturates.}}{7}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:region}{{2}{7}{The proved region. \textbf {a}, median coverage (bar) and range over directions (whiskers) for each certificate; L-P: Lur'e-Postnikov; family: union of \NfamN {} certificates on held-out directions (median and maximum only). \textbf {b, c}, half-width of each proved ellipsoid's shadow on each coordinate. Dashes in c: frequency at which each droop saturates}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Bus faults, line trips and inertia}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Validated integration: the clearing time itself}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Controllers}{7}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:control}{{4.4}{7}{Controllers}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{A learned decentralized controller does not beat droop here.}{7}{section*.23}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Droop, classical model: simulated CCT and proved CCT for a bolted fault at each bus. Open bars: first exit from the $\beta =0.1$ region certificate. Dashes: the CCT proved pointwise by validated integration (Method B), which sits on top of the simulated value at every uncapped bus.}}{8}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:cct}{{3}{8}{Droop, classical model: simulated CCT and proved CCT for a bolted fault at each bus. Open bars: first exit from the $\beta =0.1$ region certificate. Dashes: the CCT proved pointwise by validated integration (Method B), which sits on top of the simulated value at every uncapped bus}{figure.caption.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Droop and wide-area designs, classical model, 39{} bus faults. Proved CCT on each design's own certificate; all designs on uniform boxes. $K_{60}'$: the same synthesis on wider pair boxes (0.7{} rad). $\alpha K_{60}'$: fixed scaled gain, re-certified. Latency margin: exact lifted small-signal test, PMU at 50{} Hz. Medians count capped buses at 1 s.}}{8}{table.caption.25}\protected@file@percent }
+\newlabel{tab:ctrl}{{2}{8}{Droop and wide-area designs, classical model, \Nnbus {} bus faults. Proved CCT on each design's own certificate; all designs on uniform boxes. $K_{60}'$: the same synthesis on wider pair boxes (\NwaWDpair {} rad). $\alpha K_{60}'$: fixed scaled gain, re-certified. Latency margin: exact lifted small-signal test, PMU at \NpmuHz {} Hz. Medians count capped buses at 1 s}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {paragraph}{Wide-area control beats droop, with a proof.}{8}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Neural residual.}{8}{section*.27}\protected@file@percent }
+\citation{cui2021andes}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Proved versus simulated CCT on the 23{} buses below the 1 s cap. Filled: validated integration. Open: the region certificate. Dashed: proved equals simulated.}}{9}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:e19}{{4}{9}{Proved versus simulated CCT on the \NvNunc {} buses below the 1 s cap. Filled: validated integration. Open: the region certificate. Dashed: proved equals simulated}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Full-order check in ANDES}{9}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:andes}{{4.5}{9}{Full-order check in ANDES}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Subtransient data.}{9}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Droop.}{9}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Wide-area.}{9}{section*.30}\protected@file@percent }
+\citation{phadke2008synchronized,chaudhuri2004wide,wu2004evaluation}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes.}}{10}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:classical}{{5}{10}{Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Communication latency}{10}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:latency}{{4.6}{10}{Communication latency}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{The full gain fails at small latency.}{10}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scaled gains.}{10}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Norm-bounded synthesis.}{10}{section*.34}\protected@file@percent }
+\citation{cui2022lyapunov}
+\citation{fridman2014introduction}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf  {a}, wide-area versus droop CCT at all 39{} buses; capped buses sit at 1000 ms. \textbf  {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($39$ buses). Open: droop with its $\beta =0.1$ certificate (23{} buses).}}{11}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:andes}{{6}{11}{ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf {a}, wide-area versus droop CCT at all \Nnbus {} buses; capped buses sit at 1000 ms. \textbf {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($\Nnbus $ buses). Open: droop with its $\beta =0.1$ certificate (\NfdrN {} buses)}{figure.caption.31}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Data-center load step}{11}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Negative results and corrections}{11}{section.5}\protected@file@percent }
+\newlabel{sec:neg}{{5}{11}{Negative results and corrections}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and limitations}{11}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{11}{section*.37}\protected@file@percent }
+\bibstyle{unsrtnat}
 \bibdata{refs}
-\bibcite{chiang1989energy}{{1}{1989}{{Chiang}}{{}}}
-\@writefile{toc}{\contentsline {paragraph}{Simulation.}{6}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Code and data.}{6}{section*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A}All 39 bus faults}{6}{appendix.A}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Simulated and proved critical clearing time (s) for a bolted fault at each bus of the rebuilt network, cleared with no topology change. $\geq $1.0: stable (or never leaving the set) for the whole 1 s fault horizon. L-P: Lur'e--Postnikov certificate.}}{6}{table.1}\protected@file@percent }
-\newlabel{tab:bus}{{1}{6}{Simulated and proved critical clearing time (s) for a bolted fault at each bus of the rebuilt network, cleared with no topology change. $\geq $1.0: stable (or never leaving the set) for the whole 1 s fault horizon. L-P: Lur'e--Postnikov certificate}{table.1}{}}
-\bibcite{cui2022lyapunov}{{2}{2022}{{Cui and Zhang}}{{}}}
-\bibcite{liu2024lyznet}{{3}{2024}{{Liu et~al.}}{{Liu, Meng, Fitzsimmons, and Zhou}}}
-\bibcite{shi2024certified}{{4}{2024}{{Shi et~al.}}{{Shi, Li, Hsieh, and Zhang}}}
-\bibcite{vu2016lff}{{5}{2016}{{Vu and Turitsyn}}{{}}}
-\bibcite{wang2021betacrown}{{6}{2021}{{Wang et~al.}}{{Wang, Zhang, Xu, Lin, Jana, Hsieh, and Kolter}}}
-\bibcite{yang2024lyapunov}{{7}{2024}{{Yang et~al.}}{{Yang, Dai, Shi, Hsieh, Tedrake, and Zhang}}}
-\bibcite{zhai2019gp}{{8}{2019}{{Zhai and Nguyen}}{{}}}
-\bibcite{zhang2018crown}{{9}{2018}{{Zhang et~al.}}{{Zhang, Weng, Chen, Hsieh, and Daniel}}}
-\gdef \@abspage@last{7}
+\bibcite{cui2022lyapunov}{{1}{2022}{{Cui and Zhang}}{{}}}
+\bibcite{milano2018foundations}{{2}{2018}{{Milano et~al.}}{{Milano, D{\"o}rfler, Hug, Hill, and Verbi{\v {c}}}}}
+\bibcite{khalil2002nonlinear}{{3}{2002}{{Khalil}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Latency, classical model, PMU at 50{} Hz with sample-and-hold. \textbf  {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf  {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid.}}{12}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:delay}{{7}{12}{Latency, classical model, PMU at \NpmuHz {} Hz with sample-and-hold. \textbf {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid}{figure.caption.35}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Code and data availability}{12}{section.7}\protected@file@percent }
+\bibcite{varaiya1985direct}{{4}{1985}{{Varaiya et~al.}}{{Varaiya, Wu, and Chen}}}
+\bibcite{pai1989energy}{{5}{1989}{{Pai}}{{}}}
+\bibcite{chiang1989energy}{{6}{1989}{{Chiang}}{{}}}
+\bibcite{anghel2013algorithmic}{{7}{2013}{{Anghel et~al.}}{{Anghel, Milano, and Papachristodoulou}}}
+\bibcite{boyd1994lmi}{{8}{1994}{{Boyd et~al.}}{{Boyd, El~Ghaoui, Feron, and Balakrishnan}}}
+\bibcite{vu2016lff}{{9}{2016}{{Vu and Turitsyn}}{{}}}
+\bibcite{zhang2018crown}{{10}{2018}{{Zhang et~al.}}{{Zhang, Weng, Chen, Hsieh, and Daniel}}}
+\bibcite{wang2021betacrown}{{11}{2021}{{Wang et~al.}}{{Wang, Zhang, Xu, Lin, Jana, Hsieh, and Kolter}}}
+\bibcite{chang2019neural}{{12}{2019}{{Chang et~al.}}{{Chang, Roohi, and Gao}}}
+\bibcite{yang2024lyapunov}{{13}{2024}{{Yang et~al.}}{{Yang, Dai, Shi, Hsieh, Tedrake, and Zhang}}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces What did not work, and what was wrong.}}{13}{table.caption.36}\protected@file@percent }
+\newlabel{tab:neg}{{3}{13}{What did not work, and what was wrong}{table.caption.36}{}}
+\bibcite{shi2024certified}{{14}{2024}{{Shi et~al.}}{{Shi, Li, Hsieh, and Zhang}}}
+\bibcite{zhai2019gp}{{15}{2019}{{Zhai and Nguyen}}{{}}}
+\bibcite{liu2024lyznet}{{16}{2024}{{Liu et~al.}}{{Liu, Meng, Fitzsimmons, and Zhou}}}
+\bibcite{nishikawa2015comparative}{{17}{2015}{{Nishikawa and Motter}}{{}}}
+\bibcite{zimmerman2011matpower}{{18}{2011}{{Zimmerman et~al.}}{{Zimmerman, Murillo-S{\'a}nchez, and Thomas}}}
+\bibcite{athay1979practical}{{19}{1979}{{Athay et~al.}}{{Athay, Podmore, and Virmani}}}
+\bibcite{goulart2024clarabel}{{20}{2024}{{Goulart and Chen}}{{}}}
+\bibcite{diamond2016cvxpy}{{21}{2016}{{Diamond and Boyd}}{{}}}
+\bibcite{mpmath}{{22}{2023}{{The mpmath development team}}{{}}}
+\bibcite{moore2009interval}{{23}{2009}{{Moore et~al.}}{{Moore, Kearfott, and Cloud}}}
+\bibcite{lohner1987enclosing}{{24}{1987}{{Lohner}}{{}}}
+\bibcite{nedialkov1999validated}{{25}{1999}{{Nedialkov et~al.}}{{Nedialkov, Jackson, and Corliss}}}
+\bibcite{cui2021andes}{{26}{2021}{{Cui et~al.}}{{Cui, Li, and Tomsovic}}}
+\bibcite{phadke2008synchronized}{{27}{2008}{{Phadke and Thorp}}{{}}}
+\bibcite{chaudhuri2004wide}{{28}{2004}{{Chaudhuri et~al.}}{{Chaudhuri, Majumder, and Pal}}}
+\bibcite{wu2004evaluation}{{29}{2004}{{Wu et~al.}}{{Wu, Tsakalis, and Heydt}}}
+\bibcite{fridman2014introduction}{{30}{2014}{{Fridman}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Rigorous sector bounds}{15}{appendix.A}\protected@file@percent }
+\newlabel{sup:sector}{{S1}{15}{Rigorous sector bounds}{appendix.A}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Simulation settings}{15}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Per-bus results}{16}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap.}}{16}{table.caption.39}\protected@file@percent }
+\newlabel{tab:bus}{{S1}{16}{Critical clearing time (ms) for a bolted fault at each bus. Region: first exit from the adaptive-box certificate. Validated: Method B. Wide-area proved: first exit from the $K_{60}$ certificate (uniform boxes). $\geq $1000: stable at the 1 s cap}{table.caption.39}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces The 10{} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network.}}{16}{table.caption.40}\protected@file@percent }
+\newlabel{tab:lines}{{S2}{16}{The \NnLines {} most severe line-end faults cleared by tripping the line: simulated and proved CCT (ms). n/p: no certificate proved for that post-fault network}{table.caption.40}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Smallest proved CCT over the 39{} bus faults at each tested inertia scale, for the inertia-robust certificates.}}{17}{table.caption.41}\protected@file@percent }
+\newlabel{tab:kappa}{{S3}{17}{Smallest proved CCT over the \Nnbus {} bus faults at each tested inertia scale, for the inertia-robust certificates}{table.caption.41}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate (not yet interval-proved), and the largest stable latency from the exact lifted small-signal test (PMU at 50{} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}.}}{17}{table.caption.42}\protected@file@percent }
+\newlabel{tab:kn}{{S4}{17}{Gain-norm-bounded syntheses on the $K_{60}'$ boxes: gain norm, log-volume of the solver's certificate (not yet interval-proved), and the largest stable latency from the exact lifted small-signal test (PMU at \NpmuHz {} Hz; $\geq $: stable to the end of the grid). Interval proofs of the re-synthesized designs go in Table~\ref {tab:wn}}{table.caption.42}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency.}}{17}{table.caption.43}\protected@file@percent }
+\newlabel{tab:wn}{{S5}{17}{Norm-bounded designs re-synthesized and interval-proved: proved log-volume, worst proved CCT (ms), worst simulated CCT (ms) without PMU sampling, and worst simulated CCT (ms) at each PMU latency}{table.caption.43}{}}
+\gdef \@abspage@last{17}

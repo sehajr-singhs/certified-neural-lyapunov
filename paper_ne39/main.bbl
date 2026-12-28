@@ -1,16 +1,9 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Chiang(1989)]{chiang1989energy}
-Hsiao-Dong Chiang.
-\newblock Study of the existence of energy functions for power systems with
-  losses.
-\newblock \emph{IEEE Transactions on Circuits and Systems}, 36\penalty0
-  (11):\penalty0 1423--1429, 1989.
 
 \bibitem[Cui and Zhang(2022)]{cui2022lyapunov}
 Wenqi Cui and Baosen Zhang.
@@ -19,23 +12,63 @@ Wenqi Cui and Baosen Zhang.
 \newblock \emph{IEEE Control Systems Letters}, 6:\penalty0 974--979, 2022.
 \newblock arXiv:2103.03869.
 
-\bibitem[Liu et~al.(2024)Liu, Meng, Fitzsimmons, and Zhou]{liu2024lyznet}
-Jun Liu, Yiming Meng, Maxwell Fitzsimmons, and Ruikun Zhou.
-\newblock Compositionally verifiable vector neural {L}yapunov functions for
-  stability analysis of interconnected nonlinear systems.
-\newblock In \emph{American Control Conference (ACC)}, 2024.
-\newblock arXiv:2403.10007.
+\bibitem[Milano et~al.(2018)Milano, D{\"o}rfler, Hug, Hill, and
+  Verbi{\v{c}}]{milano2018foundations}
+Federico Milano, Florian D{\"o}rfler, Gabriela Hug, David~J. Hill, and Gregor
+  Verbi{\v{c}}.
+\newblock Foundations and challenges of low-inertia systems.
+\newblock In \emph{Power Systems Computation Conference (PSCC)}, 2018.
 
-\bibitem[Shi et~al.(2024)Shi, Li, Hsieh, and Zhang]{shi2024certified}
-Zhouxing Shi, Haoyu Li, Cho-Jui Hsieh, and Huan Zhang.
-\newblock Certified training with branch-and-bound: A case study on
-  lyapunov-stable neural control.
-\newblock \emph{arXiv preprint arXiv:2411.18235}, 2024.
+\bibitem[Khalil(2002)]{khalil2002nonlinear}
+Hassan~K. Khalil.
+\newblock \emph{Nonlinear Systems}.
+\newblock Prentice Hall, 3rd edition, 2002.
+
+\bibitem[Varaiya et~al.(1985)Varaiya, Wu, and Chen]{varaiya1985direct}
+Pravin Varaiya, Felix~F. Wu, and Rong-Liang Chen.
+\newblock Direct methods for transient stability analysis of power systems:
+  Recent results.
+\newblock \emph{Proceedings of the IEEE}, 73\penalty0 (12):\penalty0
+  1703--1715, 1985.
+
+\bibitem[Pai(1989)]{pai1989energy}
+M.~A. Pai.
+\newblock \emph{Energy Function Analysis for Power System Stability}.
+\newblock Kluwer Academic Publishers, 1989.
+
+\bibitem[Chiang(1989)]{chiang1989energy}
+Hsiao-Dong Chiang.
+\newblock Study of the existence of energy functions for power systems with
+  losses.
+\newblock \emph{IEEE Transactions on Circuits and Systems}, 36\penalty0
+  (11):\penalty0 1423--1429, 1989.
+
+\bibitem[Anghel et~al.(2013)Anghel, Milano, and
+  Papachristodoulou]{anghel2013algorithmic}
+Marian Anghel, Federico Milano, and Antonis Papachristodoulou.
+\newblock Algorithmic construction of {L}yapunov functions for power system
+  stability analysis.
+\newblock \emph{IEEE Transactions on Circuits and Systems I: Regular Papers},
+  60\penalty0 (9):\penalty0 2533--2546, 2013.
+
+\bibitem[Boyd et~al.(1994)Boyd, El~Ghaoui, Feron, and
+  Balakrishnan]{boyd1994lmi}
+Stephen Boyd, Laurent El~Ghaoui, Eric Feron, and Venkataramanan Balakrishnan.
+\newblock \emph{Linear Matrix Inequalities in System and Control Theory}.
+\newblock SIAM, 1994.
 
 \bibitem[Vu and Turitsyn(2016)]{vu2016lff}
 Thanh~Long Vu and Konstantin Turitsyn.
 \newblock Lyapunov functions family approach to transient stability assessment.
 \newblock \emph{IEEE Transactions on Power Systems}, 31\penalty0 (2), 2016.
+
+\bibitem[Zhang et~al.(2018)Zhang, Weng, Chen, Hsieh, and
+  Daniel]{zhang2018crown}
+Huan Zhang, Tsui-Wei Weng, Pin-Yu Chen, Cho-Jui Hsieh, and Luca Daniel.
+\newblock Efficient neural network robustness certification with general
+  activation functions.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
 
 \bibitem[Wang et~al.(2021)Wang, Zhang, Xu, Lin, Jana, Hsieh, and
   Kolter]{wang2021betacrown}
@@ -47,6 +80,12 @@ Shiqi Wang, Huan Zhang, Kaidi Xu, Xue Lin, Suman Jana, Cho-Jui Hsieh, and
   (NeurIPS)}, 2021.
 \newblock arXiv:2103.06624.
 
+\bibitem[Chang et~al.(2019)Chang, Roohi, and Gao]{chang2019neural}
+Ya-Chien Chang, Nima Roohi, and Sicun Gao.
+\newblock Neural lyapunov control.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+
 \bibitem[Yang et~al.(2024)Yang, Dai, Shi, Hsieh, Tedrake, and
   Zhang]{yang2024lyapunov}
 Lujie Yang, Hongkai Dai, Zhouxing Shi, Cho-Jui Hsieh, Russ Tedrake, and Huan
@@ -56,6 +95,12 @@ Lujie Yang, Hongkai Dai, Zhouxing Shi, Cho-Jui Hsieh, Russ Tedrake, and Huan
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
 \newblock arXiv:2404.07956.
 
+\bibitem[Shi et~al.(2024)Shi, Li, Hsieh, and Zhang]{shi2024certified}
+Zhouxing Shi, Haoyu Li, Cho-Jui Hsieh, and Huan Zhang.
+\newblock Certified training with branch-and-bound: A case study on
+  lyapunov-stable neural control.
+\newblock \emph{arXiv preprint arXiv:2411.18235}, 2024.
+
 \bibitem[Zhai and Nguyen(2019)]{zhai2019gp}
 Chao Zhai and Hung~D. Nguyen.
 \newblock Region of attraction for power systems using {G}aussian process and
@@ -63,12 +108,102 @@ Chao Zhai and Hung~D. Nguyen.
   study.
 \newblock \emph{arXiv preprint arXiv:1906.03590}, 2019.
 
-\bibitem[Zhang et~al.(2018)Zhang, Weng, Chen, Hsieh, and
-  Daniel]{zhang2018crown}
-Huan Zhang, Tsui-Wei Weng, Pin-Yu Chen, Cho-Jui Hsieh, and Luca Daniel.
-\newblock Efficient neural network robustness certification with general
-  activation functions.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, 2018.
+\bibitem[Liu et~al.(2024)Liu, Meng, Fitzsimmons, and Zhou]{liu2024lyznet}
+Jun Liu, Yiming Meng, Maxwell Fitzsimmons, and Ruikun Zhou.
+\newblock Compositionally verifiable vector neural {L}yapunov functions for
+  stability analysis of interconnected nonlinear systems.
+\newblock In \emph{American Control Conference (ACC)}, 2024.
+\newblock arXiv:2403.10007.
+
+\bibitem[Nishikawa and Motter(2015)]{nishikawa2015comparative}
+Takashi Nishikawa and Adilson~E. Motter.
+\newblock Comparative analysis of existing models for power-grid
+  synchronization.
+\newblock \emph{New Journal of Physics}, 17:\penalty0 015012, 2015.
+
+\bibitem[Zimmerman et~al.(2011)Zimmerman, Murillo-S{\'a}nchez, and
+  Thomas]{zimmerman2011matpower}
+Ray~D. Zimmerman, Carlos~E. Murillo-S{\'a}nchez, and Robert~J. Thomas.
+\newblock {MATPOWER}: Steady-state operations, planning, and analysis tools for
+  power systems research and education.
+\newblock \emph{IEEE Transactions on Power Systems}, 26\penalty0 (1):\penalty0
+  12--19, 2011.
+
+\bibitem[Athay et~al.(1979)Athay, Podmore, and Virmani]{athay1979practical}
+T.~Athay, R.~Podmore, and S.~Virmani.
+\newblock A practical method for the direct analysis of transient stability.
+\newblock \emph{IEEE Transactions on Power Apparatus and Systems},
+  PAS-98\penalty0 (2):\penalty0 573--584, 1979.
+
+\bibitem[Goulart and Chen(2024)]{goulart2024clarabel}
+Paul~J. Goulart and Yuwen Chen.
+\newblock Clarabel: An interior-point solver for conic programs with quadratic
+  objectives.
+\newblock \emph{arXiv preprint arXiv:2405.12762}, 2024.
+
+\bibitem[Diamond and Boyd(2016)]{diamond2016cvxpy}
+Steven Diamond and Stephen Boyd.
+\newblock {CVXPY}: A {P}ython-embedded modeling language for convex
+  optimization.
+\newblock \emph{Journal of Machine Learning Research}, 17\penalty0
+  (83):\penalty0 1--5, 2016.
+
+\bibitem[{The mpmath development team}(2023)]{mpmath}
+{The mpmath development team}.
+\newblock mpmath: a {P}ython library for arbitrary-precision floating-point
+  arithmetic, 2023.
+\newblock \url{https://mpmath.org}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009interval}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock SIAM, 2009.
+
+\bibitem[Lohner(1987)]{lohner1987enclosing}
+Rudolf~J. Lohner.
+\newblock Enclosing the solutions of ordinary initial and boundary value
+  problems.
+\newblock In E.~W. Kaucher, U.~W. Kulisch, and C.~Ullrich, editors,
+  \emph{Computer Arithmetic: Scientific Computation and Programming Languages},
+  pages 255--286. Teubner, 1987.
+
+\bibitem[Nedialkov et~al.(1999)Nedialkov, Jackson, and
+  Corliss]{nedialkov1999validated}
+Nedialko~S. Nedialkov, Kenneth~R. Jackson, and George~F. Corliss.
+\newblock Validated solutions of initial value problems for ordinary
+  differential equations.
+\newblock \emph{Applied Mathematics and Computation}, 105\penalty0
+  (1):\penalty0 21--68, 1999.
+
+\bibitem[Cui et~al.(2021)Cui, Li, and Tomsovic]{cui2021andes}
+Hantao Cui, Fangxing Li, and Kevin Tomsovic.
+\newblock Hybrid symbolic-numeric framework for power system modeling and
+  analysis.
+\newblock \emph{IEEE Transactions on Power Systems}, 36\penalty0 (2):\penalty0
+  1373--1384, 2021.
+
+\bibitem[Phadke and Thorp(2008)]{phadke2008synchronized}
+Arun~G. Phadke and James~S. Thorp.
+\newblock \emph{Synchronized Phasor Measurements and Their Applications}.
+\newblock Springer, 2008.
+
+\bibitem[Chaudhuri et~al.(2004)Chaudhuri, Majumder, and Pal]{chaudhuri2004wide}
+Balarko Chaudhuri, Rajat Majumder, and Bikash~C. Pal.
+\newblock Wide-area measurement-based stabilizing control of power system
+  considering signal transmission delay.
+\newblock \emph{IEEE Transactions on Power Systems}, 19\penalty0 (4):\penalty0
+  1971--1979, 2004.
+
+\bibitem[Wu et~al.(2004)Wu, Tsakalis, and Heydt]{wu2004evaluation}
+Hongxia Wu, Konstantinos~S. Tsakalis, and Gerald~T. Heydt.
+\newblock Evaluation of time delay effects to wide-area power system stabilizer
+  design.
+\newblock \emph{IEEE Transactions on Power Systems}, 19\penalty0 (4):\penalty0
+  1935--1941, 2004.
+
+\bibitem[Fridman(2014)]{fridman2014introduction}
+Emilia Fridman.
+\newblock \emph{Introduction to Time-Delay Systems: Analysis and Control}.
+\newblock Birkh{\"a}user, 2014.
 
 \end{thebibliography}
