@@ -1,0 +1,200 @@
+[
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 25.198179390882537,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 30.660694916256787,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 232,
+  "first_unstable_latency_ms": 234,
+  "K_norm2": 37.10208284287018,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 36.36449943848527,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 136,
+  "first_unstable_latency_ms": 138,
+  "K_norm2": 44.250799118737795,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 164,
+  "first_unstable_latency_ms": 166,
+  "K_norm2": 41.214940048919594,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 110,
+  "first_unstable_latency_ms": 112,
+  "K_norm2": 49.25061892573311,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 42,
+  "first_unstable_latency_ms": 44,
+  "K_norm2": 62.558513935725216,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 72,
+  "first_unstable_latency_ms": 74,
+  "K_norm2": 31.279256967862608,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 126,
+  "first_unstable_latency_ms": 128,
+  "K_norm2": 18.767554180717564,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 12.511702787145046,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.255851393572523,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 46,
+  "first_unstable_latency_ms": 48,
+  "K_norm2": 68.99157992087967,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 80,
+  "first_unstable_latency_ms": 82,
+  "K_norm2": 34.495789960439836,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 138,
+  "first_unstable_latency_ms": 140,
+  "K_norm2": 20.6974739762639,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 13.798315984175936,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.899157992087968,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 62,
+  "first_unstable_latency_ms": 64,
+  "K_norm2": 69.26535007197762,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 118,
+  "first_unstable_latency_ms": 120,
+  "K_norm2": 34.63267503598881,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 20.779605021593287,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 13.853070014395527,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 200,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.926535007197764,
+  "src": "results/e25/delay_smallsig_hz50.json at commit ba7c498"
+ }
+]
