@@ -43,6 +43,46 @@ def feas_p(A, Bd, hM, K, beta=BETA, full=False):
     return prob.status == "optimal" and P.value is not None
 
 
+def feas_range(A, Bd, tau, hM, beta=BETA):
+    """Delay-RANGE LMI, h(t) in [tau, hM] (Park/Shao style), linear model e' = A1 e + A2 e(t-h), A1 = A + Bd, A2 = -Bd.
+    V = e'Pe + int_{t-tau}^t e^{b(s-t)} e'S1e + int_{t-hM}^{t-tau} e^{b(s-t)} e'S2e + tau int int R1 + d int int R2, d = hM - tau.
+    xi = (e, e_tau, e_h, e_M); Jensen on [t-tau, t], reciprocally convex on [t-hM, t-tau]."""
+    A1 = D.SC @ (A + Bd) @ D.SI; A2 = -D.SC @ Bd @ D.SI; d = hM - tau
+    I = np.eye(k); Z = np.zeros((k, k))
+    E = [np.hstack([I if b == i else Z for b in range(4)]) for i in range(4)]
+    Gam = A1 @ E[0] + A2 @ E[2]
+    v = lambda: cp.Variable((k, k), symmetric=True)
+    P, S1, S2, R1, R2 = v(), v(), v(), v(), v(); X = cp.Variable((k, k))
+    f1, f2 = np.exp(-beta * tau), np.exp(-beta * hM)
+    RX = cp.bmat([[R2, X], [X.T, R2]]); E2 = np.vstack([E[1] - E[2], E[2] - E[3]])
+    N = (E[0].T @ P @ Gam + Gam.T @ P @ E[0] + beta * E[0].T @ P @ E[0] + E[0].T @ S1 @ E[0] - f1 * E[1].T @ (S1 - S2) @ E[1]
+         - f2 * E[3].T @ S2 @ E[3] + Gam.T @ (tau ** 2 * R1 + d ** 2 * R2) @ Gam - f1 * (E[0] - E[1]).T @ R1 @ (E[0] - E[1]) - f2 * E2.T @ RX @ E2)
+    cons = [P >> I, S1 >> 0, S2 >> 0, R1 >> 0, R2 >> 0, 0.5 * (RX + RX.T) >> 0, 0.5 * (N + N.T) << -1e-6 * np.eye(4 * k), P << 1e7 * I]
+    prob = cp.Problem(cp.Minimize(0), cons)
+    try: prob.solve(solver="CLARABEL", max_iter=300)
+    except Exception: return False
+    return prob.status == "optimal" and P.value is not None
+
+
+def feas_range_proj(A, Bd, K, tau, hM, beta=BETA):
+    """Same delay range, the form used by lk_range.py: full-state S1, R1 on [t-tau, t]; on [t-hM, t-tau] only the input
+    error zeta = K(e_tau - e_h) with R2 = K'W2K and Jensen; xi = (e, e_tau, zeta)."""
+    Ae = D.SC @ (A + Bd) @ D.SI; At = -D.SC @ Bd @ D.SI; Bz = D.SC @ (Bd @ np.linalg.pinv(K)); Ks = K @ D.SI; d = hM - tau
+    nz = 2 * k + n
+    E1 = np.zeros((k, nz)); E1[:, :k] = np.eye(k); Et = np.zeros((k, nz)); Et[:, k:2 * k] = np.eye(k)
+    Ez = np.zeros((n, nz)); Ez[:, 2 * k:] = np.eye(n)
+    Gam = Ae @ E1 + At @ Et + Bz @ Ez; KG = Ks @ Gam
+    v = lambda m_: cp.Variable((m_, m_), symmetric=True)
+    P, S1, R1, W2 = v(k), v(k), v(k), v(n); f1, f2 = np.exp(-beta * tau), np.exp(-beta * hM)
+    N = (E1.T @ P @ Gam + Gam.T @ P @ E1 + beta * E1.T @ P @ E1 + E1.T @ S1 @ E1 - f1 * Et.T @ S1 @ Et
+         + tau ** 2 * Gam.T @ R1 @ Gam + d ** 2 * KG.T @ W2 @ KG - f1 * (E1 - Et).T @ R1 @ (E1 - Et) - f2 * Ez.T @ W2 @ Ez)
+    cons = [P >> np.eye(k), S1 >> 0, R1 >> 0, W2 >> 0, 0.5 * (N + N.T) << -1e-6 * np.eye(nz), P << 1e7 * np.eye(k)]
+    prob = cp.Problem(cp.Minimize(0), cons)
+    try: prob.solve(solver="CLARABEL", max_iter=300)
+    except Exception: return False
+    return prob.status == "optimal" and P.value is not None
+
+
 def bisect(f, lo=0.0, hi=0.6, tol=0.002):
     if not f(1e-4): return 0.0
     lo = 1e-4
@@ -62,6 +102,17 @@ if __name__ == "__main__":
         rec["hM_linear_input_form_s"] = bisect(lambda h: feas_p(A, Bd, h, K))
         rec["hM_linear_input_form_beta0_s"] = bisect(lambda h: feas_p(A, Bd, h, K, beta=0.0))
         rec["hM_linear_fullR_s"] = bisect(lambda h: feas_p(A, Bd, h, K, full=True))
+        # delay range [tau, tau + 20 ms] (50 Hz sample-and-hold + latency tau): largest tau that passes, 10 ms grid
+        okt = None
+        for tau in np.arange(0.0, 0.52, 0.01):
+            if feas_range(A, Bd, float(tau), float(tau) + 0.02): okt = float(tau)
+            elif tau > 0.0: break
+        rec["range20ms_max_tau_s"] = okt
+        okt = None
+        for tau in np.arange(0.0, 0.52, 0.01):
+            if feas_range_proj(A, Bd, K, float(tau), float(tau) + 0.02): okt = float(tau)
+            elif tau > 0.0: break
+        rec["range20ms_proj_max_tau_s"] = okt
         rec["seconds"] = round(time.time() - t0, 1)
         print(json.dumps(rec), flush=True); out.append(rec)
     json.dump(out, open(os.path.join(ROOT, "results", "e26", "linear_lk.json"), "w"), indent=1)
