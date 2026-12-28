@@ -1,0 +1,251 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\input{numbers}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\pending}{\textbf{pending}}
+
+\title{A Certified Neural Residual Inside a Sector Cone on the Lossy \Ngrid{} Grid}
+\author{Sehaj Randhir Singh}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Learned controllers can improve transient stability in simulation, but formal verification becomes difficult as the
+state dimension grows. This paper studies a different interface: a neural residual is allowed to act inside a
+sector-cone certificate already proved for the full \NnState{}-state lossy \Ngrid{} swing model with all \NnMach{}
+saturating droops. The cone certifies any residual satisfying $\|\phi(e)\|\leq\gamma\|e\|$, and interval Cholesky
+verification proves the cone up to $\gamma=\NgammaProved{}$. A spectral-normalized residual trained at
+$\gamma=\NresGamma{}$ is safe by construction. On the existing single bus-fault set it lengthens the simulated
+critical clearing time on \NresLonger{} of \Nnbus{} bus faults, shortens none, and gives only \NresLo{} to
+\NresHi{} ms of gain. The result is a safety certificate for a learned term, not evidence that this residual beats
+the linear wide-area signal. We also record the negative decentralized-learning result, the simulated latency
+boundary, and the experiments that remain open: topology-conditioned residuals, piecewise sectors, local bound
+propagation, and the requested low-inertia and N--two stress tests.
+\end{abstract}
+
+\section{Introduction}
+Transient-stability control for large grids is an attractive target for learning. A policy can use nonlinear features,
+adapt to operating conditions, and shape the control action around difficult faults. The formal side is harder. A
+monolithic learned Lyapunov function must be bounded and differentiated over a high-dimensional state box, while a
+decentralized policy sees only local frequency. Bound propagation and branch-and-bound become increasingly expensive
+with dimension, and a policy that looks useful in rollout may not have a certificate.
+
+The companion manuscript develops an interval-verified sector certificate for the full lossy New England system
+\cite{singhcompanion}. Its Lur'e representation already contains the line nonlinearities and the saturating droops.
+Here we add a residual at the actuator input and constrain only its norm relative to the state. The controller is
+\begin{equation}
+ u=\sat\bigl(c\omega+Ke+\phi(e)\bigr).
+ \label{eq:controller}
+\end{equation}
+If the residual remains in a certified cone, the same quadratic certificate covers the interconnection without
+verifying the neural network one activation pattern at a time.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figs/block_diagram.pdf}
+ \caption{Certified interconnection. The fixed linear wide-area term, local droop, and learned residual enter the
+ actuator saturation. The residual is constrained by the sector cone before the closed-loop certificate is reused.}
+ \label{fig:block}
+\end{figure}
+
+This paper makes three bounded claims. First, the cone is certified for the full state and the deployed residual is
+normalized to lie inside it. Second, the residual result is reported on the bus-fault evaluation that exists today.
+Third, the paper separates safety from performance: the cone makes the learned term admissible, while the measured
+clearing-time gain is small because the existing linear wide-area term already drives the droops into saturation on
+single bus faults. We do not claim a neural residual improvement on N--two line trips, the planned lower-inertia case,
+piecewise sectors, local CROWN or IBP tightening, or a robotics system. Those are open experiments, not results.
+
+\section{Model and the \Ngrid{} setting}
+The model is the classical lossy swing system after Kron reduction to internal machine buses. Let $e$ collect relative
+machine angles and speed deviations from the lossy equilibrium. The system has \NnState{} states and \NnMach{}
+machines. Its line transfer conductances are retained, so the nonlinear coupling is not replaced by a lossless energy
+model. The actuator on each machine is a bounded droop plus a wide-area signal, as in (\ref{eq:controller}).
+
+In Lur'e coordinates, the dynamics have the form
+\begin{equation}
+ \dot e=A_0e+B\varphi(Ce),
+ \label{eq:lure}
+\end{equation}
+where the channel vector includes the pairwise angle couplings and the droop channels. The existing certificate uses
+\NnCoupling{} coupling channels and includes all \NnMach{} saturation nonlinearities. The state and actuator boxes
+are adapted to the ellipsoid produced by the Q-form synthesis.
+
+The operating-point construction, fault-on networks, and interval certificate belong to the companion manuscript
+\cite{singhcompanion}. We use the same equilibrium, controller, actuator limits, and single bus-fault comparison here.
+This paper does not change the plant model or claim a new full-order proof. The full-order latency checks remain
+simulation checks outside the classical certificate.
+
+\section{Sector-cone certificate}
+\subsection{Lur'e sector decomposition}
+For each line coupling and droop, write the channel nonlinearity as a slope term plus a sector residual. On the
+certificate box, the residual obeys a scalar sector inequality. The droop limiter is included in that sector, so the
+certificate does not assume that every actuator stays in its linear region.
+
+The learned residual is treated as an additional vector nonlinearity. Its admissible set is the cone
+\begin{equation}
+ \mathcal C_\gamma=\{(e,\phi):\phi^\top\phi\leq\gamma^2e^\top e\}.
+ \label{eq:cone}
+\end{equation}
+Adding the corresponding S-procedure multiplier to the sector LMI leaves a quadratic feasibility problem for a fixed
+$\gamma$. The Q-form is the congruent form used in the companion work:
+\begin{equation}
+ \begin{bmatrix}
+ AQ+QA^\top+\beta Q & BT+QC^\top\mathcal K\\
+ \star & -2T
+ \end{bmatrix}\preceq0.
+ \label{eq:qform}
+\end{equation}
+The residual channel adds one block for the cone constraint in (\ref{eq:cone}). The containment constraints keep the
+line-channel and saturation inputs inside the same sector boxes.
+
+\subsection{The certified cone}
+\begin{theorem}[Sector-cone certificate]
+Assume the stored quadratic matrix, sector multipliers, cone multiplier, and channel boxes satisfy the augmented
+Q-form LMI and all containment inequalities. If the LMI and containment matrices pass interval Cholesky checks, then
+the ellipsoid defined by the quadratic matrix is forward invariant for every residual in $\mathcal C_\gamma$ and the
+same decrease inequality holds for the lossy saturating model.
+\end{theorem}
+
+We use this theorem as the residual extension of the companion certificate. The largest reported cone radius is
+$\gamma=\NgammaProved{}$. Its interval verification passed \NgammaPivots{} pivots, after \NgammaSteps{} adaptive
+cone-search steps, with $\log\det(P^{-1})=\NgammaLogdet{}$. The claim is robust to the particular neural weights:
+the certificate quantifies over every function in the cone, not only over the trained network.
+
+\subsection{Lipschitz normalization}
+Let $N$ be a tanh multilayer perceptron and let $W_\ell$ denote its weight matrices. We use
+\begin{equation}
+ \phi(e)=\gamma\frac{N(e)-N(0)}{\prod_\ell\lVert W_\ell\rVert_2}.
+ \label{eq:normalization}
+\end{equation}
+The tanh nonlinearity is nonexpansive, so the product of spectral norms bounds the Lipschitz constant of $N$. The
+normalization therefore gives $\|\phi(e)\|\leq\gamma\|e\|$ for every state, including states not present in the
+training set. This is the key distinction between the cone result and a rollout-only safety check.
+
+\section{Residual architecture and training inside the cone}
+The trained residual uses \NresLayers{} layers with hidden width \NresHidden{}. Its output is centered at the
+equilibrium and divided by the product of the layer spectral norms, then scaled to the fixed cone radius
+$\gamma=\NresGamma{}$. The sector certificate is held fixed while the residual is trained.
+
+Training states are fault-on clearing states for the existing bus-fault set, including states just inside and just
+outside the wide-area controller's simulated clearing boundary. The objective is a post-fault recovery loss that
+weights angle and frequency error and penalizes divergence. This objective is a performance objective, not a proof
+condition. The trained run used \NresEpochs{} epochs, and the final weights were evaluated with the same exact
+spectral-normalization construction used in (\ref{eq:normalization}).
+
+The architecture and its normalization are not a new certificate search. The cone certificate is fixed first, and
+training can only choose a function within the certified class. In particular, the network cannot enlarge the cone by
+overfitting the fault set.
+
+\section{Results on the existing \NnState{}-state system}
+\subsection{Cone radius and bus-fault residual}
+The interval result certifies the residual class through $\gamma=\NgammaProved{}$. The trained network uses
+$\gamma=\NresGamma{}$, which is strictly inside that certified radius. On the existing bus-fault evaluation, the
+residual makes the simulated CCT longer on \NresLonger{} faults and shorter on \NresShorter{} faults out of
+\Nnbus{}. The improvement range on the faults that improve is \NresLo{} to \NresHi{} ms. The minimum residual CCT
+in this evaluation is \NresSimMin{} ms. These are simulations, while the cone statement is the formal result.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figs/residual_gain.pdf}
+ \caption{Existing bus-fault evaluation. Each bar is the simulated residual CCT minus the corresponding wide-area
+ baseline CCT, computed from the stored result JSON. Positive bars are gains; the cone certificate does not imply that
+ every bar must be positive.}
+ \label{fig:residual}
+\end{figure}
+
+The measured gain is modest. Single bus faults already push the linear wide-area controller into actuator saturation,
+so the residual has little unsaturated control authority left. The correct interpretation is therefore that the cone
+successfully certifies a learned interconnection, while this particular residual and information pattern do not
+deliver a large performance gain.
+
+\subsection{Decentralized learning and monolithic Lyapunov routes}
+The decentralized learned-policy route does not beat droop in this information regime. In the existing analysis, one
+trained policy has zero slope on one side of nominal frequency for \NnnZero{} of \NnMach{} generators, and the
+sign-aware certificate is \NsignStatus{} already at $\beta=\NsignBeta{}$. This is an information limitation, not a
+claim that all neural policies are ineffective.
+
+Monolithic neural Lyapunov functions were also investigated in lower-dimensional slices. Their verification records
+do not provide a full-state \Ngrid{} certificate and are not used as this paper's results. The sector cone avoids asking a
+single learned scalar function to explain the entire high-dimensional nonlinear flow.
+
+\subsection{Latency boundary}
+The cone is a state-feedback certificate and does not certify stale measurements. The exact lifted small-signal
+latency calculation gives a certified staleness margin of only \NconeMs{} ms for the wide-area signal. A separate
+full-order PMU simulation sweep, at \NpmuHz{} Hz reporting, gives worst-bus CCT values of \NknZero{}, \NknFifty{},
+\NknHundred{}, and \NknOneFifty{} ms in the ordered latency cases in the stored summary. The corresponding safety
+checks at the proved exit times pass for \NknSafeZero{}/\NknSafeNZero{}, \NknSafeFifty{}/\NknSafeNFifty{},
+\NknSafeHundred{}/\NknSafeNHundred{}, and \NknSafeOneFifty{}/\NknSafeNOneFifty{} cases. These are simulated
+latency results and do not extend the sector-cone theorem.
+
+The step-refinement record changes the droop worst-bus CCT by at most \NdtDropMax{} ms and the $K_{\NwaKmax{}}$ value by
+\NdtKSixtyMin{} to \NdtKSixtyMax{} ms. This supports treating the latency sweep as a numerical full-order check,
+not as a proof of delayed closed-loop stability.
+
+The later stress-test residual evaluation is \Npending{} because its evaluation kernel failed. No N--one trip,
+load-step, or low-inertia residual number from that run is included here.
+
+\section{Where the residual can still win}
+The global cone is deliberately conservative. It certifies every admissible residual on one fixed set, but it ignores
+which topology, operating point, or sector cell generated the state. The next experiments are designed to add that
+information without presenting an unrun result as evidence.
+
+\begin{table}[t]
+\centering
+\caption{Planned residual experiments. Every entry is explicitly \textbf{pending} and has no quantitative result in
+this paper.}
+\label{tab:planned}
+\begin{tabular}{@{}p{0.39\columnwidth}p{0.18\columnwidth}p{0.31\columnwidth}@{}}
+\toprule
+candidate & status & purpose\\
+\midrule
+Piecewise sector-bounded residual & \Npending{} & use a local cone in each sector cell\\
+Topology-conditioned $\phi(e,Y_{\rm bus})$ on N--two trips & \Npending{} & adapt to post-trip coupling\\
+Topology-conditioned residual at the planned low-inertia value & \Npending{} & test inertia stress\\
+Local CROWN or IBP bounds inside the certified ellipsoid & \Npending{} & tighten the trained-weight bound\\
+Robotics transfer & \Npending{} & test whether the interface generalizes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Piecewise sectors are the most direct extension. They can preserve the same LMI structure while replacing a single
+global residual radius by several local radii, provided transitions are handled soundly. A topology-conditioned
+residual could receive a bus-admittance representation and select a residual appropriate to a post-trip network. The
+requested N--two line-trip study and the requested lower-inertia value have not been run.
+
+Local CROWN or IBP propagation on the trained weights may tighten the global Lipschitz bound inside the certified
+ellipsoid. Such a bound would be useful only if it is integrated with the sector containment proof. It is not a
+result here. The robotics row is a separate transfer question and is outside the present power-system evidence.
+
+\section{Limitations and open problems}
+The theorem covers the classical lossy swing model and the residual class defined by the global cone. Full-order
+machine and PMU checks are simulations outside the theorem. The residual performance result uses single bus faults,
+and the later stress-test residual evaluation remains \Npending{}. The cone does not include communication delay,
+packet loss, jitter, or topology changes.
+
+The negative decentralized result is specific to local-frequency information and the tested policy family. It does not
+rule out topology-conditioned or wide-area learned controllers. Likewise, the modest residual gain does not rule out a
+better training objective or a piecewise sector construction. N--two trips, the planned lower-inertia case, local
+CROWN or IBP tightening, and robotics are open problems rather than missing claims hidden in the present results.
+
+\section{Conclusion}
+The sector cone supplies a clean contract between formal control and learning. On the full \NnState{}-state lossy \Ngrid{}
+system, interval verification certifies a residual class through $\gamma=\NgammaProved{}$. A spectral-normalized
+network trained at $\gamma=\NresGamma{}$ satisfies that contract exactly, but its existing bus-fault performance
+improvement is only \NresLo{} to \NresHi{} ms. This is a useful safety result and a clear performance diagnosis.
+The next opportunity is to replace the global cone with topology- and sector-aware bounds while retaining a proof that
+survives the full grid.
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+\end{document}
