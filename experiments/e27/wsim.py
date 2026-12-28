@@ -7,7 +7,9 @@ RK4 at 1 ms. Tw = 0 means no washout (u = sat(c w + y)).
 Stability after clearing: simulate on the post-event system; without washout 20 s and max |e~| < 1e-3 (E16/E22
 criterion); with washout 40 s and max |e~| < 1e-2, because the washout leaves a slow mode (about 0.06 /s at Tw = 5 s,
 measured: a 600 MW step reaches |e~| = 1e-3 only after about 40 s). Losses of synchronism blow up, so this is not
-sensitive to the tolerance.
+sensitive to the tolerance. With washout, a case that is still in the slow linear tail at 40 s (max |e~| < 0.05 and the
+augmented deviation norm shrank by at least 10% over the last 10 s) also counts as stable: the full-gain K60 with
+washout decays at only about 0.03 /s (a 300 MW step at bus 16 is at |e~| = 0.016 at 40 s and 0.0025 at 120 s).
 """
 import os, sys
 import numpy as np
@@ -118,14 +120,20 @@ def stable(st, c, post, ref, eq, horizon=None, tol=None, chunk=500):
     Early exits (checked every 0.5 s): a case is unstable once a relative angle deviation exceeds 10 rad (pole slip) or
     the state is non-finite, and stable once max |e~| < tol / 10 (and, with washout, |z~| < tol / 10): both settled."""
     horizon = (40.0 if c.wash else 20.0) if horizon is None else horizon; tol = (1e-2 if c.wash else 1e-3) if tol is None else tol
+    # the 10 s look-back point must fall on a chunk boundary
+    assert int(10.0 / DT) % chunk == 0 and int(horizon / DT) % chunk == 0
     st = st.take(np.arange(len(st.X))); B = len(st.X); res = np.zeros(B, bool); act = np.arange(B); steps = int(horizon / DT)
-    done = 0
+    done = 0; n10 = np.full(B, np.inf)
     while done < steps and len(act):
         m = min(chunk, steps - done); sub = st.take(act); advance(sub, c, post, ref, m); done += m
         x = aug_dev(sub.X, sub.z, c, ref, eq, c.K); ed = np.nan_to_num(np.abs(x[:, :k]), nan=99.0)
         bad = (ed[:, :n - 1].max(1) > 10.0) | ~np.isfinite(sub.X).all(1)
         good = np.nan_to_num(np.abs(x), nan=99.0).max(1) < tol / 10
-        if done >= steps: good = ed.max(1) < tol
+        nrm = np.nan_to_num(np.linalg.norm(x, axis=1), nan=1e9)
+        if done == steps - int(10.0 / DT): n10[act] = nrm
+        if done >= steps:
+            # settled, or (washout) still in the slow linear tail: small and shrinking by >= 10% over the last 10 s
+            good = (ed.max(1) < tol) | (c.wash & (ed.max(1) < 0.05) & (nrm < 0.9 * n10[act]))
         res[act[good & ~bad]] = True
         keep = ~(bad | good)
         st.X[act], st.z[act] = sub.X, sub.z

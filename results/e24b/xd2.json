@@ -1,0 +1,6981 @@
+{
+ "buses": [
+  30,
+  33,
+  34,
+  38
+ ],
+ "variants": [
+  "base",
+  "dt240",
+  "dt480",
+  "dt480_tight",
+  "nofix",
+  "nofix_dt480",
+  "ra0",
+  "tight",
+  "xd2_0.5",
+  "xd2_0.6",
+  "xd2_0.75",
+  "xd2_0.9"
+ ],
+ "table": {
+  "34": {
+   "base": {
+    "andes_cct_s": 0.0161,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.0983937499999996,
+     "worst_spread_deg": 198.3442899918444,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -185.6606004260123,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 15.941706285082077,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 81.00770025311445,
+      "stator_loss_share_of_te": 0.9995259037880968,
+      "speed_dev_end_of_fault_hz": -8.079008093905902,
+      "speed_dev_min_hz": -8.079008093905902,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.097,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0177,
+     "fail_mode": "angle>180",
+     "worst_t": 1.2079119446321385,
+     "worst_spread_deg": 182.24284956821623,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -163.82879382196393,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 20.473127285735206,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 104.04315612535117,
+      "stator_loss_share_of_te": 0.9996129768531296,
+      "speed_dev_end_of_fault_hz": -2.902531918098188,
+      "speed_dev_min_hz": -2.902531918098188,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.244,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt240": {
+    "andes_cct_s": 0.2684,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 131.45325458365153,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 157.92097852975277,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.7408212638365,
+     "t_reached": 1.3111448387968454
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.278558333333333,
+     "worst_spread_deg": 157.92097852975277,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -136.29570651627438,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 2.5057852550754247,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 12.73075674432388,
+      "stator_loss_share_of_te": 0.9993392027040507,
+      "speed_dev_end_of_fault_hz": -1.1523899875342658,
+      "speed_dev_min_hz": -2.3039119987891077,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.036,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2698,
+     "fail_mode": "angle>180",
+     "worst_t": 1.3275885416666666,
+     "worst_spread_deg": 180.02167081974008,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -147.45749108287214,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 1.8103451987109522,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 9.197543744409078,
+      "stator_loss_share_of_te": 0.9993394259951712,
+      "speed_dev_end_of_fault_hz": -0.4694355052766097,
+      "speed_dev_min_hz": -2.3039119987891077,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.265,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480": {
+    "andes_cct_s": 0.33,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 74.60520102892939,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 92.72268730499162,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.09108261565962,
+     "t_reached": 1.502377332147918
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5557458333333516,
+     "worst_spread_deg": 92.72268730499162,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 26.084555872682245,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.7819002122584561,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 3.9699662992264133,
+      "stator_loss_share_of_te": 0.9987068832153122,
+      "speed_dev_end_of_fault_hz": 0.45955411943276125,
+      "speed_dev_min_hz": -0.5949981546026395,
+      "speed_dev_max_hz": 0.45955411943276125,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.011,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.3314,
+     "fail_mode": "angle>180",
+     "worst_t": 3.277229166666627,
+     "worst_spread_deg": 180.0304497983176,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 118.34155497592918,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.4558321653182071,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 2.3144168213920295,
+      "stator_loss_share_of_te": 0.9987094602197923,
+      "speed_dev_end_of_fault_hz": 1.1534177110683075,
+      "speed_dev_min_hz": -0.5949981546026395,
+      "speed_dev_max_hz": 1.1534177110683075,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.696,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "tight": {
+    "andes_cct_s": 0.0161,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 184.6219258206231,
+     "t_reached": 1.094856432265625
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 184.6219258206231,
+     "t_reached": 1.094856432265625
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 184.6219258206231,
+     "t_reached": 1.094856432265625
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.094856432265625,
+     "worst_spread_deg": 184.6219258206231,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -172.43308803697866,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 15.657178749868544,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 79.57238967036125,
+      "stator_loss_share_of_te": 0.9996579980914096,
+      "speed_dev_end_of_fault_hz": -7.682846824599583,
+      "speed_dev_min_hz": -7.682846824599583,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.097,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0177,
+     "fail_mode": "angle>180",
+     "worst_t": 1.2071270890022887,
+     "worst_spread_deg": 180.36433130596237,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -162.1141565763931,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 20.473127285690275,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 104.04315612509518,
+      "stator_loss_share_of_te": 0.999612976852864,
+      "speed_dev_end_of_fault_hz": -2.9025319180989273,
+      "speed_dev_min_hz": -2.9025319180989273,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.209,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480_tight": {
+    "andes_cct_s": 0.3274,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 74.67955897229281,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 93.384897319333,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.59067715241437,
+     "t_reached": 1.4988143491367425
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.551360937500018,
+     "worst_spread_deg": 93.384897319333,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 26.668682406039323,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.5782151777057392,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 2.936497550027096,
+      "stator_loss_share_of_te": 0.9989476038697155,
+      "speed_dev_end_of_fault_hz": 0.46993779159811844,
+      "speed_dev_min_hz": -0.5859667752261633,
+      "speed_dev_max_hz": 0.46993779159811844,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.015,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.3287,
+     "fail_mode": "angle>180",
+     "worst_t": 3.0281687269428454,
+     "worst_spread_deg": 180.22068065079688,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 119.19075680618799,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.37937742086582243,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 1.9266930852725994,
+      "stator_loss_share_of_te": 0.9989496821938396,
+      "speed_dev_end_of_fault_hz": 1.1498466399359852,
+      "speed_dev_min_hz": -0.5859667752261633,
+      "speed_dev_max_hz": 1.1498466399359852,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.679,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix": {
+    "andes_cct_s": 0.0161,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 198.3442899918444,
+     "t_reached": 1.0983937499999996
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.0983937499999996,
+     "worst_spread_deg": 198.3442899918444,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -185.6606004260123,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 15.941706285082077,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 81.00770025311445,
+      "stator_loss_share_of_te": 0.9995259037880968,
+      "speed_dev_end_of_fault_hz": -8.079008093905902,
+      "speed_dev_min_hz": -8.079008093905902,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.097,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0177,
+     "fail_mode": "angle>180",
+     "worst_t": 1.2141998720460265,
+     "worst_spread_deg": 181.70108289366766,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": -154.5161302519849,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 20.473127285735206,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 104.04315612535117,
+      "stator_loss_share_of_te": 0.9996129768531296,
+      "speed_dev_end_of_fault_hz": -2.902531918098188,
+      "speed_dev_min_hz": -2.902531918098188,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.122,
+       0.224,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix_dt480": {
+    "andes_cct_s": 0.0548,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 180.22079763460258,
+     "t_reached": 1.5019628048048532
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": false,
+     "fail_mode": "solver_stop",
+     "spurious_clear": false,
+     "max_spread_deg": 71.5424064961799,
+     "t_reached": 1.187
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.09108261565962,
+     "t_reached": 1.502377332147918
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.187,
+     "worst_spread_deg": 71.5424064961799,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": 13.758221919571115,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.7819002122584561,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 3.9699662992264133,
+      "stator_loss_share_of_te": 0.9987068832153122,
+      "speed_dev_end_of_fault_hz": 0.45955411943276125,
+      "speed_dev_min_hz": -0.5949981546026395,
+      "speed_dev_max_hz": 0.45955411943276125,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.166,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0564,
+     "fail_mode": "angle>180",
+     "worst_t": 1.3936780581343133,
+     "worst_spread_deg": 180.40890962451581,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": 108.68356541777638,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 2.496589512062948,
+      "te_max_over_tm0": 36.276888805398634,
+      "I_peak_pu_sysbase": 1145.9332997833362,
+      "stator_loss_mean_pu": 12.675975584029995,
+      "stator_loss_share_of_te": 0.9987040390435642,
+      "speed_dev_end_of_fault_hz": -0.3359248275524962,
+      "speed_dev_min_hz": -0.5949981546026395,
+      "speed_dev_max_hz": -0.010346788549175923,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.228,
+       0.311,
+       0.215,
+       0.218,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ra0": {
+    "andes_cct_s": 0.1977,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 100.2879404027291,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 160.0176764277847,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.61756374261952,
+     "t_reached": 1.3718607409403198
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5848990100961446,
+     "worst_spread_deg": 160.0176764277847,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 87.74113966332875,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.080000000000001,
+      "te_mean_over_tm0": 0.002784474594326991,
+      "te_max_over_tm0": 0.035557555309964475,
+      "I_peak_pu_sysbase": 1162.800683415847,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.9808487790270348,
+      "speed_dev_min_hz": 0.0002826966577629264,
+      "speed_dev_max_hz": 0.9808487790270348,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.056,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1991,
+     "fail_mode": "angle>180",
+     "worst_t": 2.4631531943587692,
+     "worst_spread_deg": 180.4096838152351,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 119.5872255785238,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.080000000000001,
+      "te_mean_over_tm0": 0.0025369657414919824,
+      "te_max_over_tm0": 0.035557555309964475,
+      "I_peak_pu_sysbase": 1162.800683415847,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 1.0339404650900574,
+      "speed_dev_min_hz": 0.0002826966577629264,
+      "speed_dev_max_hz": 1.0339404650900574,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.000571,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.622,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.5": {
+    "andes_cct_s": 0.1991,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 100.58739851718576,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 157.97524532972042,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.95958754882133,
+     "t_reached": 1.3747882888365184
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5779333333333319,
+     "worst_spread_deg": 157.97524532972042,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 86.00971959722372,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.005578862056105479,
+      "te_max_over_tm0": 0.010863851525631789,
+      "I_peak_pu_sysbase": 17.642990877704943,
+      "stator_loss_mean_pu": 0.015350396527739986,
+      "stator_loss_share_of_te": 0.5412233554708936,
+      "speed_dev_end_of_fault_hz": 0.9799471896264444,
+      "speed_dev_min_hz": 0.0002901154545531526,
+      "speed_dev_max_hz": 0.9799471896264444,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.066,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.044,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2004,
+     "fail_mode": "angle>180",
+     "worst_t": 2.2734166666666624,
+     "worst_spread_deg": 180.45126764007102,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 115.42889732068868,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.005566805017564254,
+      "te_max_over_tm0": 0.010863851525631789,
+      "I_peak_pu_sysbase": 17.642990877704943,
+      "stator_loss_mean_pu": 0.01519753914265169,
+      "stator_loss_share_of_te": 0.5369944716331815,
+      "speed_dev_end_of_fault_hz": 1.038314290044715,
+      "speed_dev_min_hz": 0.0002901154545531526,
+      "speed_dev_max_hz": 1.038314290044715,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.066,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.566,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.6": {
+    "andes_cct_s": 0.1991,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 100.44441206766463,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 157.2463172446644,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.90036346438205,
+     "t_reached": 1.3747882888365184
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5695999999999986,
+     "worst_spread_deg": 157.2463172446644,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 85.39148958764663,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.005407912565939384,
+      "te_max_over_tm0": 0.008564223596236311,
+      "I_peak_pu_sysbase": 15.22903879548271,
+      "stator_loss_mean_pu": 0.014501378162795075,
+      "stator_loss_share_of_te": 0.5274510615646081,
+      "speed_dev_end_of_fault_hz": 0.9800736270171617,
+      "speed_dev_min_hz": 0.000290789685770676,
+      "speed_dev_max_hz": 0.9800736270171617,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0792,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.04,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2004,
+     "fail_mode": "angle>180",
+     "worst_t": 2.6317499999999945,
+     "worst_spread_deg": 181.04560969130662,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 116.66534295814363,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214766,
+      "te_mean_over_tm0": 0.005400940097177796,
+      "te_max_over_tm0": 0.008564223596236311,
+      "I_peak_pu_sysbase": 15.22903879548271,
+      "stator_loss_mean_pu": 0.014377634108154359,
+      "stator_loss_share_of_te": 0.5236252982874509,
+      "speed_dev_end_of_fault_hz": 1.0384396618778036,
+      "speed_dev_min_hz": 0.000290789685770676,
+      "speed_dev_max_hz": 1.0384396618778036,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0792,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.618,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.75": {
+    "andes_cct_s": 0.2004,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 100.1141732050847,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 155.99360593143163,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.79940773200312,
+     "t_reached": 1.3747882888365184
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5612666666666652,
+     "worst_spread_deg": 155.99360593143163,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 84.26375819398254,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214767,
+      "te_mean_over_tm0": 0.005207482650845348,
+      "te_max_over_tm0": 0.006605528998455891,
+      "I_peak_pu_sysbase": 12.85852556302134,
+      "stator_loss_mean_pu": 0.013526065541705774,
+      "stator_loss_share_of_te": 0.5109121253575766,
+      "speed_dev_end_of_fault_hz": 0.9802351818149813,
+      "speed_dev_min_hz": 0.0002913637240142819,
+      "speed_dev_max_hz": 0.9802351818149813,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.099,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.038,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2017,
+     "fail_mode": "angle>180",
+     "worst_t": 2.5397166666666613,
+     "worst_spread_deg": 180.73438436972108,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 117.48018037601024,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214767,
+      "te_mean_over_tm0": 0.005206006120787041,
+      "te_max_over_tm0": 0.006605528998455891,
+      "I_peak_pu_sysbase": 12.85852556302134,
+      "stator_loss_mean_pu": 0.013434826729985016,
+      "stator_loss_share_of_te": 0.5076097430455092,
+      "speed_dev_end_of_fault_hz": 1.0441744512958007,
+      "speed_dev_min_hz": 0.0002913637240142819,
+      "speed_dev_max_hz": 1.0441744512958007,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.099,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.598,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.9": {
+    "andes_cct_s": 0.2017,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.10300000000000001,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 99.7772763962475,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.187,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 154.62286395854136,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.529,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.4417598154287,
+     "t_reached": 1.3743716221698516
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5612666666666652,
+     "worst_spread_deg": 154.62286395854136,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 82.9247902422681,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214765,
+      "te_mean_over_tm0": 0.0050431669224475515,
+      "te_max_over_tm0": 0.00548714758648563,
+      "I_peak_pu_sysbase": 11.317115052221371,
+      "stator_loss_mean_pu": 0.012757236895654403,
+      "stator_loss_share_of_te": 0.497571883233454,
+      "speed_dev_end_of_fault_hz": 0.9803766164025163,
+      "speed_dev_min_hz": 0.0002916912593065035,
+      "speed_dev_max_hz": 0.9803766164025163,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.11880000000000002,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.036,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2031,
+     "fail_mode": "angle>180",
+     "worst_t": 2.531533333333328,
+     "worst_spread_deg": 181.3502494873119,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 117.86188925278526,
+     "faulted_machine": {
+      "machine": 5,
+      "tm0_pu": 5.083905227214765,
+      "te_mean_over_tm0": 0.0050484515034644245,
+      "te_max_over_tm0": 0.00548714758648563,
+      "I_peak_pu_sysbase": 11.317115052221371,
+      "stator_loss_mean_pu": 0.012634411762979008,
+      "stator_loss_share_of_te": 0.4922654913532436,
+      "speed_dev_end_of_fault_hz": 1.050301170753154,
+      "speed_dev_min_hz": 0.0002916912593065035,
+      "speed_dev_max_hz": 1.050301170753154,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.11880000000000002,
+      "xl_pu_sysbase": 0.054000000000000006
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.595,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "33": {
+   "base": {
+    "andes_cct_s": 0.0171,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 180.60470588754694,
+     "t_reached": 1.1858357011601801
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.87997923185847,
+     "t_reached": 1.1941623157630017
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.91211920842545,
+     "t_reached": 1.1915173110050696
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.1941623157630017,
+     "worst_spread_deg": 181.87997923185847,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": -154.35427959006023,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 3.442551950171907,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 21.770420802365418,
+      "stator_loss_share_of_te": 0.9991689972341157,
+      "speed_dev_end_of_fault_hz": -2.09402742478741,
+      "speed_dev_min_hz": -2.8273457863189333,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.203,
+       0.196,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0184,
+     "fail_mode": "angle>180",
+     "worst_t": 1.5234604166666645,
+     "worst_spread_deg": 182.02548326940953,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 109.39963204326736,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 12.947287453554408,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 81.77501109593791,
+      "stator_loss_share_of_te": 0.9979170678472817,
+      "speed_dev_end_of_fault_hz": -2.125160304802305,
+      "speed_dev_min_hz": -2.125503548138985,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5,
+       6
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.351,
+       0.346,
+       0.074,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt240": {
+    "andes_cct_s": 0.3169,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 78.44678208445792,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 98.28901304307588,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.13819443757234,
+     "t_reached": 1.5118916666666664
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.4623916666666654,
+     "worst_spread_deg": 98.28901304307588,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 30.86612730564881,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 1.2943319984170931,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 8.17196875728081,
+      "stator_loss_share_of_te": 0.9975476246500231,
+      "speed_dev_end_of_fault_hz": 0.17267345423221503,
+      "speed_dev_min_hz": -0.7620786371790045,
+      "speed_dev_max_hz": 0.17267345423221503,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.01,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.3181,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7638249999999984,
+     "worst_spread_deg": 180.00347148672455,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 97.66298763374002,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.6478954755630212,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 4.090728515286584,
+      "stator_loss_share_of_te": 0.9975813932011853,
+      "speed_dev_end_of_fault_hz": 1.1615733353210844,
+      "speed_dev_min_hz": -0.7620786371790045,
+      "speed_dev_max_hz": 1.1615733353210844,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.203,
+       0.43,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480": {
+    "andes_cct_s": 0.2536,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 85.81560248344037,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 110.7010236061733,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.0718983857522,
+     "t_reached": 1.3971491927083524
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.512600000000018,
+     "worst_spread_deg": 110.7010236061733,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 40.48435997556852,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.520907419094761,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 3.27394399383078,
+      "stator_loss_share_of_te": 0.9930322019854476,
+      "speed_dev_end_of_fault_hz": 0.6767140912940484,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 0.6767140912940484,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.01,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2548,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7486500000000245,
+     "worst_spread_deg": 180.01709628309462,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.7697932320187,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.32182800916713755,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 2.011533530107634,
+      "stator_loss_share_of_te": 0.9875431175746388,
+      "speed_dev_end_of_fault_hz": 1.2321040193021693,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 1.2321040193021693,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.173,
+       0.424,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "tight": {
+    "andes_cct_s": 0.0761,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.05756740416686,
+     "t_reached": 1.7019431792334823
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.36815992943218,
+     "t_reached": 1.2004824580621558
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.0130409938888,
+     "t_reached": 1.1984740029591563
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.2004824580621558,
+     "worst_spread_deg": 180.36815992943218,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": -151.918123114642,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.9466600540637125,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 5.985211617852296,
+      "stator_loss_share_of_te": 0.9989369730723023,
+      "speed_dev_end_of_fault_hz": -1.9817444177864152,
+      "speed_dev_min_hz": -2.7842593225535306,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.443,
+       0.438,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0774,
+     "fail_mode": "solver_stop",
+     "worst_t": 1.0772949141129382,
+     "worst_spread_deg": 75.18285364286045,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": -63.031580519106015,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 5.561844548695836,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 35.16369383312834,
+      "stator_loss_share_of_te": 0.9989143977827493,
+      "speed_dev_end_of_fault_hz": -2.6115336019073454,
+      "speed_dev_min_hz": -2.7842593225535306,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.096,
+       0.089,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480_tight": {
+    "andes_cct_s": 0.2536,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 85.82532922935152,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 110.71382144115208,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.27456455961155,
+     "t_reached": 1.397470542303168
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5124958333333511,
+     "worst_spread_deg": 110.71382144115208,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 40.49708232601167,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.5081214042259711,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 3.1932767261667494,
+      "stator_loss_share_of_te": 0.9929370023612548,
+      "speed_dev_end_of_fault_hz": 0.6767140093754831,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 0.6767140093754831,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.01,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2548,
+     "fail_mode": "angle>180",
+     "worst_t": 1.746765104166689,
+     "worst_spread_deg": 180.00592316267122,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.7736853738019,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.3172086030048388,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 1.9824660448066258,
+      "stator_loss_share_of_te": 0.9874461694673251,
+      "speed_dev_end_of_fault_hz": 1.232104247615431,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 1.232104247615431,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.175,
+       0.426,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix": {
+    "andes_cct_s": 0.0328,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 185.23879389770767,
+     "t_reached": 1.1910435951979164
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.78450990883385,
+     "t_reached": 1.1954198630447213
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.91211920842545,
+     "t_reached": 1.1915173110050696
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.1954198630447213,
+     "worst_spread_deg": 182.78450990883385,
+     "farthest_machine": 4,
+     "farthest_machine_bus": 33,
+     "farthest_dev_from_prefault_deg": -155.0246959930168,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 3.442551950171907,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 21.770420802365418,
+      "stator_loss_share_of_te": 0.9991689972341157,
+      "speed_dev_end_of_fault_hz": -2.09402742478741,
+      "speed_dev_min_hz": -2.8273457863189333,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.213,
+       0.206,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0341,
+     "fail_mode": "angle>180",
+     "worst_t": 8.109035720981932,
+     "worst_spread_deg": 180.24636156592862,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 114.31661628445481,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 10.5610934735191,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 66.7653296798006,
+      "stator_loss_share_of_te": 0.9988372735552068,
+      "speed_dev_end_of_fault_hz": -2.7063270007951834,
+      "speed_dev_min_hz": -2.7070707194354093,
+      "speed_dev_max_hz": -0.011089220532214394,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.877,
+       0.033,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.759,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix_dt480": {
+    "andes_cct_s": 0.2536,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 85.8324977438278,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 110.72239952038018,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.0718983857522,
+     "t_reached": 1.3971491927083524
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.512600000000018,
+     "worst_spread_deg": 110.72239952038018,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 40.501963686233026,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.520907419094761,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 3.27394399383078,
+      "stator_loss_share_of_te": 0.9930322019854476,
+      "speed_dev_end_of_fault_hz": 0.6767140912940484,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 0.6767140912940484,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.01,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2548,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7464625000000242,
+     "worst_spread_deg": 180.0009478235945,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.76563784081004,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.32182800916713755,
+      "te_max_over_tm0": 34.406315284739684,
+      "I_peak_pu_sysbase": 987.9813924950423,
+      "stator_loss_mean_pu": 2.011533530107634,
+      "stator_loss_share_of_te": 0.9875431175746388,
+      "speed_dev_end_of_fault_hz": 1.2321040193021693,
+      "speed_dev_min_hz": -0.24309840723519383,
+      "speed_dev_max_hz": 1.2321040193021693,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.173,
+       0.423,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ra0": {
+    "andes_cct_s": 0.217,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 92.13393029741935,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 122.30904645937788,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 185.2121305271736,
+     "t_reached": 1.3554770833333318
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5500999999999985,
+     "worst_spread_deg": 122.30904645937788,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 49.68118280189567,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.320000000000002,
+      "te_mean_over_tm0": 0.0035717049720206625,
+      "te_max_over_tm0": 0.06028992613865225,
+      "I_peak_pu_sysbase": 1010.9832242404068,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.9248686604904499,
+      "speed_dev_min_hz": 0.00031148427709126736,
+      "speed_dev_max_hz": 0.9248686604904499,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.01,
+       0.025,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2182,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7262166666666647,
+     "worst_spread_deg": 180.26182480579294,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.64188807282986,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.320000000000002,
+      "te_mean_over_tm0": 0.0025864070487057345,
+      "te_max_over_tm0": 0.06028992613865225,
+      "I_peak_pu_sysbase": 1010.9832242404068,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 1.2786701375267562,
+      "speed_dev_min_hz": 0.00031148427709126736,
+      "speed_dev_max_hz": 1.2786701375267562,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0008030000000000001,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.165,
+       0.42,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.5": {
+    "andes_cct_s": 0.2219,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.60661603703849,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 119.79872982762059,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.9075181899637,
+     "t_reached": 1.3571833333333319
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5417666666666652,
+     "worst_spread_deg": 119.79872982762059,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 47.8441832874595,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.030074019665310196,
+      "te_max_over_tm0": 0.08132915275474371,
+      "I_peak_pu_sysbase": 46.915675979157285,
+      "stator_loss_mean_pu": 0.16656679935285035,
+      "stator_loss_share_of_te": 0.8750836920446924,
+      "speed_dev_end_of_fault_hz": 0.901371867948022,
+      "speed_dev_min_hz": 0.0003049521500786412,
+      "speed_dev_max_hz": 0.901371867948022,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0218,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.01,
+       0.022,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2231,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7306999999999981,
+     "worst_spread_deg": 180.28470520471006,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.8704413043958,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.02781955378323328,
+      "te_max_over_tm0": 0.08132915275474371,
+      "I_peak_pu_sysbase": 46.915675979157285,
+      "stator_loss_mean_pu": 0.1482096312875898,
+      "stator_loss_share_of_te": 0.8417418037237396,
+      "speed_dev_end_of_fault_hz": 1.2715681414544289,
+      "speed_dev_min_hz": 0.0003049521500786412,
+      "speed_dev_max_hz": 1.2715681414544289,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0218,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.16,
+       0.425,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.005,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.6": {
+    "andes_cct_s": 0.2219,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.31989810373908,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 119.52884156116959,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 183.05054093151577,
+     "t_reached": 1.3571833333333319
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5417666666666652,
+     "worst_spread_deg": 119.52884156116959,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 47.635265048233784,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395079,
+      "te_mean_over_tm0": 0.02763112131123588,
+      "te_max_over_tm0": 0.058341622494838874,
+      "I_peak_pu_sysbase": 39.481733368488094,
+      "stator_loss_mean_pu": 0.1511570892850227,
+      "stator_loss_share_of_te": 0.8643360757874137,
+      "speed_dev_end_of_fault_hz": 0.9031842788194044,
+      "speed_dev_min_hz": 0.00031258215101637177,
+      "speed_dev_max_hz": 0.9031842788194044,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.026160000000000003,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.02,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2231,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7311166666666649,
+     "worst_spread_deg": 180.02136371000438,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.62367684116451,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395079,
+      "te_mean_over_tm0": 0.025876670430748795,
+      "te_max_over_tm0": 0.058341622494838874,
+      "I_peak_pu_sysbase": 39.481733368488094,
+      "stator_loss_mean_pu": 0.1360482145597685,
+      "stator_loss_share_of_te": 0.8306863635311701,
+      "speed_dev_end_of_fault_hz": 1.2734741247829806,
+      "speed_dev_min_hz": 0.00031258215101637177,
+      "speed_dev_max_hz": 1.2734741247829806,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.026160000000000003,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.16,
+       0.425,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.005,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.75": {
+    "andes_cct_s": 0.2231,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 89.81163869674185,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 118.96535763336627,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 183.2203172063159,
+     "t_reached": 1.3571833333333319
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5417666666666652,
+     "worst_spread_deg": 118.96535763336627,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 47.18743242410187,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.32917888939508,
+      "te_mean_over_tm0": 0.02467190166306845,
+      "te_max_over_tm0": 0.0392796696957231,
+      "I_peak_pu_sysbase": 32.06469007084122,
+      "stator_loss_mean_pu": 0.13240359144138997,
+      "stator_loss_share_of_te": 0.8479100234820754,
+      "speed_dev_end_of_fault_hz": 0.9056052677510662,
+      "speed_dev_min_hz": 0.0003189082246413122,
+      "speed_dev_max_hz": 0.9056052677510662,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0327,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.018,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2243,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7239833333333314,
+     "worst_spread_deg": 180.4069921257705,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.90582161208975,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.32917888939508,
+      "te_mean_over_tm0": 0.023368283291513272,
+      "te_max_over_tm0": 0.0392796696957231,
+      "I_peak_pu_sysbase": 32.06469007084122,
+      "stator_loss_mean_pu": 0.11991584670295359,
+      "stator_loss_share_of_te": 0.8107788264035669,
+      "speed_dev_end_of_fault_hz": 1.2817255536475614,
+      "speed_dev_min_hz": 0.0003189082246413122,
+      "speed_dev_max_hz": 1.2817255536475614,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.0327,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.165,
+       0.425,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.005,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.9": {
+    "andes_cct_s": 0.2231,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.084,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 89.23932497228203,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 118.29855566696199,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.462,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 183.3509162147788,
+     "t_reached": 1.3571833333333319
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5334333333333319,
+     "worst_spread_deg": 118.29855566696199,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 46.6863345210485,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.022184495290158715,
+      "te_max_over_tm0": 0.028768973949386982,
+      "I_peak_pu_sysbase": 27.145141143698197,
+      "stator_loss_mean_pu": 0.11654016534417747,
+      "stator_loss_share_of_te": 0.8300011733982222,
+      "speed_dev_end_of_fault_hz": 0.9077878798592742,
+      "speed_dev_min_hz": 0.000322395330245584,
+      "speed_dev_max_hz": 0.9077878798592742,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.039240000000000004,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5,
+       7
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.015,
+       0.0,
+       0.002,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2243,
+     "fail_mode": "angle>180",
+     "worst_t": 1.7489833333333313,
+     "worst_spread_deg": 180.03638734073314,
+     "farthest_machine": 5,
+     "farthest_machine_bus": 34,
+     "farthest_dev_from_prefault_deg": 96.48932445729181,
+     "faulted_machine": {
+      "machine": 4,
+      "tm0_pu": 6.329178889395078,
+      "te_mean_over_tm0": 0.021359384666740436,
+      "te_max_over_tm0": 0.028768973949386982,
+      "I_peak_pu_sysbase": 27.145141143698197,
+      "stator_loss_mean_pu": 0.10728575618773177,
+      "stator_loss_share_of_te": 0.7936078566137177,
+      "speed_dev_end_of_fault_hz": 1.2841033650507372,
+      "speed_dev_min_hz": 0.000322395330245584,
+      "speed_dev_max_hz": 1.2841033650507372,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00022200000000000003,
+      "xd2_pu_sysbase": 0.039240000000000004,
+      "xl_pu_sysbase": 0.0295
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       4,
+       5,
+       7
+      ],
+      "machines_at_lower": [
+       4
+      ],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.158,
+       0.433,
+       0.0,
+       0.023,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.005,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "38": {
+   "base": {
+    "andes_cct_s": 0.0169,
+    "andes_capped": false,
+    "non_monotone": true,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 184.26366654923316,
+     "t_reached": 1.5935692212499968
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 185.99893596910812,
+     "t_reached": 1.5945782854233799
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 134.62091421929986,
+     "t_reached": 21.0
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5945782854233799,
+     "worst_spread_deg": 185.99893596910812,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 106.71640333539362,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 1.843667273799683,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 15.316112839766879,
+      "stator_loss_share_of_te": 0.9985323675866892,
+      "speed_dev_end_of_fault_hz": -0.530375794253557,
+      "speed_dev_min_hz": -1.2250421128658195,
+      "speed_dev_max_hz": -0.0068057740970584035,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.395,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0182,
+     "fail_mode": "angle>180",
+     "worst_t": 1.520339575920894,
+     "worst_spread_deg": 180.85974892669398,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.53674871213326,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 6.542912493660263,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 54.336488166858906,
+      "stator_loss_share_of_te": 0.9981977592841621,
+      "speed_dev_end_of_fault_hz": -1.0778790908685343,
+      "speed_dev_min_hz": -1.0785379706027398,
+      "speed_dev_max_hz": -0.0068057740970584035,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.376,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt240": {
+    "andes_cct_s": 0.1856,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 84.72336293161887,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 109.68422949475016,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.51766697139522,
+     "t_reached": 1.3797249999999999
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.4524919250592827,
+     "worst_spread_deg": 109.68422949475016,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 38.54433813642988,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.6951573814938975,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 5.774146047495297,
+      "stator_loss_share_of_te": 0.9983912413917707,
+      "speed_dev_end_of_fault_hz": 0.5221373513096284,
+      "speed_dev_min_hz": -0.3441668149645438,
+      "speed_dev_max_hz": 0.5221373513096284,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.009,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1872,
+     "fail_mode": "angle>180",
+     "worst_t": 2.053758333333333,
+     "worst_spread_deg": 180.10627371323406,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.41199777356326,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.4852599149165936,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 4.030740209564569,
+      "stator_loss_share_of_te": 0.9984044928259733,
+      "speed_dev_end_of_fault_hz": 0.8858597983554883,
+      "speed_dev_min_hz": -0.3441668149645438,
+      "speed_dev_max_hz": 0.8858597983554883,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.462,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480": {
+    "andes_cct_s": 0.1478,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 101.87565320326252,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 138.2913264419494,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.67273790056376,
+     "t_reached": 1.338266666666667
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5132458333333523,
+     "worst_spread_deg": 138.2913264419494,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 64.28157766559539,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.32650549063945977,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.7083378403094924,
+      "stator_loss_share_of_te": 0.9970305950171602,
+      "speed_dev_end_of_fault_hz": 0.7551976035830466,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.7551976035830466,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.017,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1494,
+     "fail_mode": "angle>180",
+     "worst_t": 2.109812500000036,
+     "worst_spread_deg": 180.0641621793075,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.83853454077577,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.29264051395095325,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.4274658720848943,
+      "stator_loss_share_of_te": 0.9970451347085472,
+      "speed_dev_end_of_fault_hz": 0.8670062811028156,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.8670062811028156,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.477,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "tight": {
+    "andes_cct_s": 0.3548,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 99.6847173537128,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 94.8001419779492,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 138.17665585116535,
+     "t_reached": 21.0
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.7138214305942345,
+     "worst_spread_deg": 94.8001419779492,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 27.067696530061976,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 1.667020500433207,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 13.848519015296478,
+      "stator_loss_share_of_te": 0.9985240455921773,
+      "speed_dev_end_of_fault_hz": -0.5027235725290846,
+      "speed_dev_min_hz": -1.213104638283471,
+      "speed_dev_max_hz": -0.0068057740970584035,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.011,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.3561,
+     "fail_mode": "angle>180",
+     "worst_t": 1.5811605333445968,
+     "worst_spread_deg": 184.1351979810598,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.9938005414924,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.32608662438615726,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.7090368921715196,
+      "stator_loss_share_of_te": 0.9985689803853792,
+      "speed_dev_end_of_fault_hz": 1.1051143797980245,
+      "speed_dev_min_hz": -1.213104638283471,
+      "speed_dev_max_hz": 1.1051143797980245,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       5,
+       6,
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.144,
+       0.058,
+       0.0,
+       0.0,
+       0.586,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480_tight": {
+    "andes_cct_s": 0.1478,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 101.88014072630057,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 138.37457780926306,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.37891286326376,
+     "t_reached": 1.3378321730873302
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5154877712459562,
+     "worst_spread_deg": 138.37457780926306,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 64.33628371974902,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.2965100200322266,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.4595601707297345,
+      "stator_loss_share_of_te": 0.9970437468400019,
+      "speed_dev_end_of_fault_hz": 0.7551993156946724,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.7551993156946724,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.018,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1494,
+     "fail_mode": "angle>180",
+     "worst_t": 2.050463453457733,
+     "worst_spread_deg": 180.01188571816186,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.19839170632031,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.25369566793152465,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.104463100729853,
+      "stator_loss_share_of_te": 0.9970671331053329,
+      "speed_dev_end_of_fault_hz": 0.8670079004202424,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.8670079004202424,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.47,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix": {
+    "andes_cct_s": 0.0013,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": false,
+     "fail_mode": "solver_stop",
+     "spurious_clear": false,
+     "max_spread_deg": 65.52456934096249,
+     "t_reached": 1.083
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 182.5611298014488,
+     "t_reached": 1.585608348582612
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "solver_stop",
+     "spurious_clear": false,
+     "max_spread_deg": 70.77906579339206,
+     "t_reached": 1.334
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.585608348582612,
+     "worst_spread_deg": 182.5611298014488,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 103.55901899006554,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 1.843667273799683,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 15.316112839766879,
+      "stator_loss_share_of_te": 0.9985323675866892,
+      "speed_dev_end_of_fault_hz": -0.530375794253557,
+      "speed_dev_min_hz": -1.2250421128658195,
+      "speed_dev_max_hz": -0.0068057740970584035,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.389,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.0026,
+     "fail_mode": "solver_stop",
+     "worst_t": 0.008333333333333333,
+     "worst_spread_deg": 65.52456934096249,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": 0.0,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 7.270935953189774,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 60.314021868515916,
+      "stator_loss_share_of_te": 0.9970664581802027,
+      "speed_dev_end_of_fault_hz": -0.17161515411509454,
+      "speed_dev_min_hz": -0.17161650645789894,
+      "speed_dev_max_hz": -0.0068057740970584035,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.024,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix_dt480": {
+    "andes_cct_s": 0.1494,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 101.90357896721322,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 138.34557382032193,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 180.60299489069556,
+     "t_reached": 1.3381625000000001
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.515110937500019,
+     "worst_spread_deg": 138.34557382032193,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 64.31040662116058,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.32650549063945977,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.7083378403094924,
+      "stator_loss_share_of_te": 0.9970305950171602,
+      "speed_dev_end_of_fault_hz": 0.7551976035830466,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.7551976035830466,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.018,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.151,
+     "fail_mode": "angle>180",
+     "worst_t": 1.887340104166702,
+     "worst_spread_deg": 180.042603886124,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 101.1086665608873,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449495,
+      "te_mean_over_tm0": 0.2889138664919632,
+      "te_max_over_tm0": 19.81488344909839,
+      "I_peak_pu_sysbase": 740.0902635076384,
+      "stator_loss_mean_pu": 2.3965574759459494,
+      "stator_loss_share_of_te": 0.9970469268323772,
+      "speed_dev_end_of_fault_hz": 0.8771543953261807,
+      "speed_dev_min_hz": -0.13942686620911138,
+      "speed_dev_max_hz": 0.8771543953261807,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.472,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ra0": {
+    "andes_cct_s": 0.1244,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 115.52141107897404,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.3144226850121,
+     "t_reached": 1.6188828021419186
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 183.12534072568874,
+     "t_reached": 1.3166642733158223
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.6188828021419186,
+     "worst_spread_deg": 180.3144226850121,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 102.28347685989438,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.3,
+      "te_mean_over_tm0": 0.0020540607919452645,
+      "te_max_over_tm0": 0.03808902321241494,
+      "I_peak_pu_sysbase": 757.385079871671,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.907142123231024,
+      "speed_dev_min_hz": 0.0003471237113217285,
+      "speed_dev_max_hz": 0.907142123231024,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.35,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1259,
+     "fail_mode": "angle>180",
+     "worst_t": 2.3306178619037716,
+     "worst_spread_deg": 180.17589387561165,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 105.91621152499889,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.3,
+      "te_mean_over_tm0": 0.002168175280386742,
+      "te_max_over_tm0": 0.03808902321241494,
+      "I_peak_pu_sysbase": 757.385079871671,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.8681034702272372,
+      "speed_dev_min_hz": 0.0003471237113217285,
+      "speed_dev_max_hz": 0.8681034702272372,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0011740000000000001,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.533,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.5": {
+    "andes_cct_s": 0.1305,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 111.0888203381973,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.2596390006922,
+     "t_reached": 1.9641833333333303
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.2958489022125,
+     "t_reached": 1.3169310223918012
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.9641833333333303,
+     "worst_spread_deg": 180.2596390006922,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 101.51444257259139,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.020385952249191354,
+      "te_max_over_tm0": 0.05230277493261315,
+      "I_peak_pu_sysbase": 36.97651590021603,
+      "stator_loss_mean_pu": 0.14885746082131837,
+      "stator_loss_share_of_te": 0.8776790674951628,
+      "speed_dev_end_of_fault_hz": 0.8922875354873616,
+      "speed_dev_min_hz": 0.0003428037440045273,
+      "speed_dev_max_hz": 0.8922875354873616,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.028499999999999998,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.436,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.132,
+     "fail_mode": "angle>180",
+     "worst_t": 1.9641833333333303,
+     "worst_spread_deg": 180.2596390006922,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 101.51444257259139,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.020385952249191354,
+      "te_max_over_tm0": 0.05230277493261315,
+      "I_peak_pu_sysbase": 36.97651590021603,
+      "stator_loss_mean_pu": 0.14885746082131837,
+      "stator_loss_share_of_te": 0.8776790674951628,
+      "speed_dev_end_of_fault_hz": 0.8922875354873616,
+      "speed_dev_min_hz": 0.0003428037440045273,
+      "speed_dev_max_hz": 0.8922875354873616,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.028499999999999998,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.436,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.6": {
+    "andes_cct_s": 0.132,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 110.15686731646892,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 169.71192437636648,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.36051643981224,
+     "t_reached": 1.3169310223918012
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.8733499999999974,
+     "worst_spread_deg": 169.71192437636648,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 91.21934627548299,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.018976119971453483,
+      "te_max_over_tm0": 0.03779890120198979,
+      "I_peak_pu_sysbase": 31.200535763834292,
+      "stator_loss_mean_pu": 0.1373589266187045,
+      "stator_loss_share_of_te": 0.8700527972365814,
+      "speed_dev_end_of_fault_hz": 0.8933053482547493,
+      "speed_dev_min_hz": 0.0003480500421737531,
+      "speed_dev_max_hz": 0.8933053482547493,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0342,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.072,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1336,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8235290578425039,
+     "worst_spread_deg": 180.1292328867462,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 101.00754867695598,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.018975070545612923,
+      "te_max_over_tm0": 0.03779890120198979,
+      "I_peak_pu_sysbase": 31.200535763834292,
+      "stator_loss_mean_pu": 0.13734041023034013,
+      "stator_loss_share_of_te": 0.8699836237757665,
+      "speed_dev_end_of_fault_hz": 0.9033594898930675,
+      "speed_dev_min_hz": 0.0003480500421737531,
+      "speed_dev_max_hz": 0.9033594898930675,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.0342,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.388,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.75": {
+    "andes_cct_s": 0.1336,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 108.80327698090208,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 161.8189375145545,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.4233231536142,
+     "t_reached": 1.3169310223918012
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.6987666666666648,
+     "worst_spread_deg": 161.8189375145545,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 84.23637670297775,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.01738906328514261,
+      "te_max_over_tm0": 0.025823150250550077,
+      "I_peak_pu_sysbase": 25.491054074340607,
+      "stator_loss_mean_pu": 0.12448408096170342,
+      "stator_loss_share_of_te": 0.8604661018785116,
+      "speed_dev_end_of_fault_hz": 0.8945780427997807,
+      "speed_dev_min_hz": 0.0003523816844719363,
+      "speed_dev_max_hz": 0.8945780427997807,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.04275,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.043,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1352,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8247123911758372,
+     "worst_spread_deg": 180.25820944893553,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 101.05358396663017,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449493,
+      "te_mean_over_tm0": 0.017386989837396522,
+      "te_max_over_tm0": 0.025823150250550077,
+      "I_peak_pu_sysbase": 25.491054074340607,
+      "stator_loss_mean_pu": 0.12444776761334451,
+      "stator_loss_share_of_te": 0.8603176777253244,
+      "speed_dev_end_of_fault_hz": 0.9146625899186445,
+      "speed_dev_min_hz": 0.0003523816844719363,
+      "speed_dev_max_hz": 0.9146625899186445,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.04275,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.393,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.9": {
+    "andes_cct_s": 0.1352,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.083,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 107.38933899328656,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.132,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 157.00445507568776,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 0.334,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.45884476166853,
+     "t_reached": 1.3169310223918012
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.6404333333333316,
+     "worst_spread_deg": 157.00445507568776,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 80.16782482173355,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449491,
+      "te_mean_over_tm0": 0.01613055419524962,
+      "te_max_over_tm0": 0.019251119382227514,
+      "I_peak_pu_sysbase": 21.75282620814008,
+      "stator_loss_mean_pu": 0.11434448925110018,
+      "stator_loss_share_of_te": 0.8520441263113243,
+      "speed_dev_end_of_fault_hz": 0.8956717286385807,
+      "speed_dev_min_hz": 0.0003547585136720599,
+      "speed_dev_max_hz": 0.8956717286385807,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.051300000000000005,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.037,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1368,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8181499999999973,
+     "worst_spread_deg": 180.06123796819085,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 100.81052747123532,
+     "faulted_machine": {
+      "machine": 9,
+      "tm0_pu": 8.319627147449491,
+      "te_mean_over_tm0": 0.016075381313213122,
+      "te_max_over_tm0": 0.019251119382227514,
+      "I_peak_pu_sysbase": 21.75282620814008,
+      "stator_loss_mean_pu": 0.11370513328822615,
+      "stator_loss_share_of_te": 0.8501879101582397,
+      "speed_dev_end_of_fault_hz": 0.9257653786808984,
+      "speed_dev_min_hz": 0.0003547585136720599,
+      "speed_dev_max_hz": 0.9257653786808984,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00030000000000000003,
+      "xd2_pu_sysbase": 0.051300000000000005,
+      "xl_pu_sysbase": 0.0298
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.375,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "30": {
+   "base": {
+    "andes_cct_s": 0.2778,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 137.28735137183148,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.05321461211489,
+     "t_reached": 1.3324333333333334
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.13959962567196,
+     "t_reached": 1.3325999999999987
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.3324333333333334,
+     "worst_spread_deg": 180.05321461211489,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -90.24802308984647,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 2.821009025242102,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 7.050747465594246,
+      "stator_loss_share_of_te": 0.9992981620495315,
+      "speed_dev_end_of_fault_hz": -0.35066328077610454,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.256,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2792,
+     "fail_mode": "angle>180",
+     "worst_t": 1.3709666666666662,
+     "worst_spread_deg": 180.04628182789165,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -86.18978739865696,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 3.203401831193225,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 8.006472337636014,
+      "stator_loss_share_of_te": 0.9992960995220014,
+      "speed_dev_end_of_fault_hz": -0.4567760613737537,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.243,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt240": {
+    "andes_cct_s": 0.6396,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 89.96457372749073,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 120.63750763835976,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.55508593906112,
+     "t_reached": 1.7665583333333306
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5657666666666659,
+     "worst_spread_deg": 120.63750763835976,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 40.71024097838003,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 1.055605134373013,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 2.6363550385911467,
+      "stator_loss_share_of_te": 0.9985430809979673,
+      "speed_dev_end_of_fault_hz": 0.23666119579714096,
+      "speed_dev_min_hz": -0.3044832966538169,
+      "speed_dev_max_hz": 0.23666119579714096,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6409,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8618333333333326,
+     "worst_spread_deg": 180.0204631768522,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 83.30532426883289,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.5742597218330362,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 1.4343234084530294,
+      "stator_loss_share_of_te": 0.9986266098339974,
+      "speed_dev_end_of_fault_hz": 0.6301155838826888,
+      "speed_dev_min_hz": -0.3044832966538169,
+      "speed_dev_max_hz": 0.6301155838826888,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.364,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480": {
+    "andes_cct_s": 0.6436,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.86398664643781,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 120.88734596995114,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.20085989755756,
+     "t_reached": 1.7645791666667046
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5657666666666787,
+     "worst_spread_deg": 120.88734596995114,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 40.591926402152666,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.5026011695898487,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 1.254019790573131,
+      "stator_loss_share_of_te": 0.9975744096229405,
+      "speed_dev_end_of_fault_hz": 0.37696586919696795,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.37696586919696795,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6449,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8512500000000103,
+     "worst_spread_deg": 180.01099689042493,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 82.06003849019237,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.2879156234568432,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 0.7185691799852849,
+      "stator_loss_share_of_te": 0.9978557361853228,
+      "speed_dev_end_of_fault_hz": 0.7394408485352422,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.7394408485352422,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.367,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "tight": {
+    "andes_cct_s": 0.2792,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 137.20485770630472,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.40741293135252,
+     "t_reached": 1.3407666666666667
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 182.35989229455308,
+     "t_reached": 1.3400604166666654
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.3407666666666667,
+     "worst_spread_deg": 182.40741293135252,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -91.43358472440326,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 2.754282776851975,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 6.883974604985422,
+      "stator_loss_share_of_te": 0.9992982743193003,
+      "speed_dev_end_of_fault_hz": -0.3495991247568808,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.265,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2805,
+     "fail_mode": "angle>180",
+     "worst_t": 1.363933333333333,
+     "worst_spread_deg": 180.10784056987524,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -86.99881369876407,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 3.202032928515232,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 8.003048539271429,
+      "stator_loss_share_of_te": 0.9992957985860265,
+      "speed_dev_end_of_fault_hz": -0.45250046862950866,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.244,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix": {
+    "andes_cct_s": 0.2438,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 137.3020538062845,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": true,
+     "max_spread_deg": 182.57589026364542,
+     "t_reached": 1.34035
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.13959962567196,
+     "t_reached": 1.3325999999999987
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.34035,
+     "worst_spread_deg": 182.57589026364542,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -91.63303142133866,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 2.821009025242102,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 7.050747465594246,
+      "stator_loss_share_of_te": 0.9992981620495315,
+      "speed_dev_end_of_fault_hz": -0.35066328077610454,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.261,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.2452,
+     "fail_mode": "angle>180",
+     "worst_t": 1.324314883894817,
+     "worst_spread_deg": 180.55463787713364,
+     "farthest_machine": 1,
+     "farthest_machine_bus": 30,
+     "farthest_dev_from_prefault_deg": -89.38083159581969,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 3.5953356826624603,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 8.986043373759646,
+      "stator_loss_share_of_te": 0.999294437066856,
+      "speed_dev_end_of_fault_hz": -0.5405495497138291,
+      "speed_dev_min_hz": -1.0495579211308192,
+      "speed_dev_max_hz": -0.005985475900829318,
+      "decelerates": true,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1,
+       2,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.396,
+       0.02,
+       0.0,
+       0.0,
+       0.064,
+       0.054,
+       0.05,
+       0.163,
+       0.074,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nofix_dt480": {
+    "andes_cct_s": 0.1125,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.17374250849048,
+     "t_reached": 11.487183333332837
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.01419362308425,
+     "t_reached": 11.59222499999949
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.20085989755756,
+     "t_reached": 1.7645791666667046
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 11.59222499999949,
+     "worst_spread_deg": 180.01419362308425,
+     "farthest_machine": 8,
+     "farthest_machine_bus": 37,
+     "farthest_dev_from_prefault_deg": 113.91629612354238,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.5026011695898487,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 1.254019790573131,
+      "stator_loss_share_of_te": 0.9975744096229405,
+      "speed_dev_end_of_fault_hz": 0.37696586919696795,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.37696586919696795,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [
+       1
+      ],
+      "frac_steps_upper": [
+       0.913,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.857,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.1137,
+     "fail_mode": "angle>180",
+     "worst_t": 11.457237499999508,
+     "worst_spread_deg": 180.08837710411782,
+     "farthest_machine": 8,
+     "farthest_machine_bus": 37,
+     "farthest_dev_from_prefault_deg": 114.07484454616653,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 1.2720047384371254,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 3.1729923193007736,
+      "stator_loss_share_of_te": 0.9973433492910887,
+      "speed_dev_end_of_fault_hz": 0.06473656863812849,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.06473656863812849,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [
+       1
+      ],
+      "frac_steps_upper": [
+       0.912,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.896,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ra0": {
+    "andes_cct_s": 0.6211,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 91.99424827400033,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 122.46132737045345,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.54289350342066,
+     "t_reached": 1.7663499999999972
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5740999999999992,
+     "worst_spread_deg": 122.46132737045345,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 41.406892516145064,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5,
+      "te_mean_over_tm0": 0.00026427663114278406,
+      "te_max_over_tm0": 0.013222531926492248,
+      "I_peak_pu_sysbase": 1112.7285371511116,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.5015156369485974,
+      "speed_dev_min_hz": 9.043355283289145e-05,
+      "speed_dev_max_hz": 0.5015156369485974,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6224,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8558333333333323,
+     "worst_spread_deg": 180.06626611398207,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 80.63558982878352,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5,
+      "te_mean_over_tm0": 0.0001407187255422367,
+      "te_max_over_tm0": 0.013222531926492248,
+      "I_peak_pu_sysbase": 1112.7285371511116,
+      "stator_loss_mean_pu": 0.0,
+      "stator_loss_share_of_te": 0.0,
+      "speed_dev_end_of_fault_hz": 0.8607409730978377,
+      "speed_dev_min_hz": 9.043355283289145e-05,
+      "speed_dev_max_hz": 0.8607409730978377,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.0,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.357,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.5": {
+    "andes_cct_s": 0.6303,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.98128142397479,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 121.51568163824113,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.6401479816401,
+     "t_reached": 1.7496833333333306
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5574333333333326,
+     "worst_spread_deg": 121.51568163824113,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 40.83172974256649,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.501126143193048,
+      "te_mean_over_tm0": 0.07974125875073304,
+      "te_max_over_tm0": 0.2646816632616466,
+      "I_peak_pu_sysbase": 68.59228546664148,
+      "stator_loss_mean_pu": 0.1943239944821787,
+      "stator_loss_share_of_te": 0.974333750335036,
+      "speed_dev_end_of_fault_hz": 0.4636606127171916,
+      "speed_dev_min_hz": 6.568561986330934e-05,
+      "speed_dev_max_hz": 0.4636606127171916,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0155,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6317,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8484666666666658,
+     "worst_spread_deg": 180.0294321115561,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 81.17607336621599,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.501126143193048,
+      "te_mean_over_tm0": 0.07723766734010805,
+      "te_max_over_tm0": 0.2646816632616466,
+      "I_peak_pu_sysbase": 68.59228546664148,
+      "stator_loss_mean_pu": 0.18139153030038066,
+      "stator_loss_share_of_te": 0.938971174036388,
+      "speed_dev_end_of_fault_hz": 0.7951121860372989,
+      "speed_dev_min_hz": 6.568561986330934e-05,
+      "speed_dev_max_hz": 0.7951121860372989,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0155,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.363,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.6": {
+    "andes_cct_s": 0.6263,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.95106855361752,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 121.7976315608524,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.49538410470691,
+     "t_reached": 1.7413499999999973
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5574333333333326,
+     "worst_spread_deg": 121.7976315608524,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 41.04438679880361,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930487,
+      "te_mean_over_tm0": 0.07663566005984244,
+      "te_max_over_tm0": 0.18644341553297641,
+      "I_peak_pu_sysbase": 57.524771041268764,
+      "stator_loss_mean_pu": 0.186937346192253,
+      "stator_loss_share_of_te": 0.9752805765518318,
+      "speed_dev_end_of_fault_hz": 0.4645846157139477,
+      "speed_dev_min_hz": 7.267404158461943e-05,
+      "speed_dev_max_hz": 0.4645846157139477,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.018600000000000002,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6277,
+     "fail_mode": "angle>180",
+     "worst_t": 1.819466666666666,
+     "worst_spread_deg": 180.0177856583418,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 81.42120594633322,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930487,
+      "te_mean_over_tm0": 0.07538726522818245,
+      "te_max_over_tm0": 0.18644341553297641,
+      "I_peak_pu_sysbase": 57.524771041268764,
+      "stator_loss_mean_pu": 0.17744503831449396,
+      "stator_loss_share_of_te": 0.9410880862082066,
+      "speed_dev_end_of_fault_hz": 0.792046802257862,
+      "speed_dev_min_hz": 7.267404158461943e-05,
+      "speed_dev_max_hz": 0.792046802257862,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.018600000000000002,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.363,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.75": {
+    "andes_cct_s": 0.6172,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.91861187800983,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 122.25049982778789,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 181.03714605365917,
+     "t_reached": 1.7325999999999973
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5574333333333326,
+     "worst_spread_deg": 122.25049982778789,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 41.38746425750089,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.07315167423881923,
+      "te_max_over_tm0": 0.12174141771975158,
+      "I_peak_pu_sysbase": 46.42455230515002,
+      "stator_loss_mean_pu": 0.1788613355931893,
+      "stator_loss_share_of_te": 0.9775896688079466,
+      "speed_dev_end_of_fault_hz": 0.46576453190882994,
+      "speed_dev_min_hz": 7.845261789540814e-05,
+      "speed_dev_max_hz": 0.46576453190882994,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.02325,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6185,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8269333333333326,
+     "worst_spread_deg": 180.04928088663252,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 81.42888838955444,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.0731796868375773,
+      "te_max_over_tm0": 0.12174141771975158,
+      "I_peak_pu_sysbase": 46.42455230515002,
+      "stator_loss_mean_pu": 0.1731925610364067,
+      "stator_loss_share_of_te": 0.9462438979720712,
+      "speed_dev_end_of_fault_hz": 0.7839470143564409,
+      "speed_dev_min_hz": 7.845261789540814e-05,
+      "speed_dev_max_hz": 0.7839470143564409,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.02325,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.357,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "xd2_0.9": {
+    "andes_cct_s": 0.6093,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.89816925921608,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 122.77052149301913,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.10851693454035,
+     "t_reached": 1.7163499999999974
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.5490999999999993,
+     "worst_spread_deg": 122.77052149301913,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 41.79448339178156,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930487,
+      "te_mean_over_tm0": 0.07034996606020945,
+      "te_max_over_tm0": 0.08618417038594828,
+      "I_peak_pu_sysbase": 39.00773417040257,
+      "stator_loss_mean_pu": 0.17256458195367688,
+      "stator_loss_share_of_te": 0.980736131892024,
+      "speed_dev_end_of_fault_hz": 0.46682330105245473,
+      "speed_dev_min_hz": 8.162827306090747e-05,
+      "speed_dev_max_hz": 0.46682330105245473,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.027900000000000005,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6106,
+     "fail_mode": "angle>180",
+     "worst_t": 1.802366666666666,
+     "worst_spread_deg": 180.02534545010917,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 81.67176469089841,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930487,
+      "te_mean_over_tm0": 0.07128434459353497,
+      "te_max_over_tm0": 0.08618417038594828,
+      "I_peak_pu_sysbase": 39.00773417040257,
+      "stator_loss_mean_pu": 0.16979254006727085,
+      "stator_loss_share_of_te": 0.9523330329378519,
+      "speed_dev_end_of_fault_hz": 0.7770759611295608,
+      "speed_dev_min_hz": 8.162827306090747e-05,
+      "speed_dev_max_hz": 0.7770759611295608,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.027900000000000005,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.353,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "dt480_tight": {
+    "andes_cct_s": 0.6436,
+    "andes_capped": false,
+    "non_monotone": false,
+    "cert_sector_adaptive_b1": {
+     "tcl": 0.15,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 90.86527007076516,
+     "t_reached": 21.0
+    },
+    "cert_sector_adaptive_b0.1": {
+     "tcl": 0.324,
+     "stable": true,
+     "fail_mode": null,
+     "spurious_clear": false,
+     "max_spread_deg": 120.88783265683868,
+     "t_reached": 21.0
+    },
+    "classical_sim_cct": {
+     "tcl": 1.0,
+     "stable": false,
+     "fail_mode": "angle>180",
+     "spurious_clear": false,
+     "max_spread_deg": 180.0210156549592,
+     "t_reached": 1.7636135640166983
+    },
+    "diag_at_cert_b0.1": {
+     "worst_t": 1.565151182484631,
+     "worst_spread_deg": 120.88783265683868,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 40.5941547646563,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.30322593369523504,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 0.7567564360270896,
+      "stator_loss_share_of_te": 0.9978245512856353,
+      "speed_dev_end_of_fault_hz": 0.3770773891764456,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.3770773891764456,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.03,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diag_at_first_unstable": {
+     "tcl": 0.6449,
+     "fail_mode": "angle>180",
+     "worst_t": 1.8515174838280957,
+     "worst_spread_deg": 180.01461486030863,
+     "farthest_machine": 9,
+     "farthest_machine_bus": 38,
+     "farthest_dev_from_prefault_deg": 82.05866357740099,
+     "faulted_machine": {
+      "machine": 1,
+      "tm0_pu": 2.5011261431930483,
+      "te_mean_over_tm0": 0.1117032260740199,
+      "te_max_over_tm0": 68.00715832928317,
+      "I_peak_pu_sysbase": 1100.6904274922726,
+      "stator_loss_mean_pu": 0.2790750364521497,
+      "stator_loss_share_of_te": 0.9988946299128513,
+      "speed_dev_end_of_fault_hz": 0.7395294573983158,
+      "speed_dev_min_hz": -0.12378962515035896,
+      "speed_dev_max_hz": 0.7395294573983158,
+      "decelerates": false,
+      "ra_pu_sysbase": 0.00014000000000000001,
+      "xd2_pu_sysbase": 0.0007920000000000001,
+      "xl_pu_sysbase": 0.0125
+     },
+     "avr_limit_hits": {
+      "machines_at_upper": [
+       1
+      ],
+      "machines_at_lower": [],
+      "frac_steps_upper": [
+       0.737,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "frac_steps_lower": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "xd2_frac_first_stable_at_cert_b0p1": {
+  "30": {
+   "sequence": [
+    [
+     "base",
+     false
+    ],
+    [
+     "xd2_0.5",
+     true
+    ],
+    [
+     "xd2_0.6",
+     true
+    ],
+    [
+     "xd2_0.75",
+     true
+    ],
+    [
+     "xd2_0.9",
+     true
+    ]
+   ],
+   "first_stable": "xd2_0.5",
+   "stable_for_all_from_first": true
+  },
+  "33": {
+   "sequence": [
+    [
+     "base",
+     false
+    ],
+    [
+     "xd2_0.5",
+     true
+    ],
+    [
+     "xd2_0.6",
+     true
+    ],
+    [
+     "xd2_0.75",
+     true
+    ],
+    [
+     "xd2_0.9",
+     true
+    ]
+   ],
+   "first_stable": "xd2_0.5",
+   "stable_for_all_from_first": true
+  },
+  "34": {
+   "sequence": [
+    [
+     "base",
+     false
+    ],
+    [
+     "xd2_0.5",
+     true
+    ],
+    [
+     "xd2_0.6",
+     true
+    ],
+    [
+     "xd2_0.75",
+     true
+    ],
+    [
+     "xd2_0.9",
+     true
+    ]
+   ],
+   "first_stable": "xd2_0.5",
+   "stable_for_all_from_first": true
+  },
+  "38": {
+   "sequence": [
+    [
+     "base",
+     false
+    ],
+    [
+     "xd2_0.5",
+     false
+    ],
+    [
+     "xd2_0.6",
+     true
+    ],
+    [
+     "xd2_0.75",
+     true
+    ],
+    [
+     "xd2_0.9",
+     true
+    ]
+   ],
+   "first_stable": "xd2_0.6",
+   "stable_for_all_from_first": true
+  }
+ },
+ "numerical_checks": {
+  "30": {
+   "base": {
+    "cct_s": 0.2778,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt240": {
+    "cct_s": 0.6396,
+    "cct_minus_base_ms": 361.79999999999995,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480": {
+    "cct_s": 0.6436,
+    "cct_minus_base_ms": 365.79999999999995,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "tight": {
+    "cct_s": 0.2792,
+    "cct_minus_base_ms": 1.4000000000000123,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480_tight": {
+    "cct_s": 0.6436,
+    "cct_minus_base_ms": 365.79999999999995,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix": {
+    "cct_s": 0.2438,
+    "cct_minus_base_ms": -34.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": true
+   },
+   "nofix_dt480": {
+    "cct_s": 0.1125,
+    "cct_minus_base_ms": -165.3,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   }
+  },
+  "33": {
+   "base": {
+    "cct_s": 0.0171,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt240": {
+    "cct_s": 0.3169,
+    "cct_minus_base_ms": 299.8,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480": {
+    "cct_s": 0.2536,
+    "cct_minus_base_ms": 236.5,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "tight": {
+    "cct_s": 0.0761,
+    "cct_minus_base_ms": 59.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480_tight": {
+    "cct_s": 0.2536,
+    "cct_minus_base_ms": 236.5,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix": {
+    "cct_s": 0.0328,
+    "cct_minus_base_ms": 15.700000000000003,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix_dt480": {
+    "cct_s": 0.2536,
+    "cct_minus_base_ms": 236.5,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   }
+  },
+  "34": {
+   "base": {
+    "cct_s": 0.0161,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt240": {
+    "cct_s": 0.2684,
+    "cct_minus_base_ms": 252.3,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480": {
+    "cct_s": 0.33,
+    "cct_minus_base_ms": 313.90000000000003,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "tight": {
+    "cct_s": 0.0161,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480_tight": {
+    "cct_s": 0.3274,
+    "cct_minus_base_ms": 311.3,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix": {
+    "cct_s": 0.0161,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix_dt480": {
+    "cct_s": 0.0548,
+    "cct_minus_base_ms": 38.699999999999996,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": false
+   }
+  },
+  "38": {
+   "base": {
+    "cct_s": 0.0169,
+    "cct_minus_base_ms": 0.0,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": true
+   },
+   "dt240": {
+    "cct_s": 0.1856,
+    "cct_minus_base_ms": 168.7,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480": {
+    "cct_s": 0.1478,
+    "cct_minus_base_ms": 130.89999999999998,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "tight": {
+    "cct_s": 0.3548,
+    "cct_minus_base_ms": 337.9,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "dt480_tight": {
+    "cct_s": 0.1478,
+    "cct_minus_base_ms": 130.89999999999998,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   },
+   "nofix": {
+    "cct_s": 0.0013,
+    "cct_minus_base_ms": -15.6,
+    "stable_at_cert_b0p1": false,
+    "stable_at_cert_b1": false,
+    "spurious_at_cert_b0p1": true
+   },
+   "nofix_dt480": {
+    "cct_s": 0.1494,
+    "cct_minus_base_ms": 132.5,
+    "stable_at_cert_b0p1": true,
+    "stable_at_cert_b1": true,
+    "spurious_at_cert_b0p1": false
+   }
+  }
+ }
+}
