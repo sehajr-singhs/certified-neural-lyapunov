@@ -22,7 +22,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "experiments", "e20"))
 
-BASE = dict(xd2=None, ra0=False, dt=1 / 120, tol=1e-4, max_iter=15, honest=0, fix=True)
+BASE = dict(xd2=None, ra0=False, dt=1 / 120, tol=1e-4, max_iter=15, honest=0, fix=True, method="trapezoid")
 VARIANTS = {
     "base": {},
     "dt240": dict(dt=1 / 240),
@@ -32,6 +32,10 @@ VARIANTS = {
     "nofix": dict(fix=False),
     "nofix_dt480": dict(fix=False, dt=1 / 480),
     "ra0": dict(ra0=True),
+    # second pass (added after the first 48 jobs showed the shipped-data CCT is not converged at dt 1/480):
+    "dt1920": dict(dt=1 / 1920), "dt960": dict(dt=1 / 960),
+    "beuler": dict(method="backeuler"), "beuler_dt480": dict(method="backeuler", dt=1 / 480),
+    "xd2_0.5_dt480": dict(xd2=0.5, dt=1 / 480), "xd2_0.75_dt480": dict(xd2=0.75, dt=1 / 480),
     "xd2_0.5": dict(xd2=0.5), "xd2_0.6": dict(xd2=0.6), "xd2_0.75": dict(xd2=0.75), "xd2_0.9": dict(xd2=0.9),
 }
 CCT = {r["bus"]: r for r in json.load(open(os.path.join(ROOT, "results", "e16", "cct_bus.json")))["rows"]}
@@ -58,6 +62,7 @@ def make(v, bus, tcl):
         B.SHEETS["GENROU"] = saved
     B.add_fault(ss, bus, sim.T_ON, sim.T_ON + tcl)
     ss.setup()
+    ss.TDS.config.method = v["method"]       # TDS.init calls set_method(config.method)
     ss.TDS.config.tol = v["tol"]; ss.TDS.config.max_iter = v["max_iter"]; ss.TDS.config.honest = v["honest"]
     return ss
 
