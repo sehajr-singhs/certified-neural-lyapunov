@@ -1,0 +1,275 @@
+{
+ "1": {
+  "t_target": 1.0,
+  "prior_covered_s": 1.0,
+  "prior_source": "results/e19/cover/bus_01.json",
+  "t_in_s": 0.6484375,
+  "d_last": 0.0078125
+ },
+ "2": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.843994140625,
+  "prior_source": "results/e19/cover/bus_02.json",
+  "t_in_s": 0.1484375,
+  "d_last": 6.103515625e-05
+ },
+ "3": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.5673828125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1328125,
+  "d_last": 0.000244140625
+ },
+ "4": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.44384765625,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1328125,
+  "d_last": 0.00048828125
+ },
+ "5": {
+  "t_target": 0.578125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "6": {
+  "t_target": 0.4970703125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "7": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.64453125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1640625,
+  "d_last": 0.00048828125
+ },
+ "8": {
+  "t_target": 1.0,
+  "prior_covered_s": 1.0,
+  "prior_source": "results/e19/cover/bus_08.json",
+  "t_in_s": 0.1640625,
+  "d_last": 0.000244140625
+ },
+ "9": {
+  "t_target": 1.0,
+  "prior_covered_s": 1.0,
+  "prior_source": "results/e19/cover/bus_09.json",
+  "t_in_s": 0.5078125,
+  "d_last": 0.0078125
+ },
+ "10": {
+  "t_target": 0.552734375,
+  "prior_covered_s": 0.509765625,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.140625,
+  "d_last": 0.000244140625
+ },
+ "11": {
+  "t_target": 0.7216796875,
+  "prior_covered_s": 0.484375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.140625,
+  "d_last": 0.00048828125
+ },
+ "12": {
+  "t_target": 1.0,
+  "prior_covered_s": 1.0,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.4609375,
+  "d_last": 0.0078125
+ },
+ "13": {
+  "t_target": 0.7392578125,
+  "prior_covered_s": 0.46875,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.15625,
+  "d_last": 0.00048828125
+ },
+ "14": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.51220703125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1328125,
+  "d_last": 0.00048828125
+ },
+ "15": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.41796875,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.125,
+  "d_last": 0.00048828125
+ },
+ "16": {
+  "t_target": 0.7158203125,
+  "prior_covered_s": 0.2392578125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.0859375,
+  "d_last": 0.000244140625
+ },
+ "17": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.73529052734375,
+  "prior_source": "results/e19/cover/bus_17.json",
+  "t_in_s": 0.1015625,
+  "d_last": 6.103515625e-05
+ },
+ "18": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.86224365234375,
+  "prior_source": "results/e19/cover/bus_18.json",
+  "t_in_s": 0.1328125,
+  "d_last": 6.103515625e-05
+ },
+ "19": {
+  "t_target": 0.5068359375,
+  "prior_covered_s": 0.44720458984375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1171875,
+  "d_last": 6.103515625e-05
+ },
+ "20": {
+  "t_target": 0.5859375,
+  "prior_covered_s": 0.5848388671875,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.15625,
+  "d_last": 6.103515625e-05
+ },
+ "21": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.49853515625,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.125,
+  "d_last": 0.00048828125
+ },
+ "22": {
+  "t_target": 0.5634765625,
+  "prior_covered_s": 0.369873046875,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.125,
+  "d_last": 0.0001220703125
+ },
+ "23": {
+  "t_target": 0.6826171875,
+  "prior_covered_s": 0.42578125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1328125,
+  "d_last": 0.00048828125
+ },
+ "24": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.568115234375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.125,
+  "d_last": 0.000244140625
+ },
+ "25": {
+  "t_target": 0.5068359375,
+  "prior_covered_s": 0.357421875,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.125,
+  "d_last": 0.00048828125
+ },
+ "26": {
+  "t_target": 0.4443359375,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "27": {
+  "t_target": 0.9853515625,
+  "prior_covered_s": 0.62548828125,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1484375,
+  "d_last": 0.00048828125
+ },
+ "28": {
+  "t_target": 0.486328125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "29": {
+  "t_target": 0.3515625,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "30": {
+  "t_target": 1.0,
+  "prior_covered_s": 0.73974609375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.3203125,
+  "d_last": 0.00048828125
+ },
+ "31": {
+  "t_target": 0.447265625,
+  "prior_covered_s": 0.443115234375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1796875,
+  "d_last": 6.103515625e-05
+ },
+ "32": {
+  "t_target": 0.5087890625,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "33": {
+  "t_target": 0.4619140625,
+  "prior_covered_s": 0.4066162109375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1484375,
+  "d_last": 0.0001220703125
+ },
+ "34": {
+  "t_target": 0.529296875,
+  "prior_covered_s": 0.527191162109375,
+  "prior_source": "cover19 run logs (kaggle_k3_stdout.txt, kaggle_k4_stdout.txt, kaggle_k0v2_stdout.txt, kaggle_k1v2_stdout.txt, cover_local_log.txt)",
+  "t_in_s": 0.1796875,
+  "d_last": 9.1552734375e-05
+ },
+ "35": {
+  "t_target": 0.5283203125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "36": {
+  "t_target": 0.578125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "37": {
+  "t_target": 0.470703125,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "38": {
+  "t_target": 0.333984375,
+  "prior_covered_s": null,
+  "prior_source": null,
+  "t_in_s": null,
+  "d_last": null
+ },
+ "39": {
+  "t_target": 1.0,
+  "prior_covered_s": 1.0,
+  "prior_source": "results/e19/cover/bus_39.json",
+  "t_in_s": 0.2890625,
+  "d_last": 0.00048828125
+ }
+}
