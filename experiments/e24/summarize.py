@@ -74,6 +74,21 @@ if __name__ == "__main__":
     d = [r["andes_wa_minus_droop_s"] for r in both]
     S["wa_minus_droop"] = dict(n_better=sum(x > 2e-3 for x in d), n_worse=sum(x < -2e-3 for x in d),
                                n_within_tol=sum(abs(x) <= 2e-3 for x in d), stats=stats(d))
+    gains = {}
+    for lab, a, b in [("andes", "andes_droop", "andes_wa"), ("classical", "classical_droop_same_buses", "classical_wa_same_buses")]:
+        for q in ("min", "median"):
+            x, y = S[a][q], S[b][q]
+            gains[f"{lab}_{q}_gain_s"] = y - x; gains[f"{lab}_{q}_gain_rel"] = (y - x) / x
+    S["gain_worst_and_median"] = gains
+    unc = [r for r in both if not r["andes_droop_capped"] and not r["andes_wa_capped"]]
+    S["andes_both_uncapped"] = dict(n=len(unc), droop=stats([r["andes_droop_cct_s"] for r in unc]),
+                                    wa=stats([r["andes_wa_cct_s"] for r in unc]),
+                                    gain=stats([r["andes_wa_minus_droop_s"] for r in unc]))
+    S["full_over_classical_wa_ratio_both_uncapped"] = stats([r["andes_wa_cct_s"] / r["classical_wa_cct_s"] for r in both
+                                                             if not r["andes_wa_capped"] and not r["classical_wa_capped"]])
+    S["full_over_classical_droop_ratio_both_uncapped"] = stats([r["andes_droop_cct_s"] / r["classical_droop_cct_s"] for r in both
+                                                                if not r["andes_droop_capped"] and not r["classical_droop_capped"]])
+    S["andes_wa_over_cert_uncapped"] = stats([r["andes_wa_cct_s"] / r["wa_cert_cct_s"] for r in both if not r["andes_wa_capped"]])
     S["n_capped"] = dict(andes_droop=sum(bool(r["andes_droop_capped"]) for r in both),
                          andes_wa=sum(bool(r["andes_wa_capped"]) for r in both))
     saf = [r for r in tab if r["wa_stable_at_cert"] is not None]
