@@ -1,10 +1,19 @@
 # E24b: shipped-xd2 failures in ANDES, and the wide-area controller with PMU latency in ANDES full order
 
-Status (Dec 28, 07:45): task 1 pass 1 done (48 jobs); task 1 pass 2 (dt 1/960, 1/1920, backward Euler, dt checks of the
-corrected data) running as Kaggle kernel cnl-e24b-x2; task 2 done for the gain-norm-bounded design kn24 (4 latencies,
-39 buses each); wr a0.2 and K60 not run yet (kernels cnl-e24b-wr and cnl-e24b-k60 packed, waiting for a free Kaggle
-session: the account hit Kaggle's 5-session batch CPU limit). Everything below comes from results/e24b/xd2.json and
-results/e24b/summary.json (built by experiments/e24b/summarize.py from the jsonl files).
+Status (Dec 28, 09:50): task 1 done (pass 1, 48 jobs; pass 2, 24 jobs). Step-refinement check of the E20/E24 headline
+done. Task 2 done for the gain-norm-bounded design kn24 (4 latencies, 39 buses each). wr a0.2 is running (Kaggle kernel
+cnl-e24b-wr); K60 with latency is waiting for a Kaggle session (the account is at Kaggle's 5-session batch CPU limit).
+Everything below comes from results/e24b/xd2.json and results/e24b/summary.json (built by experiments/e24b/summarize.py
+from the jsonl files).
+
+Headlines:
+- The four E20 shipped-data failures are an integration artefact (trapezoidal rule at dt 1/120 on a stiff subtransient
+  mode). Converged, all four buses are stable at the beta 1 certified CCT, and 30, 33, 34 at beta 0.1. Bus 38 at beta 0.1
+  (132 ms) sits on the true CCT: 130.5 to 136.8 ms across converged runs.
+- The E24 headline holds under step refinement: worst bus 38 droop 286.6 / 287.2 / 287.2 ms and K60 408.5 / 413.3 /
+  416.6 ms at dt 1/120 / 1/240 / 1/480; K60 safe at its certified CCT at all 7 tested buses at both finer steps.
+- kn24 through a 50 Hz PMU: worst bus 356, 333, 323, 323 ms at 0, 50, 100, 150 ms latency vs droop 287; 39/39 stable at
+  its proved certified CCT at every latency.
 
 ## Task 1: are the E20 job "full" failures numerical or real?
 
@@ -21,14 +30,20 @@ cleared at the beta 1 / beta 0.1 certified CCTs (1 = stable):
 | base (shipped, dt 1/120, Newton tol 1e-4, E20 fix) | 277.8 (1/0) | 17.1 (0/0) | 16.1 (0/0) | 16.9 (0/0) |
 | dt 1/240 | 639.6 (1/1) | 316.9 (1/1) | 268.4 (1/1) | 185.6 (1/1) |
 | dt 1/480 | 643.6 (1/1) | 253.6 (1/1) | 330.0 (1/1) | 147.8 (1/1) |
+| dt 1/960 | 648.8 (1/1) | 236.6 (1/1) | 232.4 (1/1) | 138.4 (1/1) |
+| dt 1/1920 | 647.5 (1/1) | 231.6 (1/1) | 209.7 (1/1) | 136.8 (1/1) |
+| backward Euler, dt 1/120 | 658.0 (1/1) | 226.8 (1/1) | 199.1 (1/1) | 130.5 (1/0) |
+| backward Euler, dt 1/480 | 648.8 (1/1) | 226.8 (1/1) | 200.4 (1/1) | 132.0 (1/1) |
 | tight Newton (tol 1e-7, 50 it, full Newton), dt 1/120 | 279.2 (1/0) | 76.1 (0/0) | 16.1 (0/0) | 354.8 (1/1) |
 | dt 1/480 + tight Newton | 643.6 (1/1) | 253.6 (1/1) | 327.4 (1/1) | 147.8 (1/1) |
 | stock ANDES clearance (fix off), dt 1/120 | 243.8 (1/0) | 32.8 (0/0) | 16.1 (0/0) | 1.3 (0/0) |
 | fix off, dt 1/480 | 112.5 (0/0) | 253.6 (1/1) | 54.8 (0/0) | 149.4 (1/1) |
 | shipped xd2, ra = 0, dt 1/120 | 621.1 (1/1) | 217.0 (1/1) | 197.7 (1/1) | 124.4 (1/0) |
 | xd2 = 0.5 x'd, dt 1/120 | 630.3 (1/1) | 221.9 (1/1) | 199.1 (1/1) | 130.5 (1/0) |
+| xd2 = 0.5 x'd, dt 1/480 | 630.3 (1/1) | 221.9 (1/1) | 199.1 (1/1) | 130.5 (1/0) |
 | xd2 = 0.6 x'd | 626.3 (1/1) | 221.9 (1/1) | 199.1 (1/1) | 132.0 (1/1) |
 | xd2 = 0.75 x'd (the E20/E24 choice) | 617.2 (1/1) | 223.1 (1/1) | 200.4 (1/1) | 133.6 (1/1) |
+| xd2 = 0.75 x'd, dt 1/480 | 617.2 (1/1) | 223.1 (1/1) | 200.4 (1/1) | 132.0 (1/1) |
 | xd2 = 0.9 x'd | 609.3 (1/1) | 223.1 (1/1) | 201.7 (1/1) | 135.2 (1/1) |
 
 Certified CCTs: beta 0.1 = 324, 150, 187, 132 ms and beta 1 = 150, 84, 103, 83 ms at buses 30, 33, 34, 38.
@@ -45,7 +60,10 @@ What drives the failure (diagnostics at the beta 0.1 run, faulted machine during
   (1/480). The peak current is the same at every step size; what changes is how long it lasts. My reading (not proved):
   xd2 << xl puts a very fast, very large subtransient current mode in the model, and the trapezoidal rule (A-stable but
   not L-stable) does not damp a mode much faster than the step; it rings instead of decaying, keeping I^2 ra high.
-  Pass 2 (backward Euler, which is L-stable, at 1/120 and 1/480, and dt down to 1/1920) tests this.
+  Pass 2 supports this: the trapezoidal CCTs drift down with the step toward the backward Euler (L-stable) values, and
+  backward Euler at 1/120 is already within 0 to 9.2 ms of backward Euler at 1/480 (bus 34: 199.1 vs 200.4; bus 38: 130.5
+  vs 132.0). The mean fault torque over tm keeps falling with the step (bus 34: 15.9, 2.5, 0.78, 0.27, 0.11 at 1/120 to
+  1/1920), so the residual braking at 1/480 was also mostly numerical.
 - The farthest machine at the worst instant is the faulted machine itself at buses 30, 33, 34 under the shipped base run
   (machines 1, 4, 5) and machine 9 at bus 38; with corrected data it is machine 9, 5, 5, 9 (ahead, 41 to 102 deg).
 - Exciter limits: the faulted machine's regulator hits its upper limit (VRMAX v) in every variant, shipped and corrected,
@@ -56,24 +74,47 @@ What drives the failure (diagnostics at the beta 0.1 run, faulted machine during
 
 Answers:
 
-- (a) Numerical. All four failures at both certified CCTs disappear at dt 1/240 and at dt 1/480 (8/8 stable each). The
-  Newton tolerance matters only at the coarse step (tight Newton at 1/120 moves bus 38 from 16.9 to 354.8 ms, bus 33 from
-  17.1 to 76.1 ms, bus 34 not at all); at 1/480 tight and loose Newton agree within 2.6 ms. So the 35/39 is a
-  step-size artefact of the shipped data at 1/120 s. With the shipped data the CCT itself is NOT converged at 1/480
-  (1/240 vs 1/480: bus 33 316.9 vs 253.6, bus 34 268.4 vs 330.0, bus 38 185.6 vs 147.8 ms; bus 30 is converged,
-  639.6 vs 643.6). Do not quote shipped-data CCTs until pass 2 is in.
+- (a) Numerical. All four failures at both certified CCTs disappear at every step from 1/240 down to 1/1920 and with
+  backward Euler at 1/480 (8/8 stable each). Newton settings matter only at the coarse step (tight Newton at 1/120 moves
+  bus 38 from 16.9 to 354.8 ms, bus 34 not at all; at 1/480 tight and loose agree within 2.6 ms). So E20's 35/39 is an
+  artefact of the trapezoidal rule at 1/120 s on the shipped data. The shipped-data CCT converges slowly and not
+  monotonically in the step (bus 34: 16.1, 268.4, 330.0, 232.4, 209.7 ms from 1/120 to 1/1920); 1/1920 is still 5 to
+  9 ms above backward Euler at 1/480 at buses 33, 34, 38 (231.6 vs 226.8, 209.7 vs 200.4, 136.8 vs 132.0).
 - The E20 clearance fix matters even at fine step: with stock clearance at 1/480, buses 30 and 34 fail at both certified
   CCTs (bus 34 by solver stop). At bus 38, stock clearance at 1/120 gives a CCT of 1.3 ms with spurious_clear set.
-- (b) With corrected xd2 at dt 1/120, buses 30, 33 and 34 are stable at both certified CCTs from 0.5 x'd up; bus 38 is
-  stable at beta 1 for every fraction and at beta 0.1 (132 ms) from 0.6 x'd up (0.5 x'd: CCT 130.5 ms, 1.5 ms below
-  the certified 132 ms; shipped xd2 with ra = 0: 124.4 ms). The CCT changes by at most 21 ms across 0.5 to 0.9 x'd at
-  any of the four buses.
-- (c) Real model behaviour, as far as pass 1 can say: with physically sized xd2, bus 38 at 0.5 x'd and the ra = 0 case
-  have CCTs 1.5 and 7.6 ms below the beta 0.1 certified CCT. That is the only place where a certified CCT fails in a
-  numerically clean run, and it is inside the spread produced by the choice of xd2 (130.5 to 135.2 ms) and by the step
-  size (pass 2 will say whether 1/120 is converged for the corrected data). The deceleration E20 called "non-physical
-  terminal-fault behaviour" is mostly a step-size artefact of the shipped data; at 1/480 the faulted machine accelerates
-  at all four buses (+0.38 to +0.76 Hz at clearing) although stator loss still averages 0.3 to 0.8 times tm.
+- (b) Once integrated accurately, the shipped xd2 and the corrected values give almost the same CCT: backward Euler at
+  1/480 with shipped data vs xd2 = 0.5 to 0.9 x'd differs by 18 to 40 ms at bus 30 (648.8 vs 609.3 to 630.3) and by at most 5 ms at buses 33, 34,
+  38. The corrected data are step-converged at 1/120 (1/120 vs 1/480 identical at 30, 33, 34; 1.6 ms at bus 38 for
+  0.75 x'd). Buses 30, 33, 34 are stable at both certified CCTs for every xd2 fraction. Bus 38 is stable at beta 1 for
+  every variant, and at beta 0.1 (132 ms) from 0.6 x'd up, not at 0.5 x'd (CCT 130.5 ms at both 1/120 and 1/480) and
+  not with shipped xd2 and ra = 0 (124.4 ms, 1/120 only).
+- (c) What is real: one marginal case. At bus 38 the classical-model beta 0.1 certified CCT (132 ms) is at the edge of
+  the full-order CCT, which is 130.5 to 136.8 ms across the converged variants (shipped data, backward Euler 132.0;
+  0.5 x'd 130.5; 0.75 x'd 132.0 at 1/480). That is a full-order model effect, not a numerical one, but it is within 2 ms
+  bisection tolerance of the certificate for the E20/E24 data choice. Everything else in the E20 "full" failures is
+  numerical. The deceleration E20 called "non-physical terminal-fault behaviour" is also numerical: at 1/1920 every
+  faulted machine accelerates during its fault (+0.42 to +0.93 Hz at clearing).
+
+### Step refinement of the E20/E24 headline (droop job, xd2 = 0.75 x'd)
+
+experiments/e24b/run_dt.py: the E24 co-simulation unchanged except the ANDES step (which is also the hold of K e).
+Buses 38, 29, 33, 31, 16, 19, 25 (the 7 worst), CCT in ms at dt 1/120 (E24) / 1/240 / 1/480:
+
+| bus | droop | K60 wide-area | K60 safe at cert_cct_s |
+|---|---|---|---|
+| 38 | 286.6 / 287.2 / 287.2 | 408.5 / 413.3 / 416.6 | yes / yes / yes |
+| 29 | 312.2 / 311.5 / 311.5 | 437.5 / 443.9 / 447.2 | yes / yes / yes |
+| 33 | 382.8 / 382.8 / 382.8 | 438.0 / 442.8 / 444.5 | yes / yes / yes |
+| 31 | 480.5 / 478.6 / 478.6 | 609.4 / 615.7 / 618.9 | yes / yes / yes |
+| 16 | 481.2 / 480.5 / 480.5 | 623.9 / 628.8 / 632.2 | yes / yes / yes |
+| 19 | 409.3 / 410.2 / 410.2 | 479.3 / 484.3 / 485.9 | yes / yes / yes |
+| 25 | 411.3 / 412.2 / 412.2 | 509.1 / 513.9 / 515.5 | yes / yes / yes |
+
+- Droop moves by at most 1.9 ms (inside the 2 ms bisection tolerance); 1/240 and 1/480 agree exactly.
+- K60 gains 4.8 to 9.7 ms when the step is refined: the hold of K e shortens with the step, as in the E24 classical
+  check. So E24's 1/120 numbers are slightly pessimistic for the wide-area controller, and the headline
+  286.6 -> 408.5 ms becomes 287.2 -> 416.6 ms at 1/480. No non-monotone bisection.
+- Safety: 7/7 stable at the K60 certified CCT at both finer steps. The other 32 buses were not rerun.
 
 ## Task 2: wide-area controller through a 50 Hz PMU with latency, ANDES full order
 
@@ -112,14 +153,13 @@ wr a0.2 and K60 with latency: not run yet (see Status).
 
 ## Limits
 
-- Task 1 shipped-data CCTs are not converged in step size; pass 2 is required before quoting any of them. The corrected
-  data were run at dt 1/120 only in pass 1.
+- Task 1 shipped-data trapezoidal CCTs are still drifting at 1/1920 (by up to 23 ms between 1/960 and 1/1920 at bus 34);
+  quote backward Euler at 1/480 or the corrected data instead.
 - "ra = 0" and the xd2 fractions are my choices, not data from any source.
 - kn24 runs use the e25 K (max entry difference 9.9e-4 from the proved e22 K). The safety result (39/39 at 150 ms) is an
   empirical check in one full-order model.
-- The E20/E24 headline numbers are all at dt 1/120. A step-refinement check (droop and K60, dt 1/240 and 1/480, buses 38,
-  29, 33, 31, 16, 19, 25, with the safety run at the K60 cert_cct_s; experiments/e24b/run_dt.py, kernel cnl-e24b-dt) is
-  queued; until it is in, 286.6 -> 408.5 ms and 39/39 are only known at 1/120.
+- The E20/E24 headline numbers are all at dt 1/120. The step-refinement check (droop and K60, dt 1/240 and 1/480) is
+  done for 7 buses; the other 32 buses are only known at 1/120.
 - Same actuator idealisation as E24 (5 ms lag TGOV1N, no turbine), GENROU rotor angles as the PMU signal (a real PMU
   measures bus voltage phasors), no packet loss or jitter, the 1 s cap gives lower bounds for 16 buses.
 - E24 found that a 1/120 s hold already costs 2 to 4% of CCT in the classical check; the 50 Hz hold here is coarser.
@@ -127,4 +167,4 @@ wr a0.2 and K60 with latency: not run yet (see Status).
 ## Files
 
 experiments/e24b/: xd2_check.py, cosim.py (copy of e24), cosim_pmu.py, run_pmu.py, cert_exit.py, kaggle_pack.py,
-summarize.py. results/e24b/: xd2_runs.jsonl, xd2.json, cert_exit.json, pmu_kn24_tau{0,50,100,150}.jsonl, summary.json.
+summarize.py, run_dt.py. results/e24b/: xd2_runs.jsonl, xd2_runs_pass2.jsonl, xd2.json, dt_{zero,wa}_dt{240,480}.jsonl, cert_exit.json, pmu_kn24_tau{0,50,100,150}.jsonl, summary.json.

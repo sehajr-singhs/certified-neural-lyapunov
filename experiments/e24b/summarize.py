@@ -16,6 +16,7 @@ def jl(fn):
 
 def xd2():
     runs = jl(os.path.join(R, "xd2_runs.jsonl"))
+    runs.update(jl(os.path.join(R, "xd2_runs_pass2.jsonl")))      # pass 2: dt 1/960, 1/1920, backward Euler, dt checks
     if not runs:
         return None
     buses = sorted({b for _, b in runs}); variants = sorted({v for v, _ in runs})
@@ -49,9 +50,30 @@ def xd2():
                                stable_at_cert_b0p1=table[str(b)][v]["cert_sector_adaptive_b0.1"]["stable"],
                                stable_at_cert_b1=table[str(b)][v]["cert_sector_adaptive_b1"]["stable"],
                                spurious_at_cert_b0p1=table[str(b)][v]["cert_sector_adaptive_b0.1"]["spurious_clear"])
-                       for v in ["base", "dt240", "dt480", "tight", "dt480_tight", "nofix", "nofix_dt480"] if v in table[str(b)]}
+                       for v in ["base", "dt240", "dt480", "dt960", "dt1920", "tight", "dt480_tight", "nofix", "nofix_dt480", "beuler",
+                                 "beuler_dt480", "xd2_0.5", "xd2_0.5_dt480", "xd2_0.75", "xd2_0.75_dt480"] if v in table[str(b)]}
     return dict(buses=buses, variants=variants, table=table, xd2_frac_first_stable_at_cert_b0p1=first_stable,
                 numerical_checks=num)
+
+
+def dtcheck():
+    """Step refinement of the E24 headline: droop (K = 0) and K60 at dt 1/120 (E24 files), 1/240, 1/480."""
+    z = jl(os.path.join(ROOT, "results", "e24", "cct_zero.jsonl")); w = jl(os.path.join(ROOT, "results", "e24", "cct_wa.jsonl"))
+    d = {k: jl(os.path.join(R, f"dt_{k}.jsonl")) for k in ["zero_dt240", "zero_dt480", "wa_dt240", "wa_dt480"]}
+    if not all(d.values()):
+        return None
+    per = {}
+    for b in sorted(d["wa_dt480"]):
+        per[str(b)] = dict(droop_cct_s={"120": z[b]["andes_cct_s"], "240": d["zero_dt240"][b]["andes_cct_s"], "480": d["zero_dt480"][b]["andes_cct_s"]},
+                           k60_cct_s={"120": w[b]["andes_cct_s"], "240": d["wa_dt240"][b]["andes_cct_s"], "480": d["wa_dt480"][b]["andes_cct_s"]},
+                           k60_safe_at_cert={"120": w[b]["fixed"]["wa_cert_cct"]["stable"], "240": d["wa_dt240"][b]["fixed"]["wa_cert_cct"]["stable"],
+                                             "480": d["wa_dt480"][b]["fixed"]["wa_cert_cct"]["stable"]},
+                           non_monotone_any=any(r[b]["bisect_log"][-1][1] for r in d.values()))
+    dd = [1e3 * abs(v["droop_cct_s"][k] - v["droop_cct_s"]["120"]) for v in per.values() for k in ("240", "480")]
+    dw = [1e3 * (v["k60_cct_s"][k] - v["k60_cct_s"]["120"]) for v in per.values() for k in ("240", "480")]
+    return dict(buses=[int(b) for b in per], per_bus=per, droop_max_abs_change_ms=max(dd), k60_change_ms_min=min(dw),
+                k60_change_ms_max=max(dw), worst_bus_38=dict(droop=per["38"]["droop_cct_s"], k60=per["38"]["k60_cct_s"]),
+                safety_all_stable=all(all(v["k60_safe_at_cert"].values()) for v in per.values()))
 
 
 def droop():
@@ -108,9 +130,12 @@ if __name__ == "__main__":
     if x:
         json.dump(x, open(os.path.join(R, "xd2.json"), "w"), indent=1)
     s = pmu()
+    s["_dt_check_e24_headline"] = dtcheck()
     json.dump(s, open(os.path.join(R, "summary.json"), "w"), indent=1)
     for k, v in s.items():
-        if not k.startswith("k0grid"):
+        if k == "_dt_check_e24_headline":
+            print(k, {kk: vv for kk, vv in (v or {}).items() if kk != "per_bus"})
+        elif not k.startswith("k0grid"):
             print(k, {kk: vv for kk, vv in v.items() if kk not in ("per_bus",)})
         else:
             print(k, v)
