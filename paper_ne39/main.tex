@@ -83,8 +83,8 @@ steps (Section~\ref{sec:results}).
 \item Validated integration of the fault-on and post-fault flow that proves each bus fault's CCT itself, within
 \NvRatioMin{} to \NvRatioMax{} of the simulated value (Section~\ref{sec:methodB}).
 \item Certificate-in-the-loop wide-area synthesis ($Y = KQ$): the gain and its interval-proved certificate come from one
-convex problem. It beats droop in simulation at every bus in the classical model and in ANDES full order, and its proved
-CCT exceeds droop's on every bus (Section~\ref{sec:methodC}, \ref{sec:control}). Extensions give a proved cone for a neural
+convex problem. It is never worse than droop in simulation at any bus, in the classical model and in ANDES full order, and on the same
+boxes its proved CCT exceeds droop's at \NwaCertBeatUni{} of \Nnbus{} buses (Section~\ref{sec:methodC}, \ref{sec:control}). Extensions give a proved cone for a neural
 residual and a gain-norm bound aimed at latency.
 \item A full accounting of what failed or was wrong, including two bugs we found in our own code (Section~\ref{sec:neg}).
 \end{enumerate}
@@ -92,7 +92,8 @@ residual and a gain-norm bound aimed at latency.
 \paragraph{What is not claimed.}
 The proofs are for the classical second-order machine model with constant EMFs and constant-impedance loads. The
 full-order results are simulations, not proofs. ``Provably beats droop'' means the wide-area controller's proved
-guarantee is larger than the best guarantee we can prove for droop, at every bus; it does not mean we prove its true
+guarantee is larger than droop's: on the same boxes at every bus, and larger than droop's best (adaptive-box) guarantee at
+\NwaCertBeatAdapt{} of \Nnbus{} buses and at the worst bus. It does not mean we prove its true
 CCT exceeds droop's true CCT, which we show only by simulation. The certificate does not yet include communication
 delay. Capped clearing times (stable at the 1 s cap) are lower bounds.
 
@@ -354,7 +355,7 @@ region certificate. Dashed: proved equals simulated.}\label{fig:e19}
 \paragraph{A learned decentralized controller does not beat droop here.} We tried to certify, and then to train for
 certifiability, the decentralized monotone neural controller of \cite{cui2022lyapunov}, in which each machine's output
 depends only on its own frequency. Such a policy is a nonlinear droop, and with only local frequency as input,
-high-gain droop is already close to the best such policy. The policy trained in that setting has zero slope on one side
+none of the policies we trained or certified did better than the existing high-gain droop. The policy trained in that setting has zero slope on one side
 of nominal frequency for \NnnZero{} of \NnMach{} generators. A zero response lies inside every sector, and the worst-case
 linearization then has a real part of \NnnEig{} (positive), so no sector certificate with $\beta>0$ exists for it.
 A sign-aware certificate, which treats the two sides of nominal frequency separately, is \NsignStatus{} even at
@@ -370,7 +371,8 @@ actuator limits. The synthesis takes \NwaSolveS{} s and the result is interval-p
 The worst-bus simulated CCT rises from \NdrSimMin{} to \NwaSimMin{} ms (+\NwaGainWorst\%) and the median from \NdrSimMed{}
 to \NwaSimMed{} ms; the wide-area controller is longer on \NwaBetter{} buses (by \NwaGainLo{} to \NwaGainHi{} ms) and
 shorter on \NwaWorse{}. The worst proved CCT on these boxes rises from \NdrCertMin{} to \NwaCertMin{} ms, \NwaCertX{}
-times, and exceeds the \NdrCertAdaptMin{} ms that droop reaches with its own adaptive boxes; the proved ellipsoid's
+times; it is longer than droop's proved CCT on the same boxes at \NwaCertBeatUni{} of \Nnbus{} buses, and longer than droop's
+best certificate (adaptive boxes, worst bus \NdrCertAdaptMin{} ms) at \NwaCertBeatAdapt{} (not at bus \NwaCertLoseAdapt); the proved ellipsoid's
 geometric-mean semi-axis is \NwaVolX{} times droop's. A smaller gain bound ($K_{20}$) gives \NwaTSimMin{} ms worst-bus
 and \NwaTCertMin{} ms proved, so most of the gain comes early.
 

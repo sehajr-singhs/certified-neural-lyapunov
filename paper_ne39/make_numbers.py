@@ -225,6 +225,11 @@ def vs_droop(f, tag, tol=0.0015):
     return bet, wor
 vs_droop("cct_wa_k60_d0.5_w4", "wa")
 put("drCertAdaptMin", m["busMinB"], source="results/e16/cct_bus.json")
+W60c = rows(J("e22", "cct_wa_k60_d0.5_w4.json")); CB = {r["bus"]: r for r in brows}
+S = "results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json and results/e16/cct_bus.json"
+put("waCertBeatUni", sum(W60c[x]["cert_cct_s"] > D0R[x]["cert_cct_s"] for x in W60c), "{:d}", S)
+put("waCertBeatAdapt", sum(W60c[x]["cert_cct_s"] > CB[x]["cert_sector_adaptive_b0.1"] for x in W60c), "{:d}", S)
+put("waCertLoseAdapt", ", ".join(str(x) for x in sorted(W60c) if W60c[x]["cert_cct_s"] <= CB[x]["cert_sector_adaptive_b0.1"]) or "none", source=S)
 
 # ==== E23 residual
 S = "results/e22/wa_k20_d0.5_w4_gamma.json"; gm = J("e22", "wa_k20_d0.5_w4_gamma.json")

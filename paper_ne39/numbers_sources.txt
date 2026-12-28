@@ -196,6 +196,9 @@
 \NwaGainHi = 453    <- results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json
 \NwaWorseBuses = none    <- results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json
 \NdrCertAdaptMin = 93    <- results/e16/cct_bus.json
+\NwaCertBeatUni = 39    <- results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json and results/e16/cct_bus.json
+\NwaCertBeatAdapt = 38    <- results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json and results/e16/cct_bus.json
+\NwaCertLoseAdapt = 30    <- results/e22/cct_wa_k60_d0.5_w4.json vs cct_wa_k0_d0.5_w4.json and results/e16/cct_bus.json
 \NgammaProved = 0.805    <- results/e22/wa_k20_d0.5_w4_gamma.json
 \NgammaLogdet = -35.3    <- results/e22/wa_k20_d0.5_w4_gamma.json
 \NgammaPivots = 129    <- results/e22/wa_k20_d0.5_w4_gamma.json
