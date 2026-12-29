@@ -25,7 +25,7 @@
 \begin{abstract}
 Formal safety guarantees for learned controllers are often limited by the geometry of the verifier rather than by the plant. CROWN, beta-CROWN, SMT, and branch-and-bound methods bound a neural policy or Lyapunov function by subdividing an input region, so their cell count grows exponentially with state dimension. We present a general alternative for continuous-time control-affine systems whose nonlinear channels have rigorous scalar sector bounds. A Lur'e S-procedure, written in a convex inverse-Lyapunov form, produces a certificate by maximizing $\log\det Q$; a directed interval Cholesky check then removes trust in the floating-point solver. The same program can synthesize a linear controller through the change of variables $Y=KQ$, and can certify a Lipschitz-bounded learned residual inside a cone.
 
-The only full instance in this paper is the \NState-state lossy New England \NBus-bus grid, used as a flagship case study rather than as a domain restriction. The adaptive sector certificate covers a median \NCoverage\% of a simulated boundary over \NDirs{} directions, proves bus-fault clearing intervals from \NCctMin{} to \NCctMax{} ms, and encloses a residual with gain $\gamma=\NGamma$ after an interval check with \NGammaPivots{} pivots. Adding a spectral-normalized residual changes clearing times by only \NResidualGainMin{} to \NResidualGainMax{} ms where it helps, and never shortens them in the comparison. The cone is conservative, and the linear controller already saturates the actuators. A \NROASixDim-D to \NROATenDim-D neural-verification ladder is reported as diagnosis: its sampling and projected-gradient results are estimates, while the quadratic and sector results are the formal certificates. A non-grid benchmark is proposed but explicitly not run.
+The flagship instance in this paper is the \NState-state lossy New England \NBus-bus grid, used as a case study rather than as a domain restriction. The adaptive sector certificate covers a median \NCoverage\% of a simulated boundary over \NDirs{} directions, proves bus-fault clearing intervals from \NCctMin{} to \NCctMax{} ms, and encloses a residual with gain $\gamma=\NGamma$ after an interval check with \NGammaPivots{} pivots. Adding a spectral-normalized residual changes clearing times by only \NResidualGainMin{} to \NResidualGainMax{} ms where it helps, and never shortens them in the comparison. The cone is conservative, and the linear controller already saturates the actuators. A \NROASixDim-D to \NROATenDim-D neural-verification ladder is reported as diagnosis: its sampling and projected-gradient results are estimates, while the quadratic and sector results are the formal certificates. As a non-grid test, the same pipeline certifies a \NManipStateMax-state region of a normalized 6-DOF manipulator in \NManipSynthMax\,s with \NManipPivMax{} interval pivots, while an interval box branch-and-bound baseline with a \NManipBnbCap\,s cap times out at every tested dimension from \NManipStateMin{} to \NManipStateMax{}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -47,10 +47,10 @@ The contributions are:
   \item a Q-form Lur'e S-procedure that keeps certificate synthesis convex and supports certificate-in-the-loop controller synthesis through $Y=KQ$;
   \item an interval Cholesky proof of the negated LMI, with box adaptation and a clear accounting of proof pivots;
   \item a cone construction for Lipschitz-bounded learned residuals, using spectral normalization and the same LMI;
-  \item a flagship \NState-state case study, without a robotics benchmark result, and an honest report of where neural certificate families failed in the E13 to E16 ladder.
+  \item a flagship \NState-state case study, a normalized 6-DOF manipulator benchmark (\NManipStateMax-state), and an honest report of where neural certificate families failed in the E13 to E16 ladder.
 \end{itemize}
 
-The paper is organized as follows. Section~II defines the system class. Section~III gives the algorithm and exact conditions. Section~IV presents the only fully run instance. Section~V explains the neural-verification ladder. Section~VI gives a checklist and a proposed, not-run evaluation in a new domain. Sections~VII and VIII discuss related work and limitations.
+The paper is organized as follows. Section~II defines the system class. Section~III gives the algorithm and exact conditions. Section~IV presents the grid case study. Section~V explains the neural-verification ladder. Section~VI gives a checklist for a new domain and the non-grid manipulator benchmark. Sections~VII and VIII discuss related work and limitations.
 
 \section{Problem Statement and General System Class}
 
@@ -196,7 +196,7 @@ The certificate proves post-event invariance. To turn that into a critical clear
 
 The algorithm avoids a neural branch-and-bound tree whose cells grow like $\NBranchBase^d$. Its main search cost is one convex program per box update and one interval proof per accepted candidate. The interval Cholesky cost grows with the LMI dimension and with the number of pivots. That cost is visible and auditable: the flagship base certificate has \NEPivots{} pivots and the cone check has \NGammaPivots{}.
 
-\section{Case Study: The Only Full Instance}
+\section{Case Study: 19-State Grid}
 
 The flagship instance is the classical lossy New England NE39 grid. NE39 is a standard \NBus-bus benchmark with \NMachine{} synchronous machines. A lossy grid retains line conductances, so the transfer terms are not forced to be lossless. The model has \NState{} coordinates after removing the uniform angle reference. A droop is local frequency feedback: a frequency deviation changes the commanded power. Every droop actuator is saturated inside the certificate, including the flat portions of the limiter.
 
@@ -220,7 +220,7 @@ E14 trains a region-of-attraction neural Lyapunov function from the quadratic fl
 
 E16 changes the proof object rather than asking a neural verifier to tile the full input box. It includes saturation in the sector decomposition, adapts boxes, and verifies the LMI with interval arithmetic. The comparison is instructive: the neural results are useful for diagnosis and initialization, while the sector cone is the object that scales to the full physical state in this paper.
 
-\section{What a New Domain Needs and a Proposed Evaluation}
+\section{What a New Domain Needs and a Non-Grid Benchmark}
 
 A new physical-AI domain can use the method if it supplies the following inputs:
 
@@ -233,8 +233,10 @@ A new physical-AI domain can use the method if it supplies the following inputs:
   \item a clear distinction between formal certificates, simulation comparisons, and counterexample searches.
 \end{itemize}
 
-\paragraph{Proposed evaluation, not run.}
-The next evaluation should instantiate the same pipeline on a non-grid physical system, such as a multi-joint manipulator or a coupled multi-drone model. The experiment should define the coordinates, actuator saturations, nonlinear couplings, operating boxes, and safety guards before any controller training. It should compare a neural verifier, a box-wide quadratic certificate, and the adaptive sector-cone certificate at matched precision. No result, benchmark number, or robotics conclusion is claimed here: this evaluation is proposed and was not run in this paper.
+\paragraph{Manipulator benchmark.}
+The E34 benchmark instantiates the pipeline on a normalized 6-DOF rigid-chain manipulator with state $(q,\dot q)$ of dimension \NManipStateMax{}. The mass matrix is a constant diagonal special case, the joints have viscous damping, the potential contains $\sin q_i$, $\cos q_i-1$ and $\sin(q_i-q_j)$ couplings, and the motor torque is limited to $\pm\NManipTorqueMax$. The scalar sectors are evaluated on the position box, the saturation residual is a sector channel, and the Q-form synthesis with $\beta=\NManipBeta$ maximizes $\log\det Q$ with $Y=KQ$. Each accepted certificate is checked by an interval Cholesky at 50 decimal digits. Table~\ref{tab:manip} reports dimensions \NManipStateMin{} to \NManipStateMax{}. The interval check passed on \NManipPassed{} of \NManipN{} rows, with synthesis time \NManipSynthMin{} to \NManipSynthMax\,s and \NManipPivMin{} to \NManipPivMax{} pivots. The baseline is an interval box branch-and-bound on the same nonlinear decrease inequality, not an $\alpha,\beta$-CROWN run, and it timed out at the \NManipBnbCap\,s cap on \NManipBnbTimeouts{} of \NManipN{} rows including the 4-state case. This shows that the method extends beyond the grid; it does not show that a neural residual helps on the arm, and the multi-drone model and a weight-specific CROWN comparison remain proposed and not run.
+
+\input{manip_table}
 
 The open gaps are clear. Communication latency and delay should be placed inside the certificate with a Lyapunov-Krasovskii functional. Piecewise sectors could reduce conservatism by joining local inequalities without returning to full branch-and-bound. Local CROWN tightening of the actual neural weights could complement the global cone, especially when the spectral product is loose. These are extensions of the interface, not hidden results.
 
@@ -255,13 +257,13 @@ The method is not a free theorem for arbitrary neural controllers. Its limitatio
   \item The interval proof checks the declared model. Unmodeled sensor noise, actuator dynamics, delay, and parameter drift need their own channels or robust margins.
   \item The cone can be much looser than local bounds on the actual neural weights. The case study shows that a proved residual may add almost no performance when the linear controller already saturates the actuators.
   \item Validated event integration is more expensive than a floating-point simulation and must account for every vector-field switch. A post-fault invariant set does not by itself prove the fault-on trajectory reaches it.
-  \item The case study is one lossy NE39 instance. It demonstrates a general method but does not establish performance on robotics, aerospace, or other physical systems.
-  \item The E13 and E14 sampling and projected-gradient searches are estimates, not formal certificates. The proposed non-grid evaluation is explicitly not run.
+  \item The grid case study is one lossy NE39 instance. The non-grid result is one normalized manipulator model with a constant diagonal mass matrix. Neither establishes performance on aerospace systems or on a broad class of robots.
+  \item The E13 and E14 sampling and projected-gradient searches are estimates, not formal certificates. The multi-drone benchmark and the neural residual on the manipulator are proposed and not run.
 \end{itemize}
 
 \section*{Reproducibility}
 
-All measured values in this manuscript are generated by \texttt{paper\_p3/make\_numbers.py} from checked-in result files. The source mapping is in \texttt{paper\_p3/numbers\_sources.txt}. The two figures are generated by \texttt{paper\_p3/make\_figures.py}; their backgrounds are transparent and their plotted case-study values are loaded from the same JSON files. The paper reports no robotics benchmark result.
+All measured values in this manuscript are generated by \texttt{paper\_p3/make\_numbers.py} from checked-in result files. The source mapping is in \texttt{paper\_p3/numbers\_sources.txt}. The two figures are generated by \texttt{paper\_p3/make\_figures.py}; their backgrounds are transparent and their plotted case-study values are loaded from the same JSON files. The manipulator benchmark values come from results/e34/summary.json. The multi-drone benchmark and a weight-specific CROWN comparison are not run.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

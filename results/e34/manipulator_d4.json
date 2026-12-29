@@ -1,0 +1,196 @@
+{
+  "status": "optimal",
+  "wall_time_s": 0.21544910001102835,
+  "state_dim": 4,
+  "joints": 2,
+  "channels": 7,
+  "trig_channels": 5,
+  "lmi_variables": 25,
+  "lmi_matrix_dim": 11,
+  "q_half": 0.29574575999999997,
+  "v_half": 0.4214784000000001,
+  "logdet_Q": -8.922334319776928,
+  "Q": [
+    [
+      0.08746554580653566,
+      6.989081796538448e-05,
+      -0.018359452948957976,
+      3.815848232944209e-05
+    ],
+    [
+      6.989081796538448e-05,
+      0.08746554580671813,
+      3.896016313330884e-05,
+      -0.01823288652826648
+    ],
+    [
+      -0.018359452948957976,
+      3.896016313330884e-05,
+      0.14573242466496777,
+      -0.009166709998792604
+    ],
+    [
+      3.815848232944209e-05,
+      -0.01823288652826648,
+      -0.009166709998792604,
+      0.12727270657876386
+    ]
+  ],
+  "T": [
+    0.00437971085651006,
+    0.004854461406554942,
+    0.41021554475979205,
+    0.472396946305714,
+    0.17844685774263233,
+    10.380273168222457,
+    20.259184698620235
+  ],
+  "Y": [
+    [
+      -9.650209102114425e-06,
+      -4.045867075485383e-08,
+      -10.380258852097185,
+      -4.3709940746475796e-07
+    ],
+    [
+      1.051457304310361e-07,
+      -1.553113434820703e-05,
+      -6.764061990624227e-07,
+      -18.758482678027864
+    ]
+  ],
+  "K": [
+    [
+      -15.427838459383187,
+      -1.0902635684750357,
+      -73.514101384693,
+      -5.446358869679762
+    ],
+    [
+      -1.9739205519835963,
+      -31.81622247145929,
+      -9.842279267411103,
+      -152.65433392856625
+    ]
+  ],
+  "extent": [
+    0.29574574520445035,
+    0.2957457452047588,
+    0.3817491645897444,
+    0.3567530050031308
+  ],
+  "certified_region": {
+    "coordinate_half_width": [
+      0.29574574520445035,
+      0.2957457452047588,
+      0.3817491645897444,
+      0.3567530050031308
+    ],
+    "position_half_width_min": 0.29574574520445035,
+    "position_half_width_max": 0.2957457452047588,
+    "velocity_half_width_min": 0.3567530050031308,
+    "velocity_half_width_max": 0.3817491645897444,
+    "ellipsoid_volume": 0.05699141886267868
+  },
+  "interval": {
+    "precision_digits": 50,
+    "passed": true,
+    "lmi_passed": true,
+    "q_passed": true,
+    "box_passed": true,
+    "lmi_pivots": 11,
+    "q_pivots": 4,
+    "pivots": 15,
+    "lmi_min_pivot_lower": 3.435305611805914e-05,
+    "q_min_pivot_lower": 0.08746548995928254,
+    "box_min_margin_lower": 8.751259453210203e-09,
+    "time_s": 0.21544910001102835
+  },
+  "sector_labels": [
+    "sin_q_1",
+    "sin_q_2",
+    "cos_q_1_minus_1",
+    "cos_q_2_minus_1",
+    "sin_q_1_minus_q_2",
+    "sat_residual_1",
+    "sat_residual_2"
+  ],
+  "adaptive": {
+    "accepted": [
+      {
+        "step": 0,
+        "q_half": 0.18,
+        "v_half": 0.3,
+        "status": "optimal",
+        "wall_time_s": 0.24014120000356343,
+        "interval_passed": true,
+        "logdet_Q": -12.82899337295666,
+        "accepted": true
+      },
+      {
+        "step": 1,
+        "q_half": 0.21239999999999998,
+        "v_half": 0.336,
+        "status": "optimal",
+        "wall_time_s": 0.17263780000212137,
+        "interval_passed": true,
+        "logdet_Q": -11.52015276393275,
+        "accepted": true
+      },
+      {
+        "step": 2,
+        "q_half": 0.25063199999999997,
+        "v_half": 0.37632000000000004,
+        "status": "optimal",
+        "wall_time_s": 0.12176759999420028,
+        "interval_passed": true,
+        "logdet_Q": -10.217164161991784,
+        "accepted": true
+      },
+      {
+        "step": 3,
+        "q_half": 0.29574575999999997,
+        "v_half": 0.4214784000000001,
+        "status": "optimal",
+        "wall_time_s": 0.21544910001102835,
+        "interval_passed": true,
+        "logdet_Q": -8.922334319776928,
+        "accepted": true
+      }
+    ],
+    "attempts": [],
+    "steps": 4
+  },
+  "bnb": {
+    "method": "analytic_interval_box_branch_and_bound",
+    "auto_lirpa_available": false,
+    "timeout_cap_s": 5.0,
+    "runtime_s": 5.002426599996397,
+    "timed_out": true,
+    "completed": false,
+    "nodes_proved": 586,
+    "nodes_split": 1378,
+    "nodes_pending": 793,
+    "max_queue": 804,
+    "max_interval_upper_bound": 47.25481995733245,
+    "violation": null
+  },
+  "model_dimension": 4,
+  "exact_model": {
+    "name": "normalized_rigid_chain_6dof",
+    "state": "x=[q_1,...,q_6,qd_1,...,qd_6]",
+    "state_dim": 4,
+    "dof": 6,
+    "mass_matrix": "M(q)=diag(m_i), a constant diagonal special case of M(q)",
+    "coriolis_matrix": "C(q,qd)=diag(d_i), viscous C qd",
+    "gravity": "g_i=a_i sin(q_i)+c_i(cos(q_i)-1)+sum_j b_ij sin(q_i-q_j)",
+    "torque": "tau_i=clip((Kx)_i,-2.5,2.5)",
+    "equilibrium": "q=0, qd=0, tau=0",
+    "sector_channels": [
+      "sin(q_i)",
+      "cos(q_i)-1",
+      "sin(q_i-q_(i+1))",
+      "sat(Kx)-Kx"
+    ]
+  }
+}
