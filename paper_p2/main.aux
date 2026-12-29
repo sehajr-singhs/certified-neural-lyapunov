@@ -1,0 +1,93 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{cui2022lyapunov,chang2019neural,manek2019stable}
+\citation{yang2024lyapunov,shi2024certified}
+\citation{zhang2018crown,xu2020autolirpa,wang2021betacrown,katz2017reluplex,katz2019marabou}
+\citation{singhcompanion}
+\citation{chiang1989energy,kundur1994power,tarbouriech2011saturating,zaccarian2011antiwindup}
+\citation{athay1979practical,varaiya1985direct,nishikawa2015comparative}
+\citation{chiang1989energy}
+\citation{chow1992toolbox,cui2021andes,zimmerman2011matpower}
+\citation{singhcompanion}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{eq:controller}{{1}{1}{Introduction}{equation.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Certified interconnection. The fixed linear wide-area term, local droop, and learned residual enter the actuator saturation. The residual is constrained by the sector cone before the closed-loop certificate is reused.}}{1}{figure.1}\protected@file@percent }
+\newlabel{fig:block}{{1}{1}{Certified interconnection. The fixed linear wide-area term, local droop, and learned residual enter the actuator saturation. The residual is constrained by the sector cone before the closed-loop certificate is reused}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Model and the NE39{} setting}{1}{section.2}\protected@file@percent }
+\newlabel{eq:lure}{{2}{1}{Model and the \Ngrid {} setting}{equation.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Sector-cone certificate}{1}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Lur'e sector decomposition}{1}{subsection.3.1}\protected@file@percent }
+\citation{boyd1994lmi,megretski1997iqc,khalil2002nonlinear}
+\citation{miyato2018spectral}
+\citation{cui2022lyapunov,chang2019neural}
+\citation{chaudhuri2004wide,wu2004evaluation,phadke2008synchronized,fridman2014introduction}
+\newlabel{eq:cone}{{3}{2}{Lur'e sector decomposition}{equation.3}{}}
+\newlabel{eq:qform}{{4}{2}{Lur'e sector decomposition}{equation.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}The certified cone}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Lipschitz normalization}{2}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:normalization}{{5}{2}{Lipschitz normalization}{equation.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Residual architecture and training inside the cone}{2}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Existing bus-fault evaluation. Each bar is the simulated residual CCT minus the corresponding wide-area baseline CCT, computed from the stored result JSON. Positive bars are gains; the cone certificate does not imply that every bar must be positive.}}{2}{figure.2}\protected@file@percent }
+\newlabel{fig:residual}{{2}{2}{Existing bus-fault evaluation. Each bar is the simulated residual CCT minus the corresponding wide-area baseline CCT, computed from the stored result JSON. Positive bars are gains; the cone certificate does not imply that every bar must be positive}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results on the existing 19{}-state system}{2}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Cone radius and bus-fault residual}{2}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Decentralized learning and monolithic Lyapunov routes}{2}{subsection.5.2}\protected@file@percent }
+\citation{boyd1994lmi,megretski1997iqc,khalil2002nonlinear}
+\citation{lohner1987enclosing,nedialkov1999validated,moore2009interval}
+\citation{zhang2018crown,xu2020autolirpa,wang2021betacrown,katz2017reluplex,katz2019marabou}
+\citation{pai1989energy,athay1979practical,varaiya1985direct,anghel2013algorithmic}
+\citation{cui2022lyapunov,chang2019neural,manek2019stable,liu2024lyznet}
+\citation{chaudhuri2004wide,wu2004evaluation,phadke2008synchronized}
+\citation{milanese1985setmembership}
+\citation{ieee2800,nercibr2023,nercbess2023}
+\bibstyle{IEEEtranN}
+\bibdata{refs}
+\bibcite{cui2022lyapunov}{{1}{2022}{{Cui and Zhang}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Latency boundary}{3}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Related work and deployment constraints}{3}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Where the residual can still win}{3}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Planned residual experiments. Every entry is explicitly \textbf  {pending} and has no quantitative result in this paper.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:planned}{{I}{3}{Planned residual experiments. Every entry is explicitly \textbf {pending} and has no quantitative result in this paper}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Limitations and open problems}{3}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion}{3}{section.8}\protected@file@percent }
+\bibcite{chang2019neural}{{2}{2019}{{Chang et~al.}}{{Chang, Roohi, and Gao}}}
+\bibcite{manek2019stable}{{3}{2019}{{Manek and Kolter}}{{}}}
+\bibcite{yang2024lyapunov}{{4}{2024}{{Yang et~al.}}{{Yang, Dai, Shi, Hsieh, Tedrake, and Zhang}}}
+\bibcite{shi2024certified}{{5}{2024}{{Shi et~al.}}{{Shi, Li, Hsieh, and Zhang}}}
+\bibcite{zhang2018crown}{{6}{2018}{{Zhang et~al.}}{{Zhang, Weng, Chen, Hsieh, and Daniel}}}
+\bibcite{xu2020autolirpa}{{7}{2020}{{Xu et~al.}}{{Xu, Shi, Zhang, Wang, Chang, Huang, Kailkhura, Lin, and Hsieh}}}
+\bibcite{wang2021betacrown}{{8}{2021}{{Wang et~al.}}{{Wang, Zhang, Xu, Lin, Jana, Hsieh, and Kolter}}}
+\bibcite{katz2017reluplex}{{9}{2017}{{Katz et~al.}}{{Katz, Barrett, Dill, Julian, and Kochenderfer}}}
+\bibcite{katz2019marabou}{{10}{2019}{{Katz et~al.}}{{Katz, Huang, Ibeling, Julian, Lazarus, Lim, Narodytska, Pak, Urban, Zhang, and Kochenderfer}}}
+\bibcite{singhcompanion}{{11}{}{{Singh}}{{}}}
+\bibcite{chiang1989energy}{{12}{1989}{{Chiang}}{{}}}
+\bibcite{kundur1994power}{{13}{1994}{{Kundur}}{{}}}
+\bibcite{tarbouriech2011saturating}{{14}{2011}{{Tarbouriech et~al.}}{{Tarbouriech, Garcia, da~Silva, and Queinnec}}}
+\bibcite{zaccarian2011antiwindup}{{15}{2011}{{Zaccarian and Teel}}{{}}}
+\bibcite{athay1979practical}{{16}{1979}{{Athay et~al.}}{{Athay, Podmore, and Virmani}}}
+\bibcite{varaiya1985direct}{{17}{1985}{{Varaiya et~al.}}{{Varaiya, Wu, and Chen}}}
+\bibcite{nishikawa2015comparative}{{18}{2015}{{Nishikawa and Motter}}{{}}}
+\bibcite{chow1992toolbox}{{19}{1992}{{Chow and Cheung}}{{}}}
+\bibcite{cui2021andes}{{20}{2021}{{Cui et~al.}}{{Cui, Li, and Tomsovic}}}
+\bibcite{zimmerman2011matpower}{{21}{2011}{{Zimmerman et~al.}}{{Zimmerman, Murillo-S{\'a}nchez, and Thomas}}}
+\bibcite{boyd1994lmi}{{22}{1994}{{Boyd et~al.}}{{Boyd, El~Ghaoui, Feron, and Balakrishnan}}}
+\bibcite{megretski1997iqc}{{23}{1997}{{Megretski and Rantzer}}{{}}}
+\bibcite{khalil2002nonlinear}{{24}{2002}{{Khalil}}{{}}}
+\bibcite{miyato2018spectral}{{25}{2018}{{Miyato et~al.}}{{Miyato, Kataoka, Koyama, and Yoshida}}}
+\bibcite{chaudhuri2004wide}{{26}{2004}{{Chaudhuri et~al.}}{{Chaudhuri, Majumder, and Pal}}}
+\bibcite{wu2004evaluation}{{27}{2004}{{Wu et~al.}}{{Wu, Tsakalis, and Heydt}}}
+\bibcite{phadke2008synchronized}{{28}{2008}{{Phadke and Thorp}}{{}}}
+\bibcite{fridman2014introduction}{{29}{2014}{{Fridman}}{{}}}
+\bibcite{lohner1987enclosing}{{30}{1987}{{Lohner}}{{}}}
+\bibcite{nedialkov1999validated}{{31}{1999}{{Nedialkov et~al.}}{{Nedialkov, Jackson, and Corliss}}}
+\bibcite{moore2009interval}{{32}{2009}{{Moore et~al.}}{{Moore, Kearfott, and Cloud}}}
+\bibcite{pai1989energy}{{33}{1989}{{Pai}}{{}}}
+\bibcite{anghel2013algorithmic}{{34}{2013}{{Anghel et~al.}}{{Anghel, Milano, and Papachristodoulou}}}
+\bibcite{liu2024lyznet}{{35}{2024}{{Liu et~al.}}{{Liu, Meng, Fitzsimmons, and Zhou}}}
+\bibcite{milanese1985setmembership}{{36}{1985}{{Milanese and Tempo}}{{}}}
+\bibcite{ieee2800}{{37}{2022}{{IEEE}}{{}}}
+\bibcite{nercibr2023}{{38}{2023{}}{{North American Electric Reliability Corporation}}{{}}}
+\bibcite{nercbess2023}{{39}{2023{}}{{North American Electric Reliability Corporation}}{{}}}
+\gdef \@abspage@last{5}

@@ -48,10 +48,10 @@ def arrow(ax, x0, y0, x1, y1):
 
 
 def make_block_diagram():
-    fig, ax = plt.subplots(figsize=(7.0, 2.55))
+    fig, ax = plt.subplots(figsize=(8.6, 2.55))
     fig.patch.set_alpha(0)
     ax.set_facecolor("none")
-    ax.set_xlim(0, 10.7)
+    ax.set_xlim(0, 12.4)
     ax.set_ylim(0, 3.25)
     ax.axis("off")
 
@@ -78,9 +78,9 @@ def make_block_diagram():
     arrow(ax, 4.70, 1.58, 4.98, 1.58)
     arrow(ax, 6.35, 1.58, 6.70, 1.58)
 
-    ax.text(8.95, 1.72, "fixed certificate\nlearned residual\ninside the cone", ha="center", va="center",
+    ax.text(10.25, 1.72, "fixed certificate\nlearned residual\ninside the cone", ha="center", va="center",
             fontsize=7.5, linespacing=1.35)
-    fig.tight_layout(pad=0.2)
+    fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=0.98)
     save(fig, "block_diagram")
 
 
