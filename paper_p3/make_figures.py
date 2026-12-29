@@ -94,7 +94,8 @@ def case_study() -> None:
     cone.set_xlim(0, 1.0)
     cone.set_ylim(-1.0, 1.0)
     cone.set_xlabel(r"$\|x\|$")
-    cone.set_ylabel(r"$\|\phi(x)\|$")
+    cone.set_ylabel(r"$\|\phi(x)\|$", labelpad=9)
+    cone.tick_params(axis="y", pad=3)
     cone.plot([0, 1], [0, gamma["gamma_proved"]], color=INK, linewidth=1.1)
     cone.plot([0, 1], [0, -gamma["gamma_proved"]], color=INK, linewidth=1.1)
     cone.add_patch(
@@ -124,7 +125,7 @@ def case_study() -> None:
     chart.text(0, values[0] + max(values) * 0.04, f"{values[0]:.1f}%", ha="center", va="bottom")
     chart.text(1, values[1] + max(values) * 0.04, f"{values[1]:.0f} ms", ha="center", va="bottom")
 
-    fig.subplots_adjust(wspace=0.38, left=0.08, right=0.98, bottom=0.19, top=0.84)
+    fig.subplots_adjust(wspace=0.38, left=0.14, right=0.98, bottom=0.19, top=0.84)
     save(fig, "case_study")
 
 
