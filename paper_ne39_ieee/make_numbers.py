@@ -57,7 +57,7 @@ put("satOne", wsat[0], "{:.4f}", S); put("satTen", wsat[9], "{:.3f}", S)
 put("satMin", np.min(wsat[1:9]), "{:.2f}", S); put("satMax", np.max(wsat[1:9]), "{:.2f}", S)
 
 # ==== E13/E15/E16: certificate size and checks
-q13 = J("e13", "quad_cert_full.json")["final"]; roa = J("e15", "true_roa_full.json")
+q13 = J("e13", "quad_cert_full.json")["final"]
 uni = J("e16", "check.json")
 a1 = J("e16", "adapt_b1_d0.5_w0.1_aw.json"); a01 = J("e16", "adapt_b0.1_d0.7_w0.6_aw.json")
 c1 = J("e16", "check_adapt_P_b1_d0.5_w0.1_aw.json"); c01 = J("e16", "check_adapt_P_b0.1_d0.7_w0.6_aw.json")
@@ -65,7 +65,11 @@ pop = J("e16", "popov_summary.json"); eq = J("e16", "lure_q.json"); fam = J("e16
 put("eqres", sci(eq["equilibrium_residual"]), source="results/e16/lure_q.json")
 put("pivots", eq["best"]["lmi_pivots_ok"], "{:d}", "results/e16/lure_q.json")
 put("rhoE", sci(q13["rho"], 2), source="results/e13/quad_cert_full.json")
-put("covE", 100 * roa["coverage_ratio_median"], "{:.2f}", "results/e15/true_roa_full.json")
+if ex("e15", "true_roa_full.json"):
+    roa = J("e15", "true_roa_full.json")
+    put("covE", 100 * roa["coverage_ratio_median"], "{:.2f}", "results/e15/true_roa_full.json")
+else:
+    put("covE", PEND, "{:.2f}", "missing: results/e15/true_roa_full.json")
 put("nDirs", c01["directions"], "{:d}", "results/e16/check_adapt_P_b0.1_d0.7_w0.6_aw.json")
 for tag, c, s in (("U", uni, "check.json"), ("A", c1, "check_adapt_P_b1_d0.5_w0.1_aw.json"), ("B", c01, "check_adapt_P_b0.1_d0.7_w0.6_aw.json")):
     S = "results/e16/" + s
@@ -179,13 +183,21 @@ put("vCoverWorst", covsum["worst_coverage_percent"], "{:.0f}", S)
 S = "results/e16/nnctrl_analysis.json"; nn = nnA["rnn_lyap_fixed_seed0.pt"]
 put("nnZero", sum(1 for a, b in zip(nn["slope_left"], nn["slope_right"]) if min(a, b) < 1e-6), "{:d}", S)
 put("nnEig", sci(nn["max_real_eig_lower_sector"]), source=S)
-S = "results/e16/signaware_b0.01.json"; sa = J("e16", "signaware_b0.01.json")
-put("signStatus", sa["log"][-1]["status"], source=S); put("signBeta", sa["beta"], "{:.2f}", S)
+S = "results/e16/signaware_b0.01.json"
+if ex("e16", "signaware_b0.01.json"):
+    sa = J("e16", "signaware_b0.01.json")
+    put("signStatus", sa["log"][-1]["status"], source=S); put("signBeta", sa["beta"], "{:.2f}", S)
+else:
+    put("signStatus", PEND, source="missing: " + S); put("signBeta", PEND, "{:.2f}", "missing: " + S)
 S = "results/e21/rnn_certaware_seed0.json, rnn_certaware_sym_seed0.json"
-ca = J("e21", "rnn_certaware_seed0.json"); cs = J("e21", "rnn_certaware_sym_seed0.json")
-put("caCost", ca["eval_cost_learned"], "{:.3f}", S); put("caSymCost", cs["eval_cost_learned"], "{:.3f}", S)
-put("caDroopCost", ca["eval_cost_droop"], "{:.3f}", S)
-put("caSymSlopeMax", max(cs["b"]), "{:.1f}", S); put("caSymSlopeMin", min(cs["a"]), "{:.1f}", S)
+if ex("e21", "rnn_certaware_seed0.json") and ex("e21", "rnn_certaware_sym_seed0.json"):
+    ca = J("e21", "rnn_certaware_seed0.json"); cs = J("e21", "rnn_certaware_sym_seed0.json")
+    put("caCost", ca["eval_cost_learned"], "{:.3f}", S); put("caSymCost", cs["eval_cost_learned"], "{:.3f}", S)
+    put("caDroopCost", ca["eval_cost_droop"], "{:.3f}", S)
+    put("caSymSlopeMax", max(cs["b"]), "{:.1f}", S); put("caSymSlopeMin", min(cs["a"]), "{:.1f}", S)
+else:
+    for nm in ("caCost", "caSymCost", "caDroopCost", "caSymSlopeMax", "caSymSlopeMin"):
+        put(nm, PEND, "{:.3f}", "missing: results/e21/rnn_certaware_seed0.json and rnn_certaware_sym_seed0.json")
 put("droopGainMin", min(cgain), "{:.1f}", "results/e16/nnctrl_analysis.json"); put("droopGainMax", max(cgain), "{:.1f}", "results/e16/nnctrl_analysis.json")
 
 # ==== E22: wide-area synthesis
@@ -430,15 +442,78 @@ with open(os.path.join(HERE, "wn_table.tex"), "w") as f:
 
 # ==== load step (droop)
 S = "results/e16/load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json"
-ls = J("e16", "load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json")
-put("lsN", len(ls["rows"]), "{:d}", S)
-put("lsProved", min(r["max_proved_step_mw"] for r in ls["rows"]), "{:.0f}", S)
-put("lsProvedAll", sum(r["max_proved_step_mw"] >= min(r["max_proved_step_mw"] for r in ls["rows"]) for r in ls["rows"]), "{:d}", S)
-nxt = [l for r in ls["rows"] for l in r["ladder"] if not l.get("proved")]
-put("lsNext", min(l["step_mw"] for l in nxt), "{:.0f}", S)
-put("lsNextSurvive", sum(l["sim_survives"] for l in nxt), "{:d}", S)
-put("lsVpreMax", max(l["V_pre"] for r in ls["rows"] for l in r["ladder"] if l.get("proved")), "{:.2f}", S)
-put("lsFreq", max(abs(l["post_om0_hz"]) for r in ls["rows"] for l in r["ladder"] if l.get("proved")) * 1000, "{:.0f}", S)
+if ex("e16", "load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json"):
+    ls = J("e16", "load_step_droop_b0.1_3-4-7-8-15-16-18-20-21-23-24-25-26-27-28-29.json")
+    put("lsN", len(ls["rows"]), "{:d}", S)
+    put("lsProved", min(r["max_proved_step_mw"] for r in ls["rows"]), "{:.0f}", S)
+    put("lsProvedAll", sum(r["max_proved_step_mw"] >= min(r["max_proved_step_mw"] for r in ls["rows"]) for r in ls["rows"]), "{:d}", S)
+    nxt = [l for r in ls["rows"] for l in r["ladder"] if not l.get("proved")]
+    put("lsNext", min(l["step_mw"] for l in nxt), "{:.0f}", S)
+    put("lsNextSurvive", sum(l["sim_survives"] for l in nxt), "{:d}", S)
+    put("lsVpreMax", max(l["V_pre"] for r in ls["rows"] for l in r["ladder"] if l.get("proved")), "{:.2f}", S)
+    put("lsFreq", max(abs(l["post_om0_hz"]) for r in ls["rows"] for l in r["ladder"] if l.get("proved")) * 1000, "{:.0f}", S)
+else:
+    for nm in ("lsN", "lsProved", "lsProvedAll", "lsNext", "lsNextSurvive", "lsVpreMax", "lsFreq"):
+        put(nm, PEND, "{:.2f}", "missing: " + S)
+
+# ==== E27: line trips, load steps and low inertia stress tests
+S = "results/e27/summary.json"; e27 = J("e27", "summary.json")
+n1 = e27["n1"]; n1rows = list(n1["per_contingency"].values()); n1agg = n1["aggregate"]
+lat_key = next(k for k in n1rows[0]["wa_wo"] if k.startswith("sim_") and k.endswith("ms_latency_ms"))
+put("StressNOneTotal", len(n1rows), "{:d}", S)
+put("StressNOneLatency", int(re.search(r"sim_(\d+)ms", lat_key).group(1)), "{:d}", S)
+for ctrl, tag in (("droop", "Droop"), ("wa_wo", "Wash"), ("wa_ref", "Ref")):
+    cert = [r[ctrl]["cert_ms"] for r in n1rows if r[ctrl].get("cert_ms") is not None and r[ctrl]["cert_ms"] >= 0]
+    put("StressNOne" + tag + "Sim", n1agg[ctrl]["worst_sim_ms"], "{:.0f}", S)
+    put("StressNOne" + tag + "Lat", n1agg[ctrl].get("worst_sim_100ms_ms") if n1agg[ctrl].get("worst_sim_100ms_ms") is not None else "n/a", "{:.0f}", S)
+    put("StressNOne" + tag + "CertMin", min(cert), "{:.0f}", S)
+    put("StressNOne" + tag + "CertMax", max(cert), "{:.0f}", S)
+    put("StressNOne" + tag + "Proved", len(cert), "{:d}", S)
+
+wash_size = next(r["wa_wo"]["cert_info"][0]["size"] for r in n1rows if r["wa_wo"]["cert_info"])
+ref_size = next(r["wa_ref"]["cert_info"][0]["size"] for r in n1rows if r["wa_ref"]["cert_info"])
+put("StressWashBeta", n1rows[0]["wa_wo"]["cert_info"][0]["beta"], "{:.2f}", S)
+put("StressWashStates", nst + wash_size - ref_size, "{:d}", S + " and results/e16/lure_q.json")
+
+load = e27["load_steps"]; loadagg = load["aggregate"]
+load_steps = sorted(int(k) for k in loadagg["droop"] if k.isdigit())
+put("StressLoadN", loadagg["droop"][str(load_steps[0])]["n"], "{:d}", S)
+for letter, step in zip("ABCDEF", load_steps):
+    put("StressStep" + letter, step, "{:d}", S)
+    for ctrl, tag in (("droop", "Droop"), ("wa_wo", "Wash"), ("wa_ref", "Ref"), ("k60_wo", "KsixtyWash")):
+        row = loadagg[ctrl][str(step)]
+        put("StressLoad" + letter + tag + "Proved", row["proved"], "{:d}", S)
+        put("StressLoad" + letter + tag + "Sim", row["survives_d0"], "{:d}", S)
+
+low = e27["kappa0.7"]["aggregate"]
+put("StressKappa", float(re.search(r"kappa([0-9.]+)", "kappa0.7").group(1)), "{:.1f}", S)
+for ctrl, tag in (("droop", "Droop"), ("wa_wo", "Wash"), ("wa_ref", "Ref"), ("k60_wo", "KsixtyWash"), ("k60_ref", "KsixtyRef")):
+    row = low[ctrl]
+    put("StressLow" + tag + "Worst", row["worst_sim_ms"], "{:.0f}", S)
+    put("StressLow" + tag + "Median", row["median_sim_ms"], "{:.0f}", S)
+    put("StressLow" + tag + "Better", row.get("sim_better", "n/a"), "{:d}", S)
+    put("StressLow" + tag + "Worse", row.get("sim_worse", "n/a"), "{:d}", S)
+    put("StressLow" + tag + "LatBetter", row.get("sim100_better", "n/a"), "{:d}", S)
+    put("StressLow" + tag + "LatWorse", row.get("sim100_worse", "n/a"), "{:d}", S)
+
+# ==== computational cost fields stored by the classical pipeline
+S = "results/e22/wa_k60_d0.5_w4.json"; e22cost = J("e22", "wa_k60_d0.5_w4.json")
+put("CostLmiSolve", e22cost["solve"]["seconds"], "{:.1f}", S)
+put("CostLmiPivots", e22cost["verified"]["lmi_pivots_ok"], "{:d}", S)
+put("CostIntervalTime", "not stored", S + " has pivots but no interval timing field")
+S = "results/e16/adapt_b0.1_d0.7_w0.6_aw.json"; adapt = J("e16", "adapt_b0.1_d0.7_w0.6_aw.json")
+alog = adapt["log"]; atimes = [x["seconds"] for x in alog if "seconds" in x]
+put("CostAdaptiveAttempts", len(alog), "{:d}", S)
+put("CostAdaptiveAccepted", sum(bool(x.get("accepted")) for x in alog), "{:d}", S)
+put("CostAdaptiveTime", sum(atimes), "{:.1f}", S)
+put("CostAdaptivePivots", adapt["verified"]["lmi_pivots_ok"], "{:d}", S)
+S = "results/e19/bus/*.json"; e19bus = [json.load(open(fn)) for fn in sorted(glob.glob(os.path.join(R, "e19", "bus", "*.json")))]
+bestsec = [x["best"]["sec"] for x in e19bus]
+storedsec = [x["seconds"] for x in e19bus if x.get("seconds") is not None]
+put("CostEBestN", len(bestsec), "{:d}", S)
+put("CostEBestMin", min(bestsec), "{:.1f}", S); put("CostEBestMed", med(bestsec), "{:.1f}", S); put("CostEBestMax", max(bestsec), "{:.1f}", S)
+put("CostEStoredN", len(storedsec), "{:d}", S)
+put("CostEStoredMin", min(storedsec), "{:.1f}", S); put("CostEStoredMed", med(storedsec), "{:.1f}", S); put("CostEStoredMax", max(storedsec), "{:.1f}", S)
 
 # ==== E31: K60 load-step simulation and full-order follow-up checks
 S = "results/e31/load_step_wa_k60.json"; lswa = J("e31", "load_step_wa_k60.json")

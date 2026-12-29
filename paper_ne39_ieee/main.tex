@@ -542,6 +542,57 @@ It survived at \NlsWaSimThree{}, \NlsWaSimSix{}, \NlsWaSimOneThousand{}, \NlsWaS
 \NlsWaSimTwoThousand{} and \NlsWaSimThreeThousand{} buses, respectively. No K60 load step was interval-certified in
 this run, so its proved count is zero at every ladder value.
 
+\subsection{Stress tests: line trips, load steps and low inertia}
+The E27 stress tests compare droop with the delay-tolerant wide-area gain in the classical model. For the \NStressNOneTotal{}
+worst line trips, the simulated worst CCT is \NStressNOneDroopSim{} ms for droop, \NStressNOneWashSim{} ms for the washout
+variant, and \NStressNOneRefSim{} ms for the reference-updated variant. At \NStressNOneLatency{} ms latency the corresponding
+wide-area worst CCTs are \NStressNOneWashLat{} and \NStressNOneRefLat{} ms. The washout certificate uses
+$\beta=\NStressWashBeta$ and has \NStressWashStates{} states: the ten washout states are included because the
+wide-area equilibrium term is filtered. Its smaller certificate proves \NStressNOneWashProved{} of \NStressNOneTotal{} trips,
+with proved CCTs from \NStressNOneWashCertMin{} to \NStressNOneWashCertMax{} ms. The reference-updated certificate proves
+\NStressNOneRefProved{} of \NStressNOneTotal{} trips, from \NStressNOneRefCertMin{} to \NStressNOneRefCertMax{} ms. The washout
+uses $\beta=\NStressWashBeta$ because the added washout mode is slow, so the faster decay-rate certificate is infeasible.
+The load-step proof ladder stops after the first unproved step for each bus, so later zero proved counts mean not tried.
+At $\kappa=\NStressKappa$, the simulated comparison counts and the load-step counts are summarized in Table~\ref{tab:e27}.
+
+\begin{table*}[!t]\centering\small
+\caption{E27 stress tests. CCTs are worst-bus values in milliseconds. Load entries are proved/surviving buses out of
+\NStressLoadN{}. A proved count at a later load step can be zero because the per-bus proof ladder stopped earlier.}
+\label{tab:e27}
+\begin{tabular}{lcccc}
+\toprule
+N-1 design & no-latency sim. & sim. at \NStressNOneLatency{} ms & proved CCT range & proved\\\midrule
+droop & \NStressNOneDroopSim{} & \NStressNOneDroopLat{} & \NStressNOneDroopCertMin{}--\NStressNOneDroopCertMax{} & \NStressNOneDroopProved/\NStressNOneTotal{}\\
+washout & \NStressNOneWashSim{} & \NStressNOneWashLat{} & \NStressNOneWashCertMin{}--\NStressNOneWashCertMax{} & \NStressNOneWashProved/\NStressNOneTotal{}\\
+reference updated & \NStressNOneRefSim{} & \NStressNOneRefLat{} & \NStressNOneRefCertMin{}--\NStressNOneRefCertMax{} & \NStressNOneRefProved/\NStressNOneTotal{}\\
+\midrule
+load step (MW) & droop & washout & reference updated & full-gain washout\\\midrule
+\NStressStepA{} & \NStressLoadADroopProved/\NStressLoadADroopSim & \NStressLoadAWashProved/\NStressLoadAWashSim & \NStressLoadARefProved/\NStressLoadARefSim & \NStressLoadAKsixtyWashProved/\NStressLoadAKsixtyWashSim\\
+\NStressStepB{} & \NStressLoadBDroopProved/\NStressLoadBDroopSim & \NStressLoadBWashProved/\NStressLoadBWashSim & \NStressLoadBRefProved/\NStressLoadBRefSim & \NStressLoadBKsixtyWashProved/\NStressLoadBKsixtyWashSim\\
+\NStressStepC{} & \NStressLoadCDroopProved/\NStressLoadCDroopSim & \NStressLoadCWashProved/\NStressLoadCWashSim & \NStressLoadCRefProved/\NStressLoadCRefSim & \NStressLoadCKsixtyWashProved/\NStressLoadCKsixtyWashSim\\
+\NStressStepD{} & \NStressLoadDDroopProved/\NStressLoadDDroopSim & \NStressLoadDWashProved/\NStressLoadDWashSim & \NStressLoadDRefProved/\NStressLoadDRefSim & \NStressLoadDKsixtyWashProved/\NStressLoadDKsixtyWashSim\\
+\NStressStepE{} & \NStressLoadEDroopProved/\NStressLoadEDroopSim & \NStressLoadEWashProved/\NStressLoadEWashSim & \NStressLoadERefProved/\NStressLoadERefSim & \NStressLoadEKsixtyWashProved/\NStressLoadEKsixtyWashSim\\
+\NStressStepF{} & \NStressLoadFDroopProved/\NStressLoadFDroopSim & \NStressLoadFWashProved/\NStressLoadFWashSim & \NStressLoadFRefProved/\NStressLoadFRefSim & \NStressLoadFKsixtyWashProved/\NStressLoadFKsixtyWashSim\\
+\midrule
+low-inertia design & worst sim. & median sim. & no-latency longer/shorter & at \NStressNOneLatency{} ms longer/shorter\\\midrule
+droop & \NStressLowDroopWorst{} & \NStressLowDroopMedian{} & n/a & n/a\\
+washout & \NStressLowWashWorst{} & \NStressLowWashMedian{} & \NStressLowWashBetter{}/\NStressLowWashWorse{} & \NStressLowWashLatBetter{}/\NStressLowWashLatWorse{}\\
+reference updated & \NStressLowRefWorst{} & \NStressLowRefMedian{} & \NStressLowRefBetter{}/\NStressLowRefWorse{} & \NStressLowRefLatBetter{}/\NStressLowRefLatWorse{}\\
+full-gain washout & \NStressLowKsixtyWashWorst{} & \NStressLowKsixtyWashMedian{} & \NStressLowKsixtyWashBetter{}/\NStressLowKsixtyWashWorse{} & n/a\\
+full-gain reference & \NStressLowKsixtyRefWorst{} & \NStressLowKsixtyRefMedian{} & \NStressLowKsixtyRefBetter{}/\NStressLowKsixtyRefWorse{} & n/a\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Computational cost}
+The stored classical records give a representative fixed-gain LMI solve time of \NCostLmiSolve{} s and
+\NCostLmiPivots{} interval-checked LMI pivots. They do not store a separate interval-Cholesky duration. The adaptive
+record contains \NCostAdaptiveAttempts{} iterations, \NCostAdaptiveAccepted{} accepted steps, and \NCostAdaptiveTime{} s
+of summed per-iteration timing, with \NCostAdaptivePivots{} pivots in its final certificate. For validated integration,
+the E19 bus files store a best-attempt time for all \NCostEBestN{} buses, ranging from \NCostEBestMin{} to
+\NCostEBestMax{} s with median \NCostEBestMed{} s. End-to-end seconds are stored for only \NCostEStoredN{} of
+those bus files, ranging from \NCostEStoredMin{} to \NCostEStoredMax{} s with median \NCostEStoredMed{} s.
+
 \section{Negative results and corrections}\label{sec:neg}
 Many routes did not work, and several earlier numbers were wrong. Table~\ref{tab:neg} lists each attempt and each error with its
 outcome. The negative results fall into two groups. The first tried to enlarge the proved region by changing the shape of
@@ -618,6 +669,11 @@ $x''_d = 0.75\,x'_d$. The shipped-data K60 check covers \NxdWaN{} worst buses at
 not a full shipped-data CCT table, and the controller was designed on classical EMF angles but fed GENROU rotor angles.
 \item \emph{Wide-area load-step certificate.} K60 load steps were simulated at the E31 ladder values, but no shifted-
 equilibrium interval certificate was run, so the paper claims no K60 load-step guarantee.
+\item \emph{E27 stress-test scope.} The E27 line-trip, load-step and low-inertia checks use the classical model only.
+The washout certificate uses $\beta=\NStressWashBeta$ in the \NStressWashStates{}-state augmented model and proves
+\NStressNOneWashProved{} of \NStressNOneTotal{} line trips, while the reference-updated variant proves
+\NStressNOneRefProved{}. The load-step ladder stops at the first failed proof for each bus, so later zero counts are not
+new failed certificates. No E27 full-order check was run.
 \item \emph{Region CCT uses a numerical fault-on trajectory.} Method A's clearing times rest on a floating-point fault-on
 integration; Method B removes this for each listed clearing time. The continuum version reaches the pointwise CCT on
 \NvCoverN{} of \NvCoverRunN{} buses, with the remaining bus-specific coverage reported in E19.
