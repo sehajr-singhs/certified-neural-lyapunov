@@ -169,10 +169,11 @@ put("vLibmBound", sci(vv["libm"]["assumed_bound"]), source=S)
 put("vNeTest", len(vv["ne39"]), "{:d}", S); put("vNeOK", sum(x["ok"] for x in vv["ne39"]), "{:d}", S)
 S = "results/e19/equilibrium_residual.json"; er = J("e19", "equilibrium_residual.json")
 put("vEqRes", sci(max(er["max_abs_Mi_wdot_upper"], er["max_abs_ddot_upper"])), source=S)
-S = "results/e19/cover_partial.json"; cov = J("e19", "cover_partial.json")["buses"]
-put("vCoverN", len(cov), "{:d}", S)
-gap = [v["covered_to_s"] / r19[int(b)]["proved_cct_s"] for b, v in cov.items() if r19[int(b)]["proved_cct_s"] < 1]
-put("vCoverMed", 100 * med(gap), "{:.0f}", S)
+S = "results/e19/cover_final.json"; covf = J("e19", "cover_final.json"); covsum = covf["summary"]
+put("vCoverRunN", covsum["n_buses_run"], "{:d}", S)
+put("vCoverN", covsum["n_buses_finished"], "{:d}", S)
+put("vCoverMed", covsum["median_coverage_percent"], "{:.0f}", S)
+put("vCoverWorst", covsum["worst_coverage_percent"], "{:.0f}", S)
 
 # ==== E21 learned decentralized controller, E16 sign-aware
 S = "results/e16/nnctrl_analysis.json"; nn = nnA["rnn_lyap_fixed_seed0.pt"]
@@ -438,6 +439,32 @@ put("lsNext", min(l["step_mw"] for l in nxt), "{:.0f}", S)
 put("lsNextSurvive", sum(l["sim_survives"] for l in nxt), "{:d}", S)
 put("lsVpreMax", max(l["V_pre"] for r in ls["rows"] for l in r["ladder"] if l.get("proved")), "{:.2f}", S)
 put("lsFreq", max(abs(l["post_om0_hz"]) for r in ls["rows"] for l in r["ladder"] if l.get("proved")) * 1000, "{:.0f}", S)
+
+# ==== E31: K60 load-step simulation and full-order follow-up checks
+S = "results/e31/load_step_wa_k60.json"; lswa = J("e31", "load_step_wa_k60.json")
+put("lsWaN", len(lswa["rows"]), "{:d}", S)
+put("lsWaSteps", ", ".join(str(int(x)) if float(x).is_integer() else str(x) for x in lswa["steps_mw"]), source=S)
+for step, tag in ((300, "Three"), (600, "Six"), (1000, "OneThousand"), (1500, "OneThousandFiveHundred"),
+                  (2000, "TwoThousand"), (3000, "ThreeThousand")):
+    put("lsWaSim" + tag, lswa["simulated_survival_by_step"][str(float(step))], "{:d}", S)
+    put("lsWaProved" + tag, lswa["proved_count_by_step"][str(float(step))], "{:d}", S)
+put("lsWaProvedMax", max((float(step) for step, count in lswa["proved_count_by_step"].items() if count == len(lswa["rows"])), default=0), "{:.0f}", S)
+
+S = "results/e31/xd2_wa_k60.json"; xdwa = J("e31", "xd2_wa_k60.json")
+put("xdWaN", len(xdwa["buses"]), "{:d}", S)
+put("actTauMs", 1000 * xdwa["rows"][0]["governor_tau_s"], "{:.0f}", S)
+put("xdWaStableFirst", sum(r["stable_at_fixed_cct"] for r in xdwa["rows"] if abs(r["dt_s"] - 1 / 240) < 1e-9), "{:d}", S)
+put("xdWaStableSecond", sum(r["stable_at_fixed_cct"] for r in xdwa["rows"] if abs(r["dt_s"] - 1 / 480) < 1e-9), "{:d}", S)
+put("xdWaDtN", len(set(r["dt_s"] for r in xdwa["rows"])), "{:d}", S)
+
+S = "results/e31/gov_tau.json"; gov = J("e31", "gov_tau.json")
+put("govN", len(gov["buses"]), "{:d}", S)
+taus = sorted(set(r["governor_tau_s"] for r in gov["rows"]))
+put("govTauList", ", ".join("%.1f" % x for x in taus), source=S)
+for tau, tag in ((0.1, "One"), (0.2, "Two")):
+    for controller, ctag in (("droop", "Droop"), ("K60", "Wa")):
+        put("govStable" + tag + ctag, sum(r["stable_at_fixed_cct"] for r in gov["rows"]
+                                           if abs(r["governor_tau_s"] - tau) < 1e-9 and r["controller"] == controller), "{:d}", S)
 
 # ==== E17
 S = "results/e17/e17_kaggle_summary.json"; e17 = J("e17", "e17_kaggle_summary.json")["summary_lines"]

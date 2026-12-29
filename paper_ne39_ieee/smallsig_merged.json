@@ -1,0 +1,632 @@
+[
+ {
+  "K": "kn12_q0.005_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 14.650911169669659,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.005_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 7.325455584834829,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.005_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 4.395273350900898,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.005_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 2.9301822339339325,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.005_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 1.4650911169669663,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 25.198179390882537,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 12.599089695441268,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 7.55945381726476,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 5.039635878176507,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn12_q0.02_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 2.5198179390882536,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 30.660694916256787,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 15.330347458128394,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 9.198208474877037,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.132138983251357,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.02_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 3.0660694916256785,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 232,
+  "first_unstable_latency_ms": 234,
+  "K_norm2": 37.10208284287018,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 18.55104142143509,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 11.130624852861056,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 7.420416568574038,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn16_q0.05_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 3.710208284287019,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 36.36449943848527,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 18.182249719242634,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 10.909349831545576,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 7.272899887697052,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.02_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 3.636449943848526,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 136,
+  "first_unstable_latency_ms": 138,
+  "K_norm2": 44.250799118737795,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 22.125399559368898,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 13.27523973562134,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 8.850159823747562,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn24_q0.05_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 4.425079911873781,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 164,
+  "first_unstable_latency_ms": 166,
+  "K_norm2": 41.214940048919594,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 20.607470024459797,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 12.364482014675875,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 8.24298800978392,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.02_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 4.12149400489196,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 110,
+  "first_unstable_latency_ms": 112,
+  "K_norm2": 49.25061892573311,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 24.625309462866554,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 14.775185677719932,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 9.85012378514662,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn32_q0.05_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 4.92506189257331,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn4_q0.005_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 5.546266197048981,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn4_q0.005_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 2.7731330985244904,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn4_q0.005_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 1.663879859114694,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn4_q0.005_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 1.109253239409796,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn4_q0.005_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 0.554626619704898,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.005_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 10.350166367806237,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.005_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 5.175083183903118,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.005_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 3.10504991034187,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.005_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 2.0700332735612483,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.005_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 1.0350166367806242,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.02_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 17.924279590690503,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.02_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 8.962139795345252,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.02_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 5.377283877207152,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.02_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 3.5848559181381,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "kn8_q0.02_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 1.79242795906905,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 42,
+  "first_unstable_latency_ms": 44,
+  "K_norm2": 62.558513935725216,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 72,
+  "first_unstable_latency_ms": 74,
+  "K_norm2": 31.279256967862608,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 126,
+  "first_unstable_latency_ms": 128,
+  "K_norm2": 18.767554180717564,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 224,
+  "first_unstable_latency_ms": 226,
+  "K_norm2": 12.511702787145046,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k20_d0.5_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.255851393572523,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 46,
+  "first_unstable_latency_ms": 48,
+  "K_norm2": 68.99157992087967,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 80,
+  "first_unstable_latency_ms": 82,
+  "K_norm2": 34.495789960439836,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 138,
+  "first_unstable_latency_ms": 140,
+  "K_norm2": 20.6974739762639,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 248,
+  "first_unstable_latency_ms": 250,
+  "K_norm2": 13.798315984175936,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.5_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.899157992087968,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 1.0,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 62,
+  "first_unstable_latency_ms": 64,
+  "K_norm2": 69.26535007197762,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.5,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 118,
+  "first_unstable_latency_ms": 120,
+  "K_norm2": 34.63267503598881,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.3,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 228,
+  "first_unstable_latency_ms": 230,
+  "K_norm2": 20.779605021593287,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.2,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 13.853070014395527,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ },
+ {
+  "K": "wa_k60_d0.7_w4_K.npy",
+  "alpha": 0.1,
+  "pmu_hz": 50.0,
+  "max_stable_latency_ms": 300,
+  "first_unstable_latency_ms": null,
+  "K_norm2": 6.926535007197764,
+  "src": "results/e25/delay_smallsig_hz50.json"
+ }
+]

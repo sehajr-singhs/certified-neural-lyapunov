@@ -18,6 +18,7 @@
 \author{Sehaj Randhir Singh}
 
 \begin{document}
+\raggedbottom
 \maketitle
 
 \begin{abstract}
@@ -286,6 +287,7 @@ all \Nnbus{} bus faults & first exit of the fault-on path from the proved set & 
 inertia $\kappa\in[0.7,1.3]$ & one certificate at both vertices & at least \NkapMinW{} ms over all bus faults, all tested $\kappa$\\
 each bus fault, pointwise & validated integration, order \NvOrder{} & proved/simulated \NvRatioMin{} to \NvRatioMax{} (\NvNunc{} buses); \NvCappedProved{} proved to the 1 s cap\\
 load step & pre-step state inside a post-step proved set & \NlsProved{} MW proved at all \NlsN{} tested buses; \NlsNext{} MW not proved\\
+K60 load step & simulation with the same K60 gain & \NlsWaProvedMax{} MW proved at all \NlsWaN{} tested buses; no K60 step was interval-certified\\
 \bottomrule\end{tabular}\end{table*}
 
 \subsection{The proved region}\label{sec:region}
@@ -344,7 +346,9 @@ time of \NvBusEightProved/1024 s is proved and \NvBusEightFirst/1024 s is not, a
 an independent check, simulating each bus cleared at its proved CCT is stable on \NvSimCheckOK{} of \NvSimCheckN{}. A
 proof of each listed clearing time is not the same as a proof for every shorter one, since stability need not be
 monotone in clearing time. A continuum version, which proves whole intervals of clearing times, has been run on
-\NvCoverN{} buses so far and covers a median \NvCoverMed\% of the proved CCT; it is not finished.
+\NvCoverRunN{} buses. It reaches the pointwise proved CCT on \NvCoverN{} of them, covers a median \NvCoverMed\% of
+the proved CCT, and has worst coverage \NvCoverWorst\%. The remaining buses stop at the bus-specific coverage values
+in the E19 result file.
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=0.5\linewidth]{fig_e19.pdf}
@@ -408,7 +412,7 @@ wide-area measurement is what wins, not the network.
 \subsection{Full-order check in ANDES}\label{sec:andes}
 The proofs are for the classical model, so we tested both controllers in ANDES \cite{cui2021andes} on MATPOWER
 \texttt{case39} with GENROU machines, IEEEX1 exciters and IEEEST stabilizers, our saturating droop in place of the shipped
-governors (through TGOV1N with a 5 ms lag and the same limits), and the wide-area term applied each step from GENROU
+governors (through TGOV1N with a \NactTauMs{} ms lag and the same limits), and the wide-area term applied each step from GENROU
 rotor angles and speeds (zero-order hold at the 1/120 s ANDES step). The stability test (no solver failure, rotor angle
 spread below 180 degrees, relative speeds settled) was fixed before any result was seen.
 
@@ -451,6 +455,17 @@ mostly from the 1/120 s hold of a high-gain term (at bus 38, \NanRepEight{} ms a
 CCT by at most \NdtDropMax\,ms and the wide-area CCT by \NdtKSixtyMin{} to \NdtKSixtyMax\,ms. At bus \NanWorstBus{} the
 wide-area CCT is \NdtKSixtyCoarse\,ms at 1/120\,s and \NdtKSixtyFine\,ms at 1/480\,s, against droop \NdtDropFine\,ms; every fault
 on those buses is stable at its proved CCT at both finer steps.
+
+\paragraph{Shipped machine data with K60.} We also ran K60 on the shipped GENROU machine data, using the same
+\NxdWaN{} worst buses as the droop refinement check and both fine integration steps. At the fixed classical K60
+clearing times, \NxdWaStableFirst{} of \NxdWaN{} runs were stable at the first fine step and \NxdWaStableSecond{} of
+\NxdWaN{} at the second. These are fixed-CCT checks, not a new full-order bisection or a classical-model proof.
+
+\paragraph{Governor lag sensitivity.} Replacing the \NactTauMs{} ms actuator lag by TGOV1N lags of \NgovTauList{} s, we
+repeated fixed-CCT droop and K60 checks on \NgovN{} worst buses. For the two lags, droop was stable on
+\NgovStableOneDroop{} and \NgovStableTwoDroop{} buses, while K60 was stable on \NgovStableOneWa{} and
+\NgovStableTwoWa{} buses. These checks add a realistic lag but still do not model a turbine, rate limit, or valve
+dynamic.
 
 \paragraph{Latency in full order.} The norm-bounded design \texttt{kn24\_q0.02} was also run in ANDES behind a 50\,Hz PMU
 model with sample-and-hold. Its worst-bus CCT is \NknZero, \NknFifty, \NknHundred{} and \NknOneFifty\,ms at 0, 50, 100 and
@@ -522,7 +537,10 @@ syntheses; arrows mark designs stable to the end of the latency grid.}\label{fig
 A sudden large load at one bus, such as a data-center campus switching on, moves the equilibrium to a lower common
 frequency. With droop, a \NlsProved{} MW step is proved survivable at all \NlsN{} tested buses (the pre-step state lies inside a
 proved invariant set of the post-step system, at $V\le\NlsVpreMax$). A \NlsNext{} MW step is survivable in simulation at all
-\NlsNextSurvive{} buses but is not proved. The wide-area version has not been run.
+\NlsNextSurvive{} buses but is not proved. With K60, the ladder \NlsWaSteps{} MW was simulated at \NlsWaN{} buses.
+It survived at \NlsWaSimThree{}, \NlsWaSimSix{}, \NlsWaSimOneThousand{}, \NlsWaSimOneThousandFiveHundred{},
+\NlsWaSimTwoThousand{} and \NlsWaSimThreeThousand{} buses, respectively. No K60 load step was interval-certified in
+this run, so its proved count is zero at every ladder value.
 
 \section{Negative results and corrections}\label{sec:neg}
 Many routes did not work, and several earlier numbers were wrong. Table~\ref{tab:neg} lists each attempt and each error with its
@@ -570,8 +588,8 @@ full-order safety result depends on a machine-data choice we made and is reporte
 The pattern is consistent. The lumped sector bound on each nonlinear channel is conservative, so the tightest boxes,
 not the Lyapunov function, decide the proved region, and any change that keeps the same channels gains little. Neither
 of the two corrections changes how the results here are read: every controller number below uses the fixed port, and
-every bus-fault number uses the fixed fault model. The latency cone bound and the unproved load step are left as open
-problems rather than patched.
+every bus-fault number uses the fixed fault model. The latency cone bound and the unproved load steps, including the
+K60 load-step simulation, are left as open problems rather than patched.
 
 \section{Discussion and limitations}
 A single proof now covers all ten machines of the lossy NE39 system with their saturating controllers, and it is strong
@@ -592,21 +610,27 @@ proved CCT is 1.5\,ms above the true full-order limit at the lowest subtransient
 delay-dependent certificate (a Lyapunov-Krasovskii functional in the same sector framework \cite{fridman2014introduction}) is
 the open problem. Small-signal stability under latency is not enough: damping, not stability, is what latency removes.
 \item \emph{Capped buses.} Clearing times at the 1 s cap are lower bounds and carry no comparison between controllers.
-\item \emph{Idealized actuator in ANDES.} The droop and wide-area power enter through a governor model with a 5 ms lag and
-no turbine, rate limit or valve dynamics, closer to a fast storage or inverter device than to a steam turbine.
-\item \emph{One machine-data variant for wide-area full order.} The wide-area full-order runs use $x''_d = 0.75\,x'_d$ only,
-and the controller was designed on classical EMF angles but fed GENROU rotor angles.
+\item \emph{Idealized actuator in ANDES.} The main droop and wide-area results enter through a TGOV1N governor model with
+a \NactTauMs{} ms lag and no turbine, rate limit or valve dynamics. The lag sensitivity check also used \NgovTauList{} s on
+\NgovN{} worst buses, but it does not add those missing turbine dynamics.
+\item \emph{One machine-data variant for wide-area full order.} The wide-area full-order CCT table uses
+$x''_d = 0.75\,x'_d$. The shipped-data K60 check covers \NxdWaN{} worst buses at fixed classical clearing times,
+not a full shipped-data CCT table, and the controller was designed on classical EMF angles but fed GENROU rotor angles.
+\item \emph{Wide-area load-step certificate.} K60 load steps were simulated at the E31 ladder values, but no shifted-
+equilibrium interval certificate was run, so the paper claims no K60 load-step guarantee.
 \item \emph{Region CCT uses a numerical fault-on trajectory.} Method A's clearing times rest on a floating-point fault-on
-integration; Method B removes this for each listed clearing time, and the continuum version is unfinished.
+integration; Method B removes this for each listed clearing time. The continuum version reaches the pointwise CCT on
+\NvCoverN{} of \NvCoverRunN{} buses, with the remaining bus-specific coverage reported in E19.
 \item \emph{One system.} Everything here is NE39. The methods are generic, but scaling to larger systems is untested.
 \end{itemize}
 
 \section{Code and data availability}
-All code and every result file are in the project repository (\texttt{cnl-work}, experiments E13 to E25 and
-\texttt{results/}). Every number in this paper is a macro written by \texttt{paper\_ne39/make\_numbers.py} from those result
-files, and every figure is drawn by \texttt{paper\_ne39/make\_figs.py} from the same files; \texttt{numbers\_sources.txt} lists
-the source of each macro. The network rebuild records its data sources with file hashes. Heavy runs used Kaggle CPU
-kernels and Modal.
+All code and every result file are in the public repository
+\url{https://github.com/sehajr-singhs/certified-neural-lyapunov}. Every number in this paper is a macro written by
+\texttt{paper\_ne39\_ieee/make\_numbers.py} from a result file, and every figure is drawn by
+\texttt{paper\_ne39\_ieee/make\_figs.py} from the same files; \texttt{numbers\_sources.txt} lists the source of each macro.
+The network rebuild records its data sources with file hashes. Rebuild instructions are in
+\texttt{paper\_ne39\_ieee/README.md}.
 
 {\small
 \bibliographystyle{IEEEtran}

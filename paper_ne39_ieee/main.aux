@@ -97,10 +97,11 @@
 \newlabel{tab:ctrl}{{II}{7}{Droop and wide-area designs, classical model, \Nnbus {} bus faults. Proved CCT on each design's own certificate; all designs on uniform boxes. $K_{60}'$: the same synthesis on wider pair boxes (\NwaWDpair {} rad). $\alpha K_{60}'$: fixed scaled gain, re-certified. Latency margin: exact lifted small-signal test, PMU at \NpmuHz {} Hz. Medians count capped buses at 1 s}{table.caption.6}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes.}}{7}{figure.caption.7}\protected@file@percent }
 \newlabel{fig:classical}{{5}{7}{Classical model, buses where droop's simulated CCT is below the 1 s cap. Gray and black: simulated CCT for droop and wide-area $K_{60}$. Light and open: proved CCT for each, on the same uniform boxes}{figure.caption.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0e}Step refinement.}{7}{paragraph.4.5.0.5}\protected@file@percent }
 \citation{phadke2008synchronized,chaudhuri2004wide,wu2004evaluation}
-\citation{cui2022lyapunov}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0f}Latency in full order.}{8}{paragraph.4.5.0.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0e}Step refinement.}{8}{paragraph.4.5.0.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0f}Shipped machine data with K60.}{8}{paragraph.4.5.0.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0g}Governor lag sensitivity.}{8}{paragraph.4.5.0.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-E}0h}Latency in full order.}{8}{paragraph.4.5.0.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Communication latency}{8}{subsection.4.6}\protected@file@percent }
 \newlabel{sec:latency}{{\mbox  {IV-F}}{8}{Communication latency}{subsection.4.6}{}}
 \@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-F}0a}The full gain fails at small latency.}{8}{paragraph.4.6.0.1}\protected@file@percent }
@@ -109,17 +110,21 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Data-center load step}{8}{subsection.4.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {V}Negative results and corrections}{8}{section.5}\protected@file@percent }
 \newlabel{sec:neg}{{V}{8}{Negative results and corrections}{section.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion and limitations}{8}{section.6}\protected@file@percent }
-\citation{fridman2014introduction}
+\citation{cui2022lyapunov}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf  {a}, wide-area versus droop CCT at all 39{} buses; capped buses sit at 1000 ms. \textbf  {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($39$ buses). Open: droop with its $\beta =0.1$ certificate (23{} buses).}}{9}{figure.caption.8}\protected@file@percent }
 \newlabel{fig:andes}{{6}{9}{ANDES full order (GENROU, IEEEX1, IEEEST, $x''_d = 0.75\,x'_d$, our droop). \textbf {a}, wide-area versus droop CCT at all \Nnbus {} buses; capped buses sit at 1000 ms. \textbf {b}, full-order CCT against the classical-model proved CCT; every point above the diagonal means the proved clearing time is safe in full order. Filled: wide-area ($\Nnbus $ buses). Open: droop with its $\beta =0.1$ certificate (\NfdrN {} buses)}{figure.caption.8}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Latency, classical model, PMU at 50{} Hz with sample-and-hold. \textbf  {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf  {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid.}}{9}{figure.caption.9}\protected@file@percent }
 \newlabel{fig:delay}{{7}{9}{Latency, classical model, PMU at \NpmuHz {} Hz with sample-and-hold. \textbf {a}, worst-bus simulated CCT against latency; a value of 0 means the operating point is unstable. \textbf {b}, largest stable latency from the exact lifted small-signal test against the gain norm, for scaled gains $\alpha K$ ($\alpha $ from 0.1 to 1) and the norm-bounded syntheses; arrows mark designs stable to the end of the latency grid}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-}0a}Limitations.}{9}{paragraph.6.0.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion and limitations}{9}{section.6}\protected@file@percent }
+\citation{fridman2014introduction}
 \bibstyle{IEEEtran}
 \bibdata{refs}
 \bibcite{cui2022lyapunov}{{1}{}{{}}{{}}}
 \bibcite{milano2018foundations}{{2}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces What did not work, and what was wrong.}}{10}{table.caption.10}\protected@file@percent }
+\newlabel{tab:neg}{{III}{10}{What did not work, and what was wrong}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-}0a}Limitations.}{10}{paragraph.6.0.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Code and data availability}{10}{section.7}\protected@file@percent }
 \bibcite{khalil2002nonlinear}{{3}{}{{}}{{}}}
 \bibcite{varaiya1985direct}{{4}{}{{}}{{}}}
 \bibcite{pai1989energy}{{5}{}{{}}{{}}}
@@ -132,9 +137,6 @@
 \bibcite{chang2019neural}{{12}{}{{}}{{}}}
 \bibcite{yang2024lyapunov}{{13}{}{{}}{{}}}
 \bibcite{shi2024certified}{{14}{}{{}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces What did not work, and what was wrong.}}{10}{table.caption.10}\protected@file@percent }
-\newlabel{tab:neg}{{III}{10}{What did not work, and what was wrong}{table.caption.10}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Code and data availability}{10}{section.7}\protected@file@percent }
 \bibcite{zhai2019gp}{{15}{}{{}}{{}}}
 \bibcite{liu2024lyznet}{{16}{}{{}}{{}}}
 \bibcite{nishikawa2015comparative}{{17}{}{{}}{{}}}

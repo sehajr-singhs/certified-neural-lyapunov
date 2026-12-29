@@ -10,7 +10,10 @@ from matplotlib import font_manager as fm
 from matplotlib.patches import FancyBboxPatch
 
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); R = os.path.join(ROOT, "results")
-for f in ("regular", "bold", "italic"): fm.fontManager.addfont(os.path.join(H, f"texgyreheros-{f}.otf"))
+for f in ("regular", "bold", "italic"):
+    font = os.path.join(H, f"texgyreheros-{f}.otf")
+    if not os.path.exists(font): font = os.path.join(ROOT, "paper_ne39", f"texgyreheros-{f}.otf")
+    fm.fontManager.addfont(font)
 plt.rcParams.update({"font.family": "TeX Gyre Heros", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "custom", "mathtext.rm": "TeX Gyre Heros",
                      "mathtext.it": "TeX Gyre Heros:italic", "mathtext.bf": "TeX Gyre Heros:bold", "axes.linewidth": 0.7,
@@ -143,8 +146,8 @@ ax.scatter([ms * r["wa_cert_cct_s"] for r in e24], [ms * r["andes_wa_cct_s"] for
 ax.scatter([ms * r["proved_b0p1_s"] for r in e20], [ms * r["andes_cct_s"] for r in e20], s=14, facecolor="white", edgecolor=K0, label=r"droop ($\beta=0.1$ certificate)", zorder=3)
 ax.plot([0, 1020], [0, 1020], "--", color=K1, lw=0.8)
 ax.set_xlabel("proved CCT, classical model (ms)"); ax.set_ylabel("CCT in ANDES full order (ms)"); ax.set_xlim(0, 1050); ax.set_ylim(0, 1050)
-ax.legend(frameon=False, loc="lower right"); label(ax, "b")
-fig.tight_layout(); save(fig, "fig_andes")
+ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=1, borderaxespad=0.0); label(ax, "b")
+fig.tight_layout(rect=(0, 0, 1, 0.90)); save(fig, "fig_andes")
 
 # ==== 6. latency: simulated worst-bus CCT and exact small-signal margin
 def summ(f): return J("e22", f)["summary"]
@@ -167,7 +170,7 @@ if not wn:
     ax.text(200, 480, "norm-bounded designs: PENDING\n(interval proofs and latency runs)", fontsize=6.8, color=K0, ha="center",
             bbox=dict(fc="white", ec=K1, lw=0.6, boxstyle="round,pad=0.3"))
 ax.set_xlabel("PMU latency (ms), 50 Hz reporting"); ax.set_ylabel("worst-bus simulated CCT (ms)"); ax.set_ylim(-15, 560)
-ax.legend(frameon=False, fontsize=6.8, loc="center right", bbox_to_anchor=(1.0, 0.42)); label(ax, "a")
+ax.legend(frameon=False, fontsize=6.8, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, borderaxespad=0.0); label(ax, "a")
 ax = axs[1]
 ss = json.load(open(os.path.join(H, "smallsig_merged.json")))
 for kf, lab, st, mfc in (("wa_k60_d0.5_w4_K.npy", "$\\alpha K_{60}$", "o-", "white"), ("wa_k60_d0.7_w4_K.npy", "$\\alpha K_{60}'$", "s-", K0),
@@ -184,5 +187,5 @@ for p in knp:
 ax.set_xlabel(r"gain norm $\|K\|_2$"); ax.set_ylabel("largest stable latency (ms)"); ax.set_ylim(0, 345)
 ax.text(0.98, 0.98, "arrow: stable to the end of the latency grid", transform=ax.transAxes, fontsize=6.3, color=K1, ha="right", va="top")
 ax.legend(frameon=False, fontsize=6.6, loc="lower left"); label(ax, "b")
-fig.tight_layout(); save(fig, "fig_delay")
+fig.tight_layout(rect=(0, 0, 1, 0.90)); save(fig, "fig_delay")
 print("figures written")
