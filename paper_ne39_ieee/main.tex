@@ -25,7 +25,7 @@
 Transient-stability guarantees for multi-machine grids with line losses and saturating controllers have been limited to
 small systems or to low-dimensional slices with most machines held fixed. We prove stability of the full
 \NnState-state, \NnMach-machine lossy New England (NE39) system, the setting of learned frequency control
-of Cui and Zhang~\cite{cui2022lyapunov}, with every machine free and every limiter inside the proof. A sector (Lur'e)
+of the NE39 Lyapunov work~\cite{cui2022lyapunov}, with every machine free and every limiter inside the proof. A sector (Lur'e)
 certificate bounds all \NnCoupling{} line couplings and all \NnMach{} saturating droops, and its conditions are checked in
 interval arithmetic, so the floating-point solver is not trusted. It covers a median \NcovB\% of the distance to a
 simulated stability boundary, proves every one of the \Nnbus{} bus faults cleared within \NbusMinB{} ms, the
@@ -60,8 +60,8 @@ introduced by Vu and Turitsyn \cite{vu2016lff}. Learned (neural) Lyapunov functi
 \cite{zhang2018crown,wang2021betacrown} give formal results on systems with a handful of states
 \cite{chang2019neural,yang2024lyapunov,shi2024certified}. Gaussian-process and sampling methods reach the full system with
 probabilistic statements \cite{zhai2019gp}, and compositional certificates combine per-machine pieces
-\cite{liu2024lyznet}. For NE39 specifically, learned frequency control with a Lyapunov regularizer was studied by Cui and
-Zhang \cite{cui2022lyapunov}, and that model and setting are the starting point here.
+\cite{liu2024lyznet}. For NE39 specifically, learned frequency control with a Lyapunov regularizer was studied in the NE39 Lyapunov work
+\cite{cui2022lyapunov}, and that model and setting are the starting point here.
 
 We ask two questions. First, can stability of the full lossy NE39 system with its saturating controllers be proved, with
 rigor that does not rest on a floating-point solver, for the faults an operator cares about (bolted faults at every bus,

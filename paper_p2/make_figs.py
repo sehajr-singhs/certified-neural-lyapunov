@@ -13,6 +13,8 @@ ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(ROOT, "results")
 FIGS = os.path.join(HERE, "figs")
 INK = "#111111"
+RED, BLUE, ORANGE, GREEN, PURPLE = "#c0392b", "#2563a6", "#d9822b", "#2e8b57", "#7a5195"
+PALE_RED, PALE_BLUE, PALE_ORANGE, PALE_GREEN = "#f6d9d4", "#dce9f7", "#fbe8cf", "#d9efe3"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans Mono",
@@ -34,12 +36,12 @@ def save(fig, stem):
     plt.close(fig)
 
 
-def block(ax, x, y, w, h, label, hatch="///", rounded=True):
+def block(ax, x, y, w, h, label, fill=PALE_BLUE, edge=INK, hatch=None, rounded=True):
     style = "round,pad=0.08,rounding_size=0.08" if rounded else "square,pad=0.08"
-    patch = FancyBboxPatch((x, y), w, h, boxstyle=style, facecolor="none", edgecolor=INK,
-                          linewidth=0.9, hatch=hatch)
+    patch = FancyBboxPatch((x, y), w, h, boxstyle=style, facecolor=fill, edgecolor=edge,
+                          linewidth=1.0, hatch=hatch)
     ax.add_patch(patch)
-    ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=8)
+    ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=8, color=INK)
 
 
 def arrow(ax, x0, y0, x1, y1):
@@ -56,18 +58,18 @@ def make_block_diagram():
     ax.axis("off")
 
     cone = FancyBboxPatch((0.42, 0.28), 8.25, 2.62, boxstyle="round,pad=0.08,rounding_size=0.12",
-                          facecolor="none", edgecolor=INK, linewidth=0.8, linestyle=(0, (4, 2)), hatch="..")
+                          facecolor="#fdf2ef", edgecolor=RED, linewidth=0.9, linestyle=(0, (4, 2)))
     ax.add_patch(cone)
     ax.text(4.55, 3.03, r"certified sector cone: $\|\phi(e)\| \leq \gamma\|e\|$",
-            ha="center", va="bottom", fontsize=8)
+            ha="center", va="bottom", fontsize=8, color=RED)
 
     ax.text(0.05, 1.72, r"$e$", ha="left", va="center", fontsize=9)
-    block(ax, 0.75, 1.35, 1.28, 0.72, r"$K e$", hatch="///")
-    block(ax, 0.75, 0.48, 1.28, 0.58, r"$c\omega$", hatch="\\\\")
-    block(ax, 2.62, 2.18, 1.48, 0.62, r"$\phi(e)$", hatch="xx")
-    ax.add_patch(Circle((4.47, 1.58), 0.22, facecolor="none", edgecolor=INK, linewidth=0.9))
+    block(ax, 0.75, 1.35, 1.28, 0.72, r"$K e$", fill=PALE_BLUE, edge=BLUE)
+    block(ax, 0.75, 0.48, 1.28, 0.58, r"$c\omega$", fill=PALE_ORANGE, edge=ORANGE)
+    block(ax, 2.62, 2.18, 1.48, 0.62, r"$\phi(e)$", fill=PALE_RED, edge=RED)
+    ax.add_patch(Circle((4.47, 1.58), 0.22, facecolor="white", edgecolor=INK, linewidth=0.9))
     ax.text(4.47, 1.58, "+", ha="center", va="center", fontsize=10)
-    block(ax, 5.02, 1.2, 1.28, 0.76, r"$\mathrm{sat}$", hatch="//")
+    block(ax, 5.02, 1.2, 1.28, 0.76, r"$\mathrm{sat}$", fill=PALE_GREEN, edge=GREEN)
     ax.text(6.75, 1.58, r"$u$", ha="left", va="center", fontsize=9)
 
     arrow(ax, 0.38, 1.72, 0.72, 1.72)
@@ -79,7 +81,7 @@ def make_block_diagram():
     arrow(ax, 6.35, 1.58, 6.70, 1.58)
 
     ax.text(10.25, 1.72, "fixed certificate\nlearned residual\ninside the cone", ha="center", va="center",
-            fontsize=7.5, linespacing=1.35)
+            fontsize=7.5, linespacing=1.35, color=INK)
     fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=0.98)
     save(fig, "block_diagram")
 
@@ -95,9 +97,8 @@ def make_residual_gain():
     fig, ax = plt.subplots(figsize=(6.8, 2.65))
     fig.patch.set_alpha(0)
     ax.set_facecolor("none")
-    bars = ax.bar(range(len(buses)), gains, color="none", edgecolor=INK, linewidth=0.7)
-    for bar, value in zip(bars, gains):
-        bar.set_hatch("///" if value >= 0 else "xx")
+    cols = [RED if value >= 0 else BLUE for value in gains]
+    bars = ax.bar(range(len(buses)), gains, color=cols, edgecolor=INK, linewidth=0.5)
     ax.axhline(0.0, color=INK, linewidth=0.8)
     ax.set_xlabel("faulted bus")
     ax.set_ylabel("residual CCT minus baseline CCT (ms)")

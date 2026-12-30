@@ -13,6 +13,9 @@ from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent / "figs"
 INK = "#111111"
+RED, BLUE, ORANGE, GREEN, PURPLE = "#c0392b", "#2563a6", "#d9822b", "#2e8b57", "#7a5195"
+PALE_RED, PALE_BLUE, PALE_ORANGE, PALE_GREEN, PALE_PURPLE = ("#f6d9d4", "#dce9f7", "#fbe8cf", "#d9efe3", "#ece3f5")
+STAGE = [(PALE_BLUE, BLUE), (PALE_ORANGE, ORANGE), (PALE_GREEN, GREEN), (PALE_RED, RED), (PALE_PURPLE, PURPLE)]
 
 mpl.rcParams.update(
     {
@@ -54,9 +57,10 @@ def method_flow() -> None:
         (4.93, 0.78, 1.24, 0.74, "interval\nCholesky"),
         (6.42, 0.78, 0.70, 0.74, "guard\nand\nreport"),
     ]
-    for x, y, w, h, label in boxes:
-        ax.add_patch(Rectangle((x, y), w, h, fill=False, linewidth=1.0, edgecolor=INK))
-        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", linespacing=1.0)
+    for i, (x, y, w, h, label) in enumerate(boxes):
+        fill, edge = STAGE[i % len(STAGE)]
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=fill, linewidth=1.1, edgecolor=edge))
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", linespacing=1.0, color=INK)
 
     for left, right in zip(boxes[:-1], boxes[1:]):
         x0 = left[0] + left[2]
@@ -96,28 +100,26 @@ def case_study() -> None:
     cone.set_xlabel(r"$\|x\|$")
     cone.set_ylabel(r"$\|\phi(x)\|$", labelpad=9)
     cone.tick_params(axis="y", pad=3)
-    cone.plot([0, 1], [0, gamma["gamma_proved"]], color=INK, linewidth=1.1)
-    cone.plot([0, 1], [0, -gamma["gamma_proved"]], color=INK, linewidth=1.1)
+    cone.plot([0, 1], [0, gamma["gamma_proved"]], color=RED, linewidth=1.2)
+    cone.plot([0, 1], [0, -gamma["gamma_proved"]], color=RED, linewidth=1.2)
     cone.add_patch(
         Polygon(
             [(0, 0), (1, gamma["gamma_proved"]), (1, -gamma["gamma_proved"])],
             closed=True,
-            facecolor="none",
-            edgecolor=INK,
-            hatch="////",
+            facecolor="#f6d9d4",
+            edgecolor=RED,
             linewidth=0.5,
+            alpha=0.75,
         )
     )
-    cone.text(0.53, 0.60, rf"$\gamma={gamma['gamma_proved']:.3f}$", ha="center", va="center")
+    cone.text(0.53, 0.60, rf"$\gamma={gamma['gamma_proved']:.3f}$", ha="center", va="center", color=RED)
     cone.text(0.52, -0.80, "interval checked", ha="center", va="center")
 
     chart.set_title("case-study checks", loc="left", pad=7)
     labels = ["coverage\nmedian", "residual\nCCT gain"]
     values = [100 * check["coverage_e16_median"], max(positive)]
     bottoms = [0, 0]
-    bars = chart.bar(labels, values, width=0.55, bottom=bottoms, color="none", edgecolor=INK, linewidth=1.0)
-    bars[0].set_hatch("////")
-    bars[1].set_hatch("\\\\\\\\")
+    bars = chart.bar(labels, values, width=0.55, bottom=bottoms, color=[BLUE, RED], edgecolor=INK, linewidth=0.6)
     chart.set_ylabel("percent or milliseconds")
     chart.set_ylim(0, max(values) * 1.25)
     chart.grid(axis="y", color=INK, linewidth=0.35, alpha=0.22)
